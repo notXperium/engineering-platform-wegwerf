@@ -17,7 +17,6 @@ concurrency:
 env:
   TAG: testbuild-${{ github.run_number }}
   GH_TOKEN: ${{ github.token }}
-  SMOKE_OUT: ${{ runner.temp }}/smoke.txt
 
 defaults:
   run:
@@ -42,6 +41,8 @@ jobs:
     needs: entwurf
     runs-on: macos-15
     timeout-minutes: 25
+    env:
+      SMOKE_OUT: /tmp/smoke.txt
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -126,6 +127,8 @@ jobs:
     needs: mac
     runs-on: macos-15-intel
     timeout-minutes: 25
+    env:
+      SMOKE_OUT: /tmp/smoke.txt
     steps:
       - name: x64-ZIP aus dem Entwurf laden
         run: |
@@ -174,6 +177,8 @@ jobs:
     needs: entwurf
     runs-on: windows-2025
     timeout-minutes: 25
+    env:
+      SMOKE_OUT: C:\\smoke.txt
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
