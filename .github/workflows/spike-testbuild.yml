@@ -62,6 +62,7 @@ jobs:
           find dist -maxdepth 2 -name "*.app"
       - name: Signatur pruefen
         run: |
+          set +e
           for d in "dist/mac-arm64/Platform Testbuild.app" "dist/mac/Platform Testbuild.app"; do
             echo "=================== $d"
             echo "--- codesign --verify --deep --strict --verbose=2"
@@ -83,43 +84,73 @@ jobs:
       - name: Starttest x64 (Rosetta)
         continue-on-error: true
         run: |
+          set +e
           echo "--- Rosetta vorhanden?"
-          arch -x86_64 /usr/bin/true; echo "arch exit=$?"
-          pgrep oahd; echo "oahd pgrep=$?"
+          arch -x86_64 /usr/bin/uname -m; echo "arch exit=$?"
+          pgrep -l oahd; echo "oahd pgrep=$?"
+          X="dist/mac/Platform Testbuild.app/Contents/MacOS/Platform Testbuild"
+          echo "--- Versuch 1: normal (60 s)"
           rm -f "$SMOKE_OUT"
-          perl -e 'alarm shift; exec @ARGV' 90 "dist/mac/Platform Testbuild.app/Contents/MacOS/Platform Testbuild" --smoke-test; echo "exit=$?"
+          ELECTRON_ENABLE_LOGGING=1 perl -e 'alarm shift; exec @ARGV' 60 "$X" --smoke-test 2>&1 | tail -n 30; echo "exit=${PIPESTATUS[0]}"
           cat "$SMOKE_OUT"
+          pkill -f "dist/mac/Platform Testbuild.app"; sleep 2
+          echo "--- Versuch 2: --no-sandbox (60 s)"
+          rm -f "$SMOKE_OUT"
+          ELECTRON_ENABLE_LOGGING=1 perl -e 'alarm shift; exec @ARGV' 60 "$X" --smoke-test --no-sandbox 2>&1 | tail -n 30; echo "exit=${PIPESTATUS[0]}"
+          cat "$SMOKE_OUT"
+          pkill -f "dist/mac/Platform Testbuild.app"; true
       - name: Quarantaene simulieren
         continue-on-error: true
         run: |
           set +e
           sw_vers
-          mkdir -p "$RUNNER_TEMP/q"
-          rm -rf "$RUNNER_TEMP/q/"*
+          rm -rf "$RUNNER_TEMP/q" "$RUNNER_TEMP/c"; mkdir -p "$RUNNER_TEMP/q" "$RUNNER_TEMP/c"
           ditto "dist/mac-arm64/Platform Testbuild.app" "$RUNNER_TEMP/q/Platform Testbuild.app"
+          ditto "dist/mac-arm64/Platform Testbuild.app" "$RUNNER_TEMP/c/Platform Testbuild.app"
           APP="$RUNNER_TEMP/q/Platform Testbuild.app"
+          CTRL="$RUNNER_TEMP/c/Platform Testbuild.app"
           Q="0083;$(printf %x $(date +%s));Safari;"
           xattr -r -w com.apple.quarantine "$Q" "$APP"
           echo "--- xattr (Stichprobe)"
           xattr -l "$APP" ; xattr -l "$APP/Contents/MacOS/Platform Testbuild"
           echo "--- codesign --verify nach Quarantaene"
-          codesign --verify --deep --strict --verbose=2 "$APP"; echo "exit=$?"
+          codesign --verify --deep --strict --verbose=2 "$APP" 2>&1 | tail -n 3; echo "exit=${PIPESTATUS[0]}"
           echo "--- spctl --assess --type execute -vv (mit Quarantaene)"
           spctl --assess --type execute -vv "$APP" 2>&1; echo "exit=$?"
-          date -u +%FT%TZ > "$RUNNER_TEMP/q/t0"
+          echo "--- spctl --assess (Kontrolle ohne Quarantaene)"
+          spctl --assess --type execute -vv "$CTRL" 2>&1; echo "exit=$?"
           echo "--- Direktstart der Hauptdatei (mit Quarantaene)"
           rm -f "$SMOKE_OUT"
-          perl -e 'alarm shift; exec @ARGV' 60 "$APP/Contents/MacOS/Platform Testbuild" --smoke-test 2>&1; echo "exit=$?"
+          perl -e 'alarm shift; exec @ARGV' 60 "$APP/Contents/MacOS/Platform Testbuild" --smoke-test 2>&1 | tail -n 5; echo "exit=${PIPESTATUS[0]}"
           cat "$SMOKE_OUT"
-          echo "--- open -W (mit Quarantaene), 60 s Limit"
+          echo "--- open -W -n KONTROLLE ohne Quarantaene (40 s Limit)"
           rm -f "$SMOKE_OUT"
-          perl -e 'alarm shift; exec @ARGV' 60 open -W -n "$APP" --args --smoke-test 2>&1; echo "exit=$?"
+          perl -e 'alarm shift; exec @ARGV' 40 open -W -n "$CTRL" --args --smoke-test 2>&1; echo "exit=$?"
           cat "$SMOKE_OUT"
-          pkill -f "q/Platform Testbuild.app" ; true
-          echo "--- syspolicy-Log"
-          sudo log show --last 3m --predicate 'subsystem == "com.apple.syspolicy"' --style compact 2>&1 | tail -n 60
-          echo "--- Gatekeeper-/Quarantaene-Eintraege (process: syspolicyd, amfid)"
-          sudo log show --last 3m --predicate 'process == "syspolicyd" OR process == "amfid" OR process == "CoreServicesUIAgent"' --style compact 2>&1 | tail -n 60
+          pkill -f "c/Platform Testbuild.app"; sleep 2
+          echo "--- open -W -n MIT Quarantaene (im Hintergrund, 45 s Limit)"
+          rm -f "$SMOKE_OUT"
+          T0="$(date '+%Y-%m-%d %H:%M:%S')"
+          perl -e 'alarm shift; exec @ARGV' 45 open -W -n "$APP" --args --smoke-test > "$RUNNER_TEMP/open.txt" 2>&1 &
+          OPENPID=$!
+          sleep 20
+          echo "nach 20 s: smoke-Datei:"; cat "$SMOKE_OUT" 2>&1
+          echo "Prozesse:"; ps aux | grep -i -E "Platform Testbuild|CoreServicesUIAgent|syspolicy" | grep -v grep | cut -c1-200
+          screencapture -x "$RUNNER_TEMP/quarantine.png"; echo "screencapture exit=$?"; ls -l "$RUNNER_TEMP/quarantine.png"
+          osascript -e 'tell application "System Events" to get {name, title of windows} of (processes whose visible is true)' 2>&1 | head -n 5
+          wait $OPENPID; echo "open exit=$?"; cat "$RUNNER_TEMP/open.txt"
+          cat "$SMOKE_OUT" 2>&1
+          pkill -f "q/Platform Testbuild.app"; true
+          echo "--- syspolicy-Log (Subsystem)"
+          sudo log show --start "$T0" --info --debug --predicate 'subsystem == "com.apple.syspolicy"' --style compact 2>&1 | tail -n 40
+          echo "--- Gatekeeper-relevante Eintraege seit Start"
+          sudo log show --start "$T0" --info --debug --predicate 'process == "syspolicyd" OR process == "amfid" OR process == "CoreServicesUIAgent" OR process == "launchservicesd" OR process == "lsd"' --style compact 2>&1 | grep -i -E "quarantin|assess|gatekeeper|Platform|translocat|prompt|damaged|verdict|reject|notariz|unidentified|adhoc|malware" | cut -c1-400 | head -n 80
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: quarantine-screenshot
+          path: ${{ runner.temp }}/quarantine.png
+          if-no-files-found: ignore
       - name: An Release anhaengen
         run: gh release upload "$TAG" dist/*-mac-*.zip --clobber --repo "$GITHUB_REPOSITORY"
 
@@ -143,6 +174,7 @@ jobs:
         working-directory: ${{ runner.temp }}
       - name: Pruefen und starten
         run: |
+          set +e
           APP="app/Platform Testbuild.app"
           codesign --verify --deep --strict --verbose=2 "$APP"; echo "verify exit=$?"
           codesign -dv --verbose=4 "$APP" 2>&1 | grep -E "Signature|Identifier|CDHash"
