@@ -1,0 +1,61 @@
+name: spike-rename
+on:
+  push:
+    branches: [spike-rename]
+    paths:
+      - 'rename/**'
+      - '.github/workflows/spike-rename.yml'
+  workflow_dispatch:
+concurrency:
+  group: spike-rename-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  spike:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            name: linux
+          - os: macos-latest
+            name: macos-arm64
+          - os: macos-15-intel
+            name: macos-x64
+          - os: windows-latest
+            name: windows
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: rename
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          lfs: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - name: macOS – zweites Laufwerk (RAM-Disk, APFS) und HFS+-Abbild
+        if: runner.os == 'macOS'
+        working-directory: ${{ runner.temp }}
+        run: |
+          DEV=$(hdiutil attach -nomount ram://1048576 | awk '{print $1}')
+          diskutil erasevolume APFS SPIKEVOL "$DEV"
+          hdiutil create -size 64m -fs "HFS+" -volname SPIKEHFS hfs.dmg
+          hdiutil attach hfs.dmg
+          echo "SPIKE_OTHER_VOLUME=/Volumes/SPIKEVOL" >> "$GITHUB_ENV"
+          echo "SPIKE_HFS_VOLUME=/Volumes/SPIKEHFS" >> "$GITHUB_ENV"
+          df -h /Volumes/SPIKEVOL /Volumes/SPIKEHFS
+      - name: Dateisysteme
+        shell: bash
+        run: |
+          node -e "const os=require('os');console.log(os.tmpdir(), process.env.RUNNER_TEMP)"
+          if [ "$RUNNER_OS" = "Windows" ]; then fsutil fsinfo volumeinfo C: | head -12 || true; fsutil fsinfo volumeinfo D: | head -5 || true; else df -hT "$(node -e "console.log(require('fs').realpathSync(require('os').tmpdir()))")" 2>/dev/null || df -h /tmp; fi
+      - name: Versuch
+        run: node bench/run-all.ts --name ${{ matrix.name }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: spike-rename-${{ matrix.name }}
+          path: rename/results/${{ matrix.name }}.json

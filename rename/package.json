@@ -1,0 +1,14 @@
+{
+  "name": "spike-rename",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "all": "node bench/run-all.ts",
+    "quick": "node bench/run-all.ts --quick"
+  },
+  "dependencies": {
+    "@napi-rs/blake-hash": "1.4.0",
+    "@parcel/watcher": "2.6.0",
+    "hash-wasm": "4.13.0"
+  }
+}
