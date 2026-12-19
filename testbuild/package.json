@@ -1,0 +1,16 @@
+{
+  "name": "platform-testbuild",
+  "version": "0.0.1",
+  "description": "Minimale Test-App fuer den Bau-Versuch",
+  "author": "Platform Testbuild",
+  "main": "main.js",
+  "license": "UNLICENSED",
+  "private": true,
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0"
+  },
+  "dependencies": {
+    "electron-updater": "^6.8.11"
+  }
+}

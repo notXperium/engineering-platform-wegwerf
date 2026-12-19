@@ -1,0 +1,217 @@
+name: Spike Testbuild
+
+on:
+  push:
+    branches: [spike-testbuild]
+    paths:
+      - "testbuild/**"
+      - ".github/workflows/spike-testbuild.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: spike-testbuild
+  cancel-in-progress: true
+
+env:
+  TAG: testbuild-${{ github.run_number }}
+  GH_TOKEN: ${{ github.token }}
+  SMOKE_OUT: ${{ runner.temp }}/smoke.txt
+
+defaults:
+  run:
+    working-directory: testbuild
+
+jobs:
+  entwurf:
+    name: Release-Entwurf anlegen
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Entwurf anlegen
+        run: |
+          gh release create "$TAG" --repo "$GITHUB_REPOSITORY" \
+            --draft --prerelease \
+            --target "$GITHUB_SHA" \
+            --title "Testbuild $TAG" \
+            --notes "Automatisch gebaute, UNSIGNIERTE Testversion ($GITHUB_SHA). Nur Versuch."
+
+  mac:
+    name: macOS (arm64 + x64)
+    needs: entwurf
+    runs-on: macos-15
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: testbuild/package-lock.json
+      - run: npm ci
+      - name: Bauen (ad hoc signiert)
+        run: npx electron-builder --mac zip --arm64 --x64 --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      - name: Dateien und Groessen
+        run: |
+          ls -l dist
+          find dist -maxdepth 2 -name "*.app"
+      - name: Signatur pruefen
+        run: |
+          for d in "dist/mac-arm64/Platform Testbuild.app" "dist/mac/Platform Testbuild.app"; do
+            echo "=================== $d"
+            echo "--- codesign --verify --deep --strict --verbose=2"
+            codesign --verify --deep --strict --verbose=2 "$d"; echo "exit=$?"
+            echo "--- codesign -dv --verbose=4"
+            codesign -dv --verbose=4 "$d" 2>&1; echo "exit=$?"
+            echo "--- spctl --assess --type execute -vv"
+            spctl --assess --type execute -vv "$d" 2>&1; echo "exit=$?"
+            echo "--- lipo -archs / file"
+            lipo -archs "$d/Contents/MacOS/Platform Testbuild"
+            file "$d/Contents/MacOS/Platform Testbuild"
+          done
+        continue-on-error: true
+      - name: Starttest arm64 (nativ)
+        run: |
+          rm -f "$SMOKE_OUT"
+          perl -e 'alarm shift; exec @ARGV' 90 "dist/mac-arm64/Platform Testbuild.app/Contents/MacOS/Platform Testbuild" --smoke-test; echo "exit=$?"
+          cat "$SMOKE_OUT"
+      - name: Starttest x64 (Rosetta)
+        continue-on-error: true
+        run: |
+          echo "--- Rosetta vorhanden?"
+          arch -x86_64 /usr/bin/true; echo "arch exit=$?"
+          pgrep oahd; echo "oahd pgrep=$?"
+          rm -f "$SMOKE_OUT"
+          perl -e 'alarm shift; exec @ARGV' 90 "dist/mac/Platform Testbuild.app/Contents/MacOS/Platform Testbuild" --smoke-test; echo "exit=$?"
+          cat "$SMOKE_OUT"
+      - name: Quarantaene simulieren
+        continue-on-error: true
+        run: |
+          set +e
+          sw_vers
+          mkdir -p "$RUNNER_TEMP/q"
+          rm -rf "$RUNNER_TEMP/q/"*
+          ditto "dist/mac-arm64/Platform Testbuild.app" "$RUNNER_TEMP/q/Platform Testbuild.app"
+          APP="$RUNNER_TEMP/q/Platform Testbuild.app"
+          Q="0083;$(printf %x $(date +%s));Safari;"
+          xattr -r -w com.apple.quarantine "$Q" "$APP"
+          echo "--- xattr (Stichprobe)"
+          xattr -l "$APP" ; xattr -l "$APP/Contents/MacOS/Platform Testbuild"
+          echo "--- codesign --verify nach Quarantaene"
+          codesign --verify --deep --strict --verbose=2 "$APP"; echo "exit=$?"
+          echo "--- spctl --assess --type execute -vv (mit Quarantaene)"
+          spctl --assess --type execute -vv "$APP" 2>&1; echo "exit=$?"
+          date -u +%FT%TZ > "$RUNNER_TEMP/q/t0"
+          echo "--- Direktstart der Hauptdatei (mit Quarantaene)"
+          rm -f "$SMOKE_OUT"
+          perl -e 'alarm shift; exec @ARGV' 60 "$APP/Contents/MacOS/Platform Testbuild" --smoke-test 2>&1; echo "exit=$?"
+          cat "$SMOKE_OUT"
+          echo "--- open -W (mit Quarantaene), 60 s Limit"
+          rm -f "$SMOKE_OUT"
+          perl -e 'alarm shift; exec @ARGV' 60 open -W -n "$APP" --args --smoke-test 2>&1; echo "exit=$?"
+          cat "$SMOKE_OUT"
+          pkill -f "q/Platform Testbuild.app" ; true
+          echo "--- syspolicy-Log"
+          sudo log show --last 3m --predicate 'subsystem == "com.apple.syspolicy"' --style compact 2>&1 | tail -n 60
+          echo "--- Gatekeeper-/Quarantaene-Eintraege (process: syspolicyd, amfid)"
+          sudo log show --last 3m --predicate 'process == "syspolicyd" OR process == "amfid" OR process == "CoreServicesUIAgent"' --style compact 2>&1 | tail -n 60
+      - name: An Release anhaengen
+        run: gh release upload "$TAG" dist/*-mac-*.zip --clobber --repo "$GITHUB_REPOSITORY"
+
+  mac-intel:
+    name: macOS Intel (Starttest x64)
+    needs: mac
+    runs-on: macos-15-intel
+    timeout-minutes: 25
+    steps:
+      - name: x64-ZIP aus dem Entwurf laden
+        run: |
+          uname -m; sw_vers
+          id=$(gh api "repos/$GITHUB_REPOSITORY/releases" --jq ".[] | select(.tag_name==\"$TAG\") | .assets[] | select(.name|endswith(\"mac-x64.zip\")) | .id")
+          echo "asset id=$id"
+          gh api -H "Accept: application/octet-stream" "repos/$GITHUB_REPOSITORY/releases/assets/$id" > x64.zip
+          ls -l x64.zip
+          mkdir app && ditto -x -k x64.zip app
+          ls app
+        working-directory: ${{ runner.temp }}
+      - name: Pruefen und starten
+        run: |
+          APP="app/Platform Testbuild.app"
+          codesign --verify --deep --strict --verbose=2 "$APP"; echo "verify exit=$?"
+          codesign -dv --verbose=4 "$APP" 2>&1 | grep -E "Signature|Identifier|CDHash"
+          spctl --assess --type execute -vv "$APP" 2>&1; echo "spctl exit=$?"
+          lipo -archs "$APP/Contents/MacOS/Platform Testbuild"
+          rm -f "$SMOKE_OUT"
+          perl -e 'alarm shift; exec @ARGV' 90 "$APP/Contents/MacOS/Platform Testbuild" --smoke-test; echo "exit=$?"
+          cat "$SMOKE_OUT"
+        working-directory: ${{ runner.temp }}
+
+  mac-dmg:
+    name: macOS DMG-Versuch
+    needs: entwurf
+    runs-on: macos-15
+    timeout-minutes: 25
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: testbuild/package-lock.json
+      - run: npm ci
+      - name: DMG bauen
+        run: npx electron-builder --mac dmg --arm64 --x64 --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      - run: ls -l dist
+
+  windows:
+    name: Windows (x64)
+    needs: entwurf
+    runs-on: windows-2025
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: testbuild/package-lock.json
+      - run: npm ci
+      - name: Bauen (unsigniert)
+        run: npx electron-builder --win nsis --x64 --publish never
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      - name: Dateien und Groessen
+        shell: bash
+        run: ls -l dist dist/win-unpacked | head -40
+      - name: Starttest win-unpacked
+        shell: pwsh
+        run: |
+          Remove-Item $env:SMOKE_OUT -ErrorAction SilentlyContinue
+          $p = Start-Process -FilePath "dist\win-unpacked\Platform Testbuild.exe" -ArgumentList "--smoke-test" -PassThru
+          if (-not $p.WaitForExit(90000)) { $p.Kill(); "TIMEOUT" } else { "exit=$($p.ExitCode)" }
+          Get-Content $env:SMOKE_OUT
+      - name: Stille Installation und Starttest
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          Remove-Item $env:SMOKE_OUT -ErrorAction SilentlyContinue
+          $i = Start-Process -FilePath "dist\PlatformTestbuild-0.0.1-win-x64.exe" -ArgumentList "/S" -PassThru
+          if (-not $i.WaitForExit(180000)) { "INSTALL TIMEOUT" } else { "install exit=$($i.ExitCode)" }
+          Start-Sleep -Seconds 5
+          Get-Process | Where-Object { $_.ProcessName -like "Platform*" } | ForEach-Object { "laeuft nach Installation: $($_.ProcessName)"; $_.Kill() }
+          $exe = Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Filter "Platform Testbuild.exe" | Select-Object -First 1
+          "installierte EXE: $($exe.FullName)"
+          Get-ChildItem $exe.DirectoryName | Select-Object -First 8 | Format-Table Name, Length
+          Remove-Item $env:SMOKE_OUT -ErrorAction SilentlyContinue
+          $p = Start-Process -FilePath $exe.FullName -ArgumentList "--smoke-test" -PassThru
+          if (-not $p.WaitForExit(90000)) { $p.Kill(); "TIMEOUT" } else { "exit=$($p.ExitCode)" }
+          Get-Content $env:SMOKE_OUT
+      - name: An Release anhaengen
+        shell: bash
+        run: gh release upload "$TAG" dist/*-win-x64.exe --clobber --repo "$GITHUB_REPOSITORY"
