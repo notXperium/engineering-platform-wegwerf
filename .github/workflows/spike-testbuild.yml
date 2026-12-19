@@ -29,6 +29,7 @@ jobs:
     timeout-minutes: 25
     steps:
       - name: Entwurf anlegen
+        working-directory: .
         run: |
           gh release create "$TAG" --repo "$GITHUB_REPOSITORY" \
             --draft --prerelease \
@@ -178,7 +179,7 @@ jobs:
     runs-on: windows-2025
     timeout-minutes: 25
     env:
-      SMOKE_OUT: C:\\smoke.txt
+      SMOKE_OUT: C:\smoke.txt
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
