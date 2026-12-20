@@ -4,7 +4,7 @@
 const fs = require('node:fs');
 
 const f = (x, d = 1) => (x == null || !Number.isFinite(x) ? '–' : x.toFixed(d));
-const STAGE_ORDER = ['100', '250', '500', '1000', '2000', 'realistic'];
+const STAGE_ORDER = ['100', '250', '500', '1000', '2000', 'realistic', 'realistic-lifted'];
 
 function limitOf(summary, config) {
   // largest stage (all expanded) for which 30 fps holds in pan, zoom and both drags

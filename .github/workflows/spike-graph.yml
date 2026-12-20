@@ -42,11 +42,11 @@ jobs:
         run: Set-DisplayResolution -Width 1920 -Height 1200 -Force
       - run: pnpm install --frozen-lockfile
       - name: bench
-        run: pnpm run bench -- --label ${{ matrix.label }} --out results/${{ matrix.label }}.json --budget-min 17 --stages 100,realistic,250,500,1000,2000 --elk-timeout-ms 20000 --extra optimized:500,optimized:1000
+        run: pnpm run bench -- --label ${{ matrix.label }} --out results/lifted-${{ matrix.label }}.json --budget-min 12 --stages realistic,realistic-lifted --configs lod --elk-timeout-ms 20000 --extra none --no-trace
       - name: summary
         if: always()
         shell: bash
-        run: test -f results/${{ matrix.label }}.json && node bench/summary.cjs results/${{ matrix.label }}.json || echo "no results"
+        run: test -f results/lifted-${{ matrix.label }}.json && node bench/summary.cjs results/lifted-${{ matrix.label }}.json || echo "no results"
       - uses: actions/upload-artifact@v4
         id: up
         if: always()
@@ -54,7 +54,7 @@ jobs:
         with:
           name: spike-graph-${{ matrix.label }}
           path: |
-            graph/results/${{ matrix.label }}.json
+            graph/results/lifted-${{ matrix.label }}.json
             graph/results/tmp/screens/
           if-no-files-found: warn
       - name: upload retry
@@ -62,4 +62,4 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: spike-graph-${{ matrix.label }}-retry
-          path: graph/results/${{ matrix.label }}.json
+          path: graph/results/lifted-${{ matrix.label }}.json

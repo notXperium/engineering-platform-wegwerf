@@ -15,9 +15,9 @@ const flag = (name) => argv.includes(`--${name}`);
 const ROOT = path.resolve(__dirname, '..');
 const OUT = path.resolve(arg('out', path.join(ROOT, 'results', 'out.json')));
 const QUICK = flag('quick');
-const STAGES = arg('stages', QUICK ? '100,500,realistic' : '100,250,500,1000,2000,realistic').split(',').map((s) => (s === 'realistic' ? s : Number(s)));
+const STAGES = arg('stages', QUICK ? '100,500,realistic' : '100,250,500,1000,2000,realistic').split(',').map((s) => (s.startsWith('realistic') ? s : Number(s)));
 const CONFIGS = arg('configs', 'standard,lod').split(',');
-const EXTRA = arg('extra', 'optimized:500,optimized:1000,optimized:2000,memo:500,memo:2000').split(',').filter(Boolean).map((s) => { const [c, st] = s.split(':'); return { config: c, stage: st === 'realistic' ? st : Number(st) }; });
+const EXTRA = arg('extra', 'optimized:500,optimized:1000,optimized:2000,memo:500,memo:2000').split(',').filter((s) => s && s !== 'none').map((s) => { const [c, st] = s.split(':'); return { config: c, stage: st.startsWith('realistic') ? st : Number(st) }; });
 const REPS = Number(arg('reps', QUICK ? '1' : '3'));
 const BUDGET_MIN = Number(arg('budget-min', '19'));
 const ELK_TIMEOUT = Number(arg('elk-timeout-ms', '30000'));
@@ -406,7 +406,7 @@ async function main() {
       const r = await runOne(p.stage, p.config, p.rep, {
         elk: p.config === elkConfig,
         elkMain: p.config === elkConfig && p.rep === 0 && p.stage === 500,
-        screens: p.rep === 0 && (p.stage === 100 || p.stage === 500 || p.stage === 'realistic' || p.stage === 2000),
+        screens: p.rep === 0 && (p.stage === 100 || p.stage === 500 || String(p.stage).startsWith('realistic') || p.stage === 2000),
       });
       results.runs.push(r);
       const i = r.interactions;
@@ -418,7 +418,7 @@ async function main() {
     save();
   }
   if (TRACE) {
-    for (const stage of ['realistic', 500, 2000].filter((s) => STAGES.includes(s))) {
+    for (const stage of ['realistic', 'realistic-lifted', 500, 2000].filter((s) => STAGES.includes(s))) {
       for (const config of CONFIGS) {
         if (elapsedMin() > BUDGET_MIN + 2) { results.skipped.push({ trace: true, stage, config }); continue; }
         try { const tr = await traceRun(stage, config); results.traces.push(tr); log('trace', stage, config, JSON.stringify({ pan: tr.pan?.perFrameMs, leaf: tr.dragLeaf?.perFrameMs })); } catch (e) { results.traces.push({ stage, config, error: String(e) }); }

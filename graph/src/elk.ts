@@ -2,7 +2,8 @@
 import ELK from 'elkjs/lib/elk-api.js';
 import type { ElkNode, ElkExtendedEdge } from 'elkjs/lib/elk-api';
 import type { Snapshot } from './store';
-import { nodeSize, visibleRep } from './store';
+import { nodeSize, visibleRep, liftToSiblings } from './store';
+import { state as bridgeState } from './bridge';
 import type { XY, WH } from './model';
 import { HEADER, PAD } from './model';
 
@@ -56,8 +57,9 @@ export function toElkGraph(s: Snapshot): { graph: ElkNode; nodeCount: number; ed
   const ancestors = (id: string) => { const a: (string | null)[] = []; let c: string | null = parentOf.get(id) ?? null; while (c) { a.push(c); c = parentOf.get(c) ?? null; } a.push(null); return a; };
   let edgeCount = 0;
   for (const r of s.model.relations) {
-    const a = rep.get(r.source)!, b = rep.get(r.target)!;
+    let a = rep.get(r.source)!, b = rep.get(r.target)!;
     if (a === b) continue;
+    if (bridgeState.edgeMode === 'lifted' && (a !== r.source || b !== r.target)) [a, b] = liftToSiblings(s.model, a, b);
     const key = `${a}->${b}`;
     if (seen.has(key)) continue;
     seen.add(key);

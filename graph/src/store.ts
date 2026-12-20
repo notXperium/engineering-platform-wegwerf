@@ -1,6 +1,7 @@
 // External ("controlled") state: model + view object live OUTSIDE React Flow.
 // React Flow only receives derived nodes/edges and reports changes as events.
 import type { Edge, Node, NodeChange } from '@xyflow/react';
+import { state as bridgeState } from './bridge';
 import {
   type Model, type ModelElement, type ViewObject, type XY, type WH,
   COLLAPSED_H, COLLAPSED_W, PAD, HEADER,
@@ -203,12 +204,24 @@ export function deriveNaive(s: Snapshot): { nodes: SysNode[]; edges: SysEdge[] }
   return { nodes, edges: deriveEdges(s, visibleRep(s)) };
 }
 
+/** Lift both ends to the two sibling ancestors directly below their lowest common ancestor. */
+export function liftToSiblings(model: Model, a: string, b: string): [string, string] {
+  const chain = (id: string) => { const c: string[] = []; let x: string | null = id; while (x) { c.unshift(x); x = model.elements.get(x)!.parent; } return c; };
+  const ca = chain(a), cb = chain(b);
+  let i = 0;
+  while (i < ca.length && i < cb.length && ca[i] === cb[i]) i++;
+  if (i >= ca.length || i >= cb.length) return [a, b]; // one is an ancestor of the other
+  return ca[i] < cb[i] ? [ca[i], cb[i]] : [cb[i], ca[i]];
+}
+
 function deriveEdges(s: Snapshot, rep: Map<string, string>): SysEdge[] {
   const out = new Map<string, SysEdge>();
+  const lifted = bridgeState.edgeMode === 'lifted';
   for (const r of s.model.relations) {
-    const a = rep.get(r.source), b = rep.get(r.target);
+    let a = rep.get(r.source), b = rep.get(r.target);
     if (!a || !b || a === b) continue;
     const aggregated = a !== r.source || b !== r.target;
+    if (aggregated && lifted) [a, b] = liftToSiblings(s.model, a, b);
     const id = aggregated ? `agg:${a}->${b}` : r.id;
     const ex = out.get(id);
     if (ex) { ex.data!.count++; continue; }

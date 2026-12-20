@@ -171,13 +171,15 @@ function domCounts() {
 
 const bench = {
   configs: CONFIGS,
-  async load(stage: number | 'realistic', configName: string) {
+  async load(stage: number | 'realistic' | 'realistic-lifted', configName: string) {
     setApp(null);
     await raf(); await raf();
     const t0g = performance.now();
-    const total = stage === 'realistic' ? 5000 : stage;
+    const realistic = typeof stage === 'string';
+    state.edgeMode = stage === 'realistic-lifted' ? 'lifted' : 'pair';
+    const total = realistic ? 5000 : stage;
     const { model, info } = generateModel(total);
-    const collapsed = stage === 'realistic' ? collapseForRealistic(model, info, 150) : new Set<string>();
+    const collapsed = realistic ? collapseForRealistic(model, info, 150) : new Set<string>();
     const view = gridLayout(model, collapsed);
     const store = new GraphStore(model, view);
     const genMs = performance.now() - t0g;

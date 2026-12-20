@@ -24,6 +24,9 @@ export const state = {
   ignoreViewport: false,
   toggleT0: 0,
   toggleDone: null as null | ((t: number) => void),
+  // 'pair': one aggregated edge per directed pair of visible nodes (first measurement).
+  // 'lifted': aggregated edges are drawn between the two sibling ancestors below the lowest common ancestor.
+  edgeMode: 'pair' as 'pair' | 'lifted',
 };
 
 export function markChange() { state.lastChange = performance.now(); }
