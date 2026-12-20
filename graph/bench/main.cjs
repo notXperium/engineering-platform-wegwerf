@@ -20,6 +20,7 @@ const CONFIGS = arg('configs', 'standard,lod').split(',');
 const EXTRA = arg('extra', 'optimized:500,optimized:1000,optimized:2000,memo:500,memo:2000').split(',').filter(Boolean).map((s) => { const [c, st] = s.split(':'); return { config: c, stage: st === 'realistic' ? st : Number(st) }; });
 const REPS = Number(arg('reps', QUICK ? '1' : '3'));
 const BUDGET_MIN = Number(arg('budget-min', '19'));
+const ELK_TIMEOUT = Number(arg('elk-timeout-ms', '30000'));
 const TRACE = !flag('no-trace');
 const SCREENS = arg('screens', path.join(ROOT, 'results', 'tmp', 'screens'));
 const INTERACT_MS = Number(arg('interact-ms', '1500'));
@@ -211,7 +212,7 @@ async function runOne(stage, config, rep, opts) {
     // ELK in the worker while the user keeps panning
     await ev('bench.fit()');
     const pane = (await ev('bench.points()')).pane;
-    await ev('window.__elkDone = false; window.__elkRes = null; bench.startFrames(); bench.layout().then(r => { window.__elkRes = r; window.__elkDone = true; })');
+    await ev('window.__elkDone = false; window.__elkRes = null; bench.startFrames(); bench.layout({ timeoutMs: ' + ELK_TIMEOUT + ' }).then(r => { window.__elkRes = r; window.__elkDone = true; })');
     const n = pane ? await dragPath(pane.x, pane.y, ...panAmp(pane, 300, 80), 600, async () => ev('window.__elkDone')) : 0;
     while (!(await ev('window.__elkDone'))) await sleep(50);
     const frames = await ev('bench.stopFrames()');
@@ -476,6 +477,8 @@ function summarize(runs) {
     s.rendererPrivateMB = m((r) => r.memoryAfterInteractions?.rendererPrivateMB ?? NaN);
     s.jsHeapMB = m((r) => (r.memoryAfterInteractions?.js?.usedJSHeap ?? NaN) / 2 ** 20);
     const elk = rs.filter((r) => r.elk?.ok);
+    const to = rs.find((r) => r.elk?.timedOut);
+    if (to) s.elkTimeouts = to.elk.timeoutMs;
     if (elk.length) {
       s.elk = {
         elkMs: median(elk.map((r) => r.elk.elkMs)), elkSpread: spread(elk.map((r) => r.elk.elkMs)),

@@ -10,3 +10,7 @@
 - Lokaler Volllauf: `node bench/run.cjs --budget-min 60 --out results/tmp/full1.json` (Log in results/tmp/full1.log).
 - 2026-12-20: Erkundung 1000/2000 (1 Durchgang): `lod` (memo + vereinfachte Knoten) am besten; `onlyRenderVisibleElements` verschlechtert Pan in der Gesamtansicht (Ein-/Aushängen von Knoten). Hauptkonfigurationen jetzt `standard` und `lod`; `optimized` (+onlyVisible) und `memo` als Zusatz bei 500/1000/2000.
   Fix: waitStable ignoriert Viewport-Änderungen während ELK (sonst Hänger, weil der Nutzer weiter verschiebt).
+- 2026-12-20: Lokaler Volllauf Linux fertig -> `results/linux-local.json` (27 min, davon ~15 min ELK im realistischen Szenario: 150 Knoten, 1563 aggregierte Kanten, ELK ~280-290 s!).
+  Daraufhin ELK-Abbruch nach 30 s (`--elk-timeout-ms`, Worker wird beendet) eingebaut, damit Actions-Läufe ins Zeitbudget passen.
+  Linux-Kernaussage: Grenze standard=250, lod=500; 150 realistisch verfehlt ≤20 ms wegen Zoom (33 ms, viele Kanten). Raster (Software) dominiert beim Pan.
+- Nächster Schritt: Push -> Actions (Linux/macOS arm64/macOS x64/Windows), Artefakte nach results/<os>.json.

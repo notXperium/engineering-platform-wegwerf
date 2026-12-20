@@ -11,7 +11,7 @@ import { generateModel, gridLayout, collapseForRealistic, countVisible, HEADER, 
 import { GraphStore, createCachedDeriver, deriveNaive, type SysNode, type SysEdge } from './store';
 import { nodeTypesMemo, nodeTypesStandard } from './nodes';
 import { CONFIGS, LOD_ZOOM, state, markChange, type FlowConfig } from './bridge';
-import { getElk, toElkGraph, fromElk } from './elk';
+import { getElk, resetElk, toElkGraph, fromElk } from './elk';
 
 type StoresApi = ReturnType<typeof useReactFlowStoreApi<SysNode, SysEdge>>;
 const runtime = {
@@ -265,13 +265,19 @@ const bench = {
   resetToggle() { state.toggleT0 = 0; },
   isCollapsed(id?: string) { return state.store!.getSnapshot().view.collapsed.has(id ?? runtime.info!.targetSubsystem); },
   /** ELK in the worker; resolves when the new layout is on screen. */
-  async layout(opts: { fit?: boolean } = {}) {
+  async layout(opts: { fit?: boolean; timeoutMs?: number } = {}) {
     const s = state.store!.getSnapshot();
     const t0 = performance.now();
     const { graph, nodeCount, edgeCount } = toElkGraph(s);
     const t1 = performance.now();
     let res;
-    try { res = await getElk().layout(graph); } catch (e) { return { ok: false, error: String(e) }; }
+    const timeoutMs = opts.timeoutMs ?? 30000;
+    try {
+      res = await Promise.race([getElk().layout(graph), new Promise<never>((_, rej) => setTimeout(() => rej(new Error('timeout')), timeoutMs))]);
+    } catch (e) {
+      resetElk(); // terminate the busy worker
+      return { ok: false, error: String(e), timedOut: String(e).includes('timeout'), timeoutMs, nodeCount, edgeCount, elkMs: performance.now() - t1 };
+    }
     const t2 = performance.now();
     const { pos, size } = fromElk(res);
     state.ignoreViewport = true; // the user may keep panning while the layout is applied

@@ -28,11 +28,11 @@ function table(r) {
   const rows = [...r.summary].sort((a, b) => STAGE_ORDER.indexOf(String(a.stage)) - STAGE_ORDER.indexOf(String(b.stage)) || a.config.localeCompare(b.config));
   const i3 = (s) => (s && s.n ? `${f(s.median)}/${f(s.p95)}/${f(s.max, 0)}` : 'n/a');
   for (const s of rows) {
-    out.push(`| ${s.stage} | ${s.config} | ${s.visibleNodes} | ${s.rfEdges} | ${f(s.firstRenderMs, 0)} | ${i3(s.pan)} | ${i3(s.zoom)} | ${i3(s.dragLeaf)} | ${i3(s.dragGroup)} | ${f(s.collapseMs, 0)} | ${f(s.expandMs, 0)} | ${s.elk ? f(s.elk.elkMs, 0) : '–'} | ${s.elk ? `${f(s.elk.framesMedianDuring)}/${f(s.elk.framesMaxDuring, 0)}` : '–'} | ${f(s.rendererMB, 0)} | ${s.holds30fps ? 'ja' : 'nein'} |`);
+    out.push(`| ${s.stage} | ${s.config} | ${s.visibleNodes} | ${s.rfEdges} | ${f(s.firstRenderMs, 0)} | ${i3(s.pan)} | ${i3(s.zoom)} | ${i3(s.dragLeaf)} | ${i3(s.dragGroup)} | ${f(s.collapseMs, 0)} | ${f(s.expandMs, 0)} | ${s.elk ? f(s.elk.elkMs, 0) : s.elkTimeouts ? `>${f(s.elkTimeouts / 1000, 0)}s (Abbruch)` : '–'} | ${s.elk ? `${f(s.elk.framesMedianDuring)}/${f(s.elk.framesMaxDuring, 0)}` : '–'} | ${f(s.rendererMB, 0)} | ${s.holds30fps ? 'ja' : 'nein'} |`);
   }
   out.push('');
   const configs = [...new Set(r.summary.map((s) => s.config))];
-  out.push(`Grenze (größte Stufe mit Median ≤ 33,4 ms und p95 ≤ 50 ms in allen vier Bedienarten): ${configs.map((c) => `${c}=${limitOf(r.summary, c) ?? '<100'}`).join(', ')}`);
+  out.push(`Grenze (größte Stufe mit Median ≤ 33,4 ms und p95 ≤ 50 ms (= 3 Bildintervalle, +0,5 ms Toleranz) in Pan, Zoom, Blatt- und Subsystem-Ziehen): ${configs.map((c) => `${c}=${limitOf(r.summary, c) ?? '<100'}`).join(', ')}`);
   if (r.traces?.length) {
     out.push('');
     out.push('Trace-Aufteilung je Bild (ms CPU-Zeit je erzeugtem Bild; Renderer-Hauptthread = Skript+Stil+Layout+Paint, Raster = Software-Raster-Threads, Viz = Compositor im GPU-Prozess):');

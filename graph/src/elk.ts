@@ -12,6 +12,8 @@ export function getElk() {
   return elkWorker;
 }
 
+export function resetElk() { try { elkWorker?.terminateWorker(); } catch { /* ignore */ } elkWorker = null; }
+
 export const ELK_ROOT_OPTIONS: Record<string, string> = {
   'elk.algorithm': 'layered',
   'elk.hierarchyHandling': 'INCLUDE_CHILDREN',
