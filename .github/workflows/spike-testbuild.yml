@@ -253,3 +253,20 @@ jobs:
       - name: An Release anhaengen
         shell: bash
         run: gh release upload "$TAG" dist/*-win-x64.exe --clobber --repo "$GITHUB_REPOSITORY"
+
+  aufraeumen:
+    name: Aeltere Entwuerfe loeschen
+    needs: [mac, mac-intel, windows]
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - name: Alte testbuild-Entwuerfe samt Tags entfernen
+        working-directory: .
+        run: |
+          gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" \
+            --jq ".[] | select(.draft and (.tag_name|startswith(\"testbuild-\")) and .tag_name != \"$TAG\") | [.id,.tag_name] | @tsv" |
+          while IFS=$'\t' read -r id tag; do
+            echo "loesche Entwurf $tag ($id)"
+            gh api -X DELETE "repos/$GITHUB_REPOSITORY/releases/$id"
+            gh api -X DELETE "repos/$GITHUB_REPOSITORY/git/refs/tags/$tag" 2>&1 || echo "kein Tag $tag (Entwuerfe legen keinen an)"
+          done
