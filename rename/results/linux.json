@@ -1,0 +1,3560 @@
+{
+ "name": "linux",
+ "startedAt": "2026-12-19T23:56:41.577Z",
+ "machine": {
+  "platform": "linux",
+  "arch": "x64",
+  "release": "7.0.0-1024-azure",
+  "node": "v22.24.0",
+  "cpu": "Intel(R) Xeon(R) 6973P-C",
+  "cores": 4,
+  "availableParallelism": 4,
+  "memGB": 16,
+  "tmpdir": "/tmp"
+ },
+ "workers": 4,
+ "quick": false,
+ "scenarios": [
+  {
+   "id": "1",
+   "group": 1,
+   "title": "Umbenennen im selben Ordner",
+   "mode": "start",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "doku/datenblatt.pdf: renamed→doku/datenblatt_v2.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→doku/datenblatt_v2.pdf"
+    },
+    {
+     "exp": "doku/notiz-0.txt: unchanged",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "unchanged"
+    }
+   ],
+   "postError": null,
+   "info": {},
+   "ms": 463.11933100000005
+  },
+  {
+   "id": "2",
+   "group": 2,
+   "title": "Verschieben in anderen Ordner",
+   "mode": "start",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "cad/gehaeuse.step: renamed→cad/archiv/gehaeuse.step",
+     "outcome": "auto-richtig",
+     "got": "renamed→cad/archiv/gehaeuse.step"
+    }
+   ],
+   "postError": null,
+   "info": {},
+   "ms": 499.402876
+  },
+  {
+   "id": "3",
+   "group": 3,
+   "title": "Umbenennen und Verschieben zugleich",
+   "mode": "start",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "bilder/IMG_0001.jpg: renamed→doku/platine-oben.jpg",
+     "outcome": "auto-richtig",
+     "got": "renamed→doku/platine-oben.jpg"
+    }
+   ],
+   "postError": null,
+   "info": {},
+   "ms": 499.37537
+  },
+  {
+   "id": "4",
+   "group": 4,
+   "title": "Ganzen Ordner umbenennen (60 Dateien, darunter 2 inhaltsgleiche)",
+   "mode": "start",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "lieferanten/sub0/teil-0.pdf: renamed→zulieferer/sub0/teil-0.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub0/teil-0.pdf"
+    },
+    {
+     "exp": "lieferanten/sub1/teil-1.pdf: renamed→zulieferer/sub1/teil-1.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub1/teil-1.pdf"
+    },
+    {
+     "exp": "lieferanten/sub2/teil-2.pdf: renamed→zulieferer/sub2/teil-2.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub2/teil-2.pdf"
+    },
+    {
+     "exp": "lieferanten/sub3/teil-3.pdf: renamed→zulieferer/sub3/teil-3.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub3/teil-3.pdf"
+    },
+    {
+     "exp": "lieferanten/sub0/teil-4.pdf: renamed→zulieferer/sub0/teil-4.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub0/teil-4.pdf"
+    },
+    {
+     "exp": "lieferanten/sub1/teil-5.pdf: renamed→zulieferer/sub1/teil-5.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub1/teil-5.pdf"
+    },
+    {
+     "exp": "lieferanten/sub2/teil-6.pdf: renamed→zulieferer/sub2/teil-6.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub2/teil-6.pdf"
+    },
+    {
+     "exp": "lieferanten/sub3/teil-7.pdf: renamed→zulieferer/sub3/teil-7.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub3/teil-7.pdf"
+    },
+    {
+     "exp": "lieferanten/sub0/teil-8.pdf: renamed→zulieferer/sub0/teil-8.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub0/teil-8.pdf"
+    },
+    {
+     "exp": "lieferanten/sub1/teil-9.pdf: renamed→zulieferer/sub1/teil-9.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub1/teil-9.pdf"
+    },
+    {
+     "exp": "lieferanten/sub2/teil-10.pdf: renamed→zulieferer/sub2/teil-10.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub2/teil-10.pdf"
+    },
+    {
+     "exp": "lieferanten/sub3/teil-11.pdf: renamed→zulieferer/sub3/teil-11.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub3/teil-11.pdf"
+    },
+    {
+     "exp": "lieferanten/sub0/teil-12.pdf: renamed→zulieferer/sub0/teil-12.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub0/teil-12.pdf"
+    },
+    {
+     "exp": "lieferanten/sub1/teil-13.pdf: renamed→zulieferer/sub1/teil-13.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub1/teil-13.pdf"
+    },
+    {
+     "exp": "lieferanten/sub2/teil-14.pdf: renamed→zulieferer/sub2/teil-14.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub2/teil-14.pdf"
+    },
+    {
+     "exp": "lieferanten/sub3/teil-15.pdf: renamed→zulieferer/sub3/teil-15.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub3/teil-15.pdf"
+    },
+    {
+     "exp": "lieferanten/sub0/teil-16.pdf: renamed→zulieferer/sub0/teil-16.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub0/teil-16.pdf"
+    },
+    {
+     "exp": "lieferanten/sub1/teil-17.pdf: renamed→zulieferer/sub1/teil-17.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub1/teil-17.pdf"
+    },
+    {
+     "exp": "lieferanten/sub2/teil-18.pdf: renamed→zulieferer/sub2/teil-18.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub2/teil-18.pdf"
+    },
+    {
+     "exp": "lieferanten/sub3/teil-19.pdf: renamed→zulieferer/sub3/teil-19.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub3/teil-19.pdf"
+    },
+    {
+     "exp": "lieferanten/sub0/teil-20.pdf: renamed→zulieferer/sub0/teil-20.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub0/teil-20.pdf"
+    },
+    {
+     "exp": "lieferanten/sub1/teil-21.pdf: renamed→zulieferer/sub1/teil-21.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub1/teil-21.pdf"
+    },
+    {
+     "exp": "lieferanten/sub2/teil-22.pdf: renamed→zulieferer/sub2/teil-22.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub2/teil-22.pdf"
+    },
+    {
+     "exp": "lieferanten/sub3/teil-23.pdf: renamed→zulieferer/sub3/teil-23.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub3/teil-23.pdf"
+    },
+    {
+     "exp": "lieferanten/sub0/teil-24.pdf: renamed→zulieferer/sub0/teil-24.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub0/teil-24.pdf"
+    },
+    {
+     "exp": "lieferanten/sub1/teil-25.pdf: renamed→zulieferer/sub1/teil-25.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub1/teil-25.pdf"
+    },
+    {
+     "exp": "lieferanten/sub2/teil-26.pdf: renamed→zulieferer/sub2/teil-26.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub2/teil-26.pdf"
+    },
+    {
+     "exp": "lieferanten/sub3/teil-27.pdf: renamed→zulieferer/sub3/teil-27.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub3/teil-27.pdf"
+    },
+    {
+     "exp": "lieferanten/sub0/teil-28.pdf: renamed→zulieferer/sub0/teil-28.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub0/teil-28.pdf"
+    },
+    {
+     "exp": "lieferanten/sub1/teil-29.pdf: renamed→zulieferer/sub1/teil-29.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub1/teil-29.pdf"
+    },
+    {
+     "exp": "lieferanten/sub2/teil-30.pdf: renamed→zulieferer/sub2/teil-30.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub2/teil-30.pdf"
+    },
+    {
+     "exp": "lieferanten/sub3/teil-31.pdf: renamed→zulieferer/sub3/teil-31.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub3/teil-31.pdf"
+    },
+    {
+     "exp": "lieferanten/sub0/teil-32.pdf: renamed→zulieferer/sub0/teil-32.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub0/teil-32.pdf"
+    },
+    {
+     "exp": "lieferanten/sub1/teil-33.pdf: renamed→zulieferer/sub1/teil-33.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub1/teil-33.pdf"
+    },
+    {
+     "exp": "lieferanten/sub2/teil-34.pdf: renamed→zulieferer/sub2/teil-34.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub2/teil-34.pdf"
+    },
+    {
+     "exp": "lieferanten/sub3/teil-35.pdf: renamed→zulieferer/sub3/teil-35.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub3/teil-35.pdf"
+    },
+    {
+     "exp": "lieferanten/sub0/teil-36.pdf: renamed→zulieferer/sub0/teil-36.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub0/teil-36.pdf"
+    },
+    {
+     "exp": "lieferanten/sub1/teil-37.pdf: renamed→zulieferer/sub1/teil-37.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub1/teil-37.pdf"
+    },
+    {
+     "exp": "lieferanten/sub2/teil-38.pdf: renamed→zulieferer/sub2/teil-38.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub2/teil-38.pdf"
+    },
+    {
+     "exp": "lieferanten/sub3/teil-39.pdf: renamed→zulieferer/sub3/teil-39.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub3/teil-39.pdf"
+    },
+    {
+     "exp": "lieferanten/sub0/teil-40.pdf: renamed→zulieferer/sub0/teil-40.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub0/teil-40.pdf"
+    },
+    {
+     "exp": "lieferanten/sub1/teil-41.pdf: renamed→zulieferer/sub1/teil-41.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub1/teil-41.pdf"
+    },
+    {
+     "exp": "lieferanten/sub2/teil-42.pdf: renamed→zulieferer/sub2/teil-42.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub2/teil-42.pdf"
+    },
+    {
+     "exp": "lieferanten/sub3/teil-43.pdf: renamed→zulieferer/sub3/teil-43.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub3/teil-43.pdf"
+    },
+    {
+     "exp": "lieferanten/sub0/teil-44.pdf: renamed→zulieferer/sub0/teil-44.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub0/teil-44.pdf"
+    },
+    {
+     "exp": "lieferanten/sub1/teil-45.pdf: renamed→zulieferer/sub1/teil-45.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub1/teil-45.pdf"
+    },
+    {
+     "exp": "lieferanten/sub2/teil-46.pdf: renamed→zulieferer/sub2/teil-46.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub2/teil-46.pdf"
+    },
+    {
+     "exp": "lieferanten/sub3/teil-47.pdf: renamed→zulieferer/sub3/teil-47.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub3/teil-47.pdf"
+    },
+    {
+     "exp": "lieferanten/sub0/teil-48.pdf: renamed→zulieferer/sub0/teil-48.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub0/teil-48.pdf"
+    },
+    {
+     "exp": "lieferanten/sub1/teil-49.pdf: renamed→zulieferer/sub1/teil-49.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub1/teil-49.pdf"
+    },
+    {
+     "exp": "lieferanten/sub2/teil-50.pdf: renamed→zulieferer/sub2/teil-50.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub2/teil-50.pdf"
+    },
+    {
+     "exp": "lieferanten/sub3/teil-51.pdf: renamed→zulieferer/sub3/teil-51.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub3/teil-51.pdf"
+    },
+    {
+     "exp": "lieferanten/sub0/teil-52.pdf: renamed→zulieferer/sub0/teil-52.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub0/teil-52.pdf"
+    },
+    {
+     "exp": "lieferanten/sub1/teil-53.pdf: renamed→zulieferer/sub1/teil-53.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub1/teil-53.pdf"
+    },
+    {
+     "exp": "lieferanten/sub2/teil-54.pdf: renamed→zulieferer/sub2/teil-54.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub2/teil-54.pdf"
+    },
+    {
+     "exp": "lieferanten/sub3/teil-55.pdf: renamed→zulieferer/sub3/teil-55.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub3/teil-55.pdf"
+    },
+    {
+     "exp": "lieferanten/sub0/teil-56.pdf: renamed→zulieferer/sub0/teil-56.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub0/teil-56.pdf"
+    },
+    {
+     "exp": "lieferanten/sub1/teil-57.pdf: renamed→zulieferer/sub1/teil-57.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub1/teil-57.pdf"
+    },
+    {
+     "exp": "lieferanten/agb-a.pdf: renamed→zulieferer/agb-a.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/agb-a.pdf"
+    },
+    {
+     "exp": "lieferanten/agb-b.pdf: renamed→zulieferer/agb-b.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/agb-b.pdf"
+    }
+   ],
+   "postError": null,
+   "info": {},
+   "ms": 489.93050700000003
+  },
+  {
+   "id": "5a",
+   "group": 5,
+   "title": "Umbenannt + Inhalt geändert (in-place, Datei-ID bleibt), ähnlicher Name",
+   "mode": "start",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "mech/halter.FCStd: question mit mech/halter_v2.FCStd",
+     "outcome": "rueckfrage-richtig",
+     "got": "question(content-changed)[mech/halter_v2.FCStd]",
+     "top1": true
+    },
+    {
+     "exp": "neu mech/halter_v2.FCStd",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "neu"
+    }
+   ],
+   "postError": null,
+   "info": {},
+   "ms": 503.13722400000006
+  },
+  {
+   "id": "5b",
+   "group": 5,
+   "title": "Umbenannt + geändert per sicherem Speichern (neue Datei-ID), anderer Name, gleicher Ordner, ähnliche Größe",
+   "mode": "start",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "elektro/stueckliste.csv: question mit elektro/BOM-final.csv",
+     "outcome": "rueckfrage-richtig",
+     "got": "question(content-changed)[elektro/BOM-final.csv]",
+     "top1": true
+    }
+   ],
+   "postError": null,
+   "info": {},
+   "ms": 502.78756999999996
+  },
+  {
+   "id": "5c",
+   "group": 5,
+   "title": "Umbenannt + stark geändert, anderer Ordner, unähnlicher Name, neue Datei-ID (Grenzfall)",
+   "mode": "start",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "a/konzept.odt: missing-or-question mit b/pflichtenheft-2027.odt",
+     "outcome": "rueckfrage-richtig",
+     "got": "question(content-changed)[b/pflichtenheft-2027.odt]",
+     "top1": true
+    },
+    {
+     "exp": "neu b/pflichtenheft-2027.odt",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "neu"
+    }
+   ],
+   "postError": null,
+   "info": {},
+   "ms": 503.0061169999999
+  },
+  {
+   "id": "6a",
+   "group": 6,
+   "title": "Zwei inhaltsgleiche Dateien, eine umbenannt",
+   "mode": "start",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "norm/din-a.pdf: renamed→norm/din-912.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→norm/din-912.pdf"
+    },
+    {
+     "exp": "norm/din-b.pdf: unchanged",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "unchanged"
+    }
+   ],
+   "postError": null,
+   "info": {},
+   "ms": 499.30730399999993
+  },
+  {
+   "id": "6b",
+   "group": 6,
+   "title": "Zwei inhaltsgleiche Dateien, beide umbenannt (verschiedene neue Namen)",
+   "mode": "start",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "norm/din-a.pdf: question mit norm/x1.pdf",
+     "outcome": "rueckfrage-richtig",
+     "got": "question(ambiguous-hash)[norm/x1.pdf,norm/x2.pdf]",
+     "top1": true
+    },
+    {
+     "exp": "norm/din-b.pdf: question mit norm/x2.pdf",
+     "outcome": "rueckfrage-richtig",
+     "got": "question(ambiguous-hash)[norm/x2.pdf,norm/x1.pdf]",
+     "top1": true
+    }
+   ],
+   "postError": null,
+   "info": {},
+   "ms": 499.6347029999997
+  },
+  {
+   "id": "6c",
+   "group": 6,
+   "title": "Zwei inhaltsgleiche Dateien, beide mit gleichem Namen verschoben",
+   "mode": "start",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "alt/din-a.pdf: renamed→neu/din-a.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→neu/din-a.pdf"
+    },
+    {
+     "exp": "alt/din-b.pdf: renamed→neu/din-b.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→neu/din-b.pdf"
+    }
+   ],
+   "postError": null,
+   "info": {},
+   "ms": 503.8974280000002
+  },
+  {
+   "id": "7",
+   "group": 7,
+   "title": "Kopie (Original bleibt)",
+   "mode": "start",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "cad/platte.step: unchanged",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "unchanged"
+    },
+    {
+     "exp": "neu cad/platte - Kopie.step",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "neu"
+    }
+   ],
+   "postError": null,
+   "info": {},
+   "ms": 502.6260659999998
+  },
+  {
+   "id": "8a",
+   "group": 8,
+   "title": "Löschen",
+   "mode": "start",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "x/alt.pdf: missing",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "missing"
+    }
+   ],
+   "postError": null,
+   "info": {},
+   "ms": 0.5428510000001552
+  },
+  {
+   "id": "8b",
+   "group": 8,
+   "title": "Neue Datei",
+   "mode": "start",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "neu x/neu.pdf",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "neu"
+    },
+    {
+     "exp": "x/notiz-0.txt: unchanged",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "unchanged"
+    }
+   ],
+   "postError": null,
+   "info": {},
+   "ms": 502.46431500000017
+  },
+  {
+   "id": "9",
+   "group": 9,
+   "title": "Nur Groß-/Kleinschreibung (Gehaeuse.STEP → gehaeuse.step)",
+   "mode": "start",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "cad/Gehaeuse.STEP: renamed→cad/gehaeuse.step",
+     "outcome": "auto-richtig",
+     "got": "renamed→cad/gehaeuse.step"
+    }
+   ],
+   "postError": null,
+   "info": {},
+   "ms": 495.42853899999955
+  },
+  {
+   "id": "10a",
+   "group": 10,
+   "title": "Umlaut-Name als NFC angelegt, unverändert",
+   "mode": "start",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "u/Gehäuse-Übersicht.pdf: unchanged",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "unchanged"
+    }
+   ],
+   "postError": null,
+   "info": {},
+   "ms": 0.5107990000005884
+  },
+  {
+   "id": "10b",
+   "group": 10,
+   "title": "Umlaut-Name als NFD angelegt (Schlüssel muss NFC sein), unverändert",
+   "mode": "start",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "u/Gehäuse-Übersicht.pdf: unchanged",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "unchanged"
+    }
+   ],
+   "postError": null,
+   "info": {
+    "rawNames": [
+     "NFD"
+    ]
+   },
+   "ms": 0.5910370000001421
+  },
+  {
+   "id": "10c",
+   "group": 10,
+   "title": "Umlaut-Datei NFC → NFD umbenannt (gleicher sichtbarer Name)",
+   "mode": "start",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "u/Gehäuse-Übersicht.pdf: unchanged",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "unchanged"
+    }
+   ],
+   "postError": null,
+   "info": {
+    "rawNames": [
+     "NFD"
+    ]
+   },
+   "ms": 0.47835699999995995
+  },
+  {
+   "id": "10d",
+   "group": 10,
+   "title": "Zweite Datei mit NFD-Namen neben NFC-Datei anlegen",
+   "mode": "start",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "u/Gehäuse-Übersicht.pdf: question",
+     "outcome": "rueckfrage-richtig",
+     "got": "question(name-conflict)[/tmp/sc10d-wpieb0/u/Gehäuse-Übersicht.pdf,/tmp/sc10d-wpieb0/u/Gehäuse-Übersicht.pdf]"
+    }
+   ],
+   "postError": null,
+   "info": {
+    "rawNames": [
+     "NFD",
+     "NFC"
+    ],
+    "twoFiles": true
+   },
+   "ms": 0.5383310000006531
+  },
+  {
+   "id": "10e",
+   "group": 10,
+   "title": "Umlaut-Datei verschoben, neuer Name in NFD geschrieben",
+   "mode": "start",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "u/plan.pdf: renamed→ü/Plän.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→ü/Plän.pdf"
+    }
+   ],
+   "postError": null,
+   "info": {},
+   "ms": 500.1939170000005
+  },
+  {
+   "id": "11a",
+   "group": 11,
+   "title": "Sicheres Speichern (tmp schreiben, über Original umbenennen)",
+   "mode": "start",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "doku/spez.docx: modified",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "modified"
+    },
+    {
+     "exp": "nicht neu doku/spez.docx.tmp",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "ignoriert"
+    }
+   ],
+   "postError": null,
+   "info": {},
+   "ms": 502.5651080000007
+  },
+  {
+   "id": "11b",
+   "group": 11,
+   "title": "Sicheres Speichern mit Sicherungskopie (datei → datei.bak, neue datei)",
+   "mode": "start",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "doku/spez.docx: modified",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "modified"
+    },
+    {
+     "exp": "nicht neu doku/spez.docx.bak",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "ignoriert"
+    }
+   ],
+   "postError": null,
+   "info": {},
+   "ms": 502.4778060000008
+  },
+  {
+   "id": "11c",
+   "group": 11,
+   "title": "Office-Muster (Original → ~WRL0001.tmp, ~$-Sperrdatei, neue Datei, Aufräumen)",
+   "mode": "start",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "doku/kalk.xlsx: modified",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "modified"
+    }
+   ],
+   "postError": null,
+   "info": {},
+   "ms": 506.8178059999991
+  },
+  {
+   "id": "11d",
+   "group": 11,
+   "title": "Hilfsdateien werden ignoriert",
+   "mode": "start",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "cad/teil.FCStd: unchanged",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "unchanged"
+    },
+    {
+     "exp": "nicht neu cad/.DS_Store",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "ignoriert"
+    },
+    {
+     "exp": "nicht neu cad/~$teil.xlsx",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "ignoriert"
+    },
+    {
+     "exp": "nicht neu cad/teil.FCStd1",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "ignoriert"
+    },
+    {
+     "exp": "nicht neu cad/proj-backups/proj-2026.zip",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "ignoriert"
+    },
+    {
+     "exp": "nicht neu cad/.~lock.teil.ods#",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "ignoriert"
+    },
+    {
+     "exp": "nicht neu cad/x.tmp",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "ignoriert"
+    },
+    {
+     "exp": "nicht neu cad/fp-info-cache",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "ignoriert"
+    },
+    {
+     "exp": "nicht neu cad/~proj.kicad_sch.lck",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "ignoriert"
+    }
+   ],
+   "postError": null,
+   "info": {},
+   "ms": 0.9587309999988065
+  },
+  {
+   "id": "12",
+   "group": 12,
+   "title": "Datei wird während des Abgleichs noch geschrieben",
+   "mode": "start",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "log/messung.csv: modified",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "modified"
+    },
+    {
+     "exp": "neu log/neu-wachsend.bin",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "neu"
+    }
+   ],
+   "postError": null,
+   "info": {},
+   "ms": 3562.1737840000005
+  },
+  {
+   "id": "13a",
+   "group": 13,
+   "title": "KiCad: Projektordner umbenennen/verschieben",
+   "mode": "start",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "hw/motor/motor: renamed→archiv/motorsteuerung/motor",
+     "outcome": "auto-richtig",
+     "got": "renamed→archiv/motorsteuerung/motor"
+    }
+   ],
+   "postError": null,
+   "info": {},
+   "ms": 498.77949400000034
+  },
+  {
+   "id": "13b1",
+   "group": 13,
+   "title": "KiCad: Speichern unter neuem Namen (neuer Ordner, alter gelöscht), Unterblätter ohne Projektnamen",
+   "mode": "start",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "hw/motor/motor: renamed→hw/antrieb/antrieb",
+     "outcome": "auto-richtig",
+     "got": "renamed→hw/antrieb/antrieb"
+    }
+   ],
+   "postError": null,
+   "info": {},
+   "ms": 506.208713
+  },
+  {
+   "id": "13b2",
+   "group": 13,
+   "title": "KiCad: Speichern unter (KiCad-8-realistisch: Projektname in allen Blättern), alter gelöscht",
+   "mode": "start",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "hw/motor/motor: question mit hw/antrieb/antrieb.kicad_pro",
+     "outcome": "rueckfrage-richtig",
+     "got": "question(bundle-partial)[hw/antrieb/antrieb.kicad_pro]",
+     "top1": true
+    }
+   ],
+   "postError": null,
+   "info": {},
+   "ms": 505.4881540000006
+  },
+  {
+   "id": "13b3",
+   "group": 13,
+   "title": "KiCad: Speichern unter, altes Projekt bleibt",
+   "mode": "start",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "hw/motor/motor: unchanged",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "unchanged"
+    },
+    {
+     "exp": "neu hw/antrieb/antrieb.kicad_pro",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "neu"
+    }
+   ],
+   "postError": null,
+   "info": {},
+   "ms": 504.95381500000076
+  },
+  {
+   "id": "13c",
+   "group": 13,
+   "title": "KiCad: nur ein Blatt geändert",
+   "mode": "start",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "hw/motor/motor: modified",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "modified"
+    },
+    {
+     "exp": "nicht neu hw/motor/power.kicad_sch",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "ignoriert"
+    }
+   ],
+   "postError": null,
+   "info": {},
+   "ms": 502.9294740000005
+  },
+  {
+   "id": "15",
+   "group": 15,
+   "title": "Umbenannt UND am alten Pfad neue Datei angelegt",
+   "mode": "start",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "cad/rahmen.step: question mit cad/rahmen-alt.step",
+     "outcome": "rueckfrage-richtig",
+     "got": "question(modified-or-replaced)[cad/rahmen.step,cad/rahmen-alt.step]",
+     "top1": false
+    }
+   ],
+   "postError": null,
+   "info": {},
+   "ms": 501.35686800000076
+  },
+  {
+   "id": "1",
+   "group": 1,
+   "title": "Umbenennen im selben Ordner",
+   "mode": "live",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "doku/datenblatt.pdf: renamed→doku/datenblatt_v2.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→doku/datenblatt_v2.pdf"
+    },
+    {
+     "exp": "doku/notiz-0.txt: unchanged",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "unchanged"
+    }
+   ],
+   "postError": null,
+   "info": {},
+   "ms": 956.8991269999988,
+   "decisionMs": 153.54236299999866,
+   "events": [
+    {
+     "dt": 0.5,
+     "type": "delete",
+     "path": "doku/datenblatt.pdf"
+    },
+    {
+     "dt": 0.5,
+     "type": "create",
+     "path": "doku/datenblatt_v2.pdf"
+    }
+   ],
+   "eventCount": 2,
+   "batches": 1
+  },
+  {
+   "id": "2",
+   "group": 2,
+   "title": "Verschieben in anderen Ordner",
+   "mode": "live",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "cad/gehaeuse.step: renamed→cad/archiv/gehaeuse.step",
+     "outcome": "auto-richtig",
+     "got": "renamed→cad/archiv/gehaeuse.step"
+    }
+   ],
+   "postError": null,
+   "info": {},
+   "ms": 955.4454129999976,
+   "decisionMs": 152.33150100000057,
+   "events": [
+    {
+     "dt": 0.5,
+     "type": "create",
+     "path": "cad/archiv/gehaeuse.step"
+    },
+    {
+     "dt": 0.5,
+     "type": "delete",
+     "path": "cad/gehaeuse.step"
+    }
+   ],
+   "eventCount": 2,
+   "batches": 1
+  },
+  {
+   "id": "3",
+   "group": 3,
+   "title": "Umbenennen und Verschieben zugleich",
+   "mode": "live",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "bilder/IMG_0001.jpg: renamed→doku/platine-oben.jpg",
+     "outcome": "auto-richtig",
+     "got": "renamed→doku/platine-oben.jpg"
+    }
+   ],
+   "postError": null,
+   "info": {},
+   "ms": 954.9720620000007,
+   "decisionMs": 152.07843600000342,
+   "events": [
+    {
+     "dt": 0.4,
+     "type": "delete",
+     "path": "bilder/IMG_0001.jpg"
+    },
+    {
+     "dt": 0.4,
+     "type": "create",
+     "path": "doku/platine-oben.jpg"
+    }
+   ],
+   "eventCount": 2,
+   "batches": 1
+  },
+  {
+   "id": "4",
+   "group": 4,
+   "title": "Ganzen Ordner umbenennen (60 Dateien, darunter 2 inhaltsgleiche)",
+   "mode": "live",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "lieferanten/sub0/teil-0.pdf: renamed→zulieferer/sub0/teil-0.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub0/teil-0.pdf"
+    },
+    {
+     "exp": "lieferanten/sub1/teil-1.pdf: renamed→zulieferer/sub1/teil-1.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub1/teil-1.pdf"
+    },
+    {
+     "exp": "lieferanten/sub2/teil-2.pdf: renamed→zulieferer/sub2/teil-2.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub2/teil-2.pdf"
+    },
+    {
+     "exp": "lieferanten/sub3/teil-3.pdf: renamed→zulieferer/sub3/teil-3.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub3/teil-3.pdf"
+    },
+    {
+     "exp": "lieferanten/sub0/teil-4.pdf: renamed→zulieferer/sub0/teil-4.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub0/teil-4.pdf"
+    },
+    {
+     "exp": "lieferanten/sub1/teil-5.pdf: renamed→zulieferer/sub1/teil-5.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub1/teil-5.pdf"
+    },
+    {
+     "exp": "lieferanten/sub2/teil-6.pdf: renamed→zulieferer/sub2/teil-6.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub2/teil-6.pdf"
+    },
+    {
+     "exp": "lieferanten/sub3/teil-7.pdf: renamed→zulieferer/sub3/teil-7.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub3/teil-7.pdf"
+    },
+    {
+     "exp": "lieferanten/sub0/teil-8.pdf: renamed→zulieferer/sub0/teil-8.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub0/teil-8.pdf"
+    },
+    {
+     "exp": "lieferanten/sub1/teil-9.pdf: renamed→zulieferer/sub1/teil-9.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub1/teil-9.pdf"
+    },
+    {
+     "exp": "lieferanten/sub2/teil-10.pdf: renamed→zulieferer/sub2/teil-10.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub2/teil-10.pdf"
+    },
+    {
+     "exp": "lieferanten/sub3/teil-11.pdf: renamed→zulieferer/sub3/teil-11.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub3/teil-11.pdf"
+    },
+    {
+     "exp": "lieferanten/sub0/teil-12.pdf: renamed→zulieferer/sub0/teil-12.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub0/teil-12.pdf"
+    },
+    {
+     "exp": "lieferanten/sub1/teil-13.pdf: renamed→zulieferer/sub1/teil-13.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub1/teil-13.pdf"
+    },
+    {
+     "exp": "lieferanten/sub2/teil-14.pdf: renamed→zulieferer/sub2/teil-14.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub2/teil-14.pdf"
+    },
+    {
+     "exp": "lieferanten/sub3/teil-15.pdf: renamed→zulieferer/sub3/teil-15.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub3/teil-15.pdf"
+    },
+    {
+     "exp": "lieferanten/sub0/teil-16.pdf: renamed→zulieferer/sub0/teil-16.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub0/teil-16.pdf"
+    },
+    {
+     "exp": "lieferanten/sub1/teil-17.pdf: renamed→zulieferer/sub1/teil-17.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub1/teil-17.pdf"
+    },
+    {
+     "exp": "lieferanten/sub2/teil-18.pdf: renamed→zulieferer/sub2/teil-18.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub2/teil-18.pdf"
+    },
+    {
+     "exp": "lieferanten/sub3/teil-19.pdf: renamed→zulieferer/sub3/teil-19.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub3/teil-19.pdf"
+    },
+    {
+     "exp": "lieferanten/sub0/teil-20.pdf: renamed→zulieferer/sub0/teil-20.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub0/teil-20.pdf"
+    },
+    {
+     "exp": "lieferanten/sub1/teil-21.pdf: renamed→zulieferer/sub1/teil-21.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub1/teil-21.pdf"
+    },
+    {
+     "exp": "lieferanten/sub2/teil-22.pdf: renamed→zulieferer/sub2/teil-22.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub2/teil-22.pdf"
+    },
+    {
+     "exp": "lieferanten/sub3/teil-23.pdf: renamed→zulieferer/sub3/teil-23.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub3/teil-23.pdf"
+    },
+    {
+     "exp": "lieferanten/sub0/teil-24.pdf: renamed→zulieferer/sub0/teil-24.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub0/teil-24.pdf"
+    },
+    {
+     "exp": "lieferanten/sub1/teil-25.pdf: renamed→zulieferer/sub1/teil-25.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub1/teil-25.pdf"
+    },
+    {
+     "exp": "lieferanten/sub2/teil-26.pdf: renamed→zulieferer/sub2/teil-26.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub2/teil-26.pdf"
+    },
+    {
+     "exp": "lieferanten/sub3/teil-27.pdf: renamed→zulieferer/sub3/teil-27.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub3/teil-27.pdf"
+    },
+    {
+     "exp": "lieferanten/sub0/teil-28.pdf: renamed→zulieferer/sub0/teil-28.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub0/teil-28.pdf"
+    },
+    {
+     "exp": "lieferanten/sub1/teil-29.pdf: renamed→zulieferer/sub1/teil-29.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub1/teil-29.pdf"
+    },
+    {
+     "exp": "lieferanten/sub2/teil-30.pdf: renamed→zulieferer/sub2/teil-30.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub2/teil-30.pdf"
+    },
+    {
+     "exp": "lieferanten/sub3/teil-31.pdf: renamed→zulieferer/sub3/teil-31.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub3/teil-31.pdf"
+    },
+    {
+     "exp": "lieferanten/sub0/teil-32.pdf: renamed→zulieferer/sub0/teil-32.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub0/teil-32.pdf"
+    },
+    {
+     "exp": "lieferanten/sub1/teil-33.pdf: renamed→zulieferer/sub1/teil-33.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub1/teil-33.pdf"
+    },
+    {
+     "exp": "lieferanten/sub2/teil-34.pdf: renamed→zulieferer/sub2/teil-34.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub2/teil-34.pdf"
+    },
+    {
+     "exp": "lieferanten/sub3/teil-35.pdf: renamed→zulieferer/sub3/teil-35.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub3/teil-35.pdf"
+    },
+    {
+     "exp": "lieferanten/sub0/teil-36.pdf: renamed→zulieferer/sub0/teil-36.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub0/teil-36.pdf"
+    },
+    {
+     "exp": "lieferanten/sub1/teil-37.pdf: renamed→zulieferer/sub1/teil-37.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub1/teil-37.pdf"
+    },
+    {
+     "exp": "lieferanten/sub2/teil-38.pdf: renamed→zulieferer/sub2/teil-38.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub2/teil-38.pdf"
+    },
+    {
+     "exp": "lieferanten/sub3/teil-39.pdf: renamed→zulieferer/sub3/teil-39.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub3/teil-39.pdf"
+    },
+    {
+     "exp": "lieferanten/sub0/teil-40.pdf: renamed→zulieferer/sub0/teil-40.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub0/teil-40.pdf"
+    },
+    {
+     "exp": "lieferanten/sub1/teil-41.pdf: renamed→zulieferer/sub1/teil-41.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub1/teil-41.pdf"
+    },
+    {
+     "exp": "lieferanten/sub2/teil-42.pdf: renamed→zulieferer/sub2/teil-42.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub2/teil-42.pdf"
+    },
+    {
+     "exp": "lieferanten/sub3/teil-43.pdf: renamed→zulieferer/sub3/teil-43.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub3/teil-43.pdf"
+    },
+    {
+     "exp": "lieferanten/sub0/teil-44.pdf: renamed→zulieferer/sub0/teil-44.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub0/teil-44.pdf"
+    },
+    {
+     "exp": "lieferanten/sub1/teil-45.pdf: renamed→zulieferer/sub1/teil-45.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub1/teil-45.pdf"
+    },
+    {
+     "exp": "lieferanten/sub2/teil-46.pdf: renamed→zulieferer/sub2/teil-46.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub2/teil-46.pdf"
+    },
+    {
+     "exp": "lieferanten/sub3/teil-47.pdf: renamed→zulieferer/sub3/teil-47.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub3/teil-47.pdf"
+    },
+    {
+     "exp": "lieferanten/sub0/teil-48.pdf: renamed→zulieferer/sub0/teil-48.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub0/teil-48.pdf"
+    },
+    {
+     "exp": "lieferanten/sub1/teil-49.pdf: renamed→zulieferer/sub1/teil-49.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub1/teil-49.pdf"
+    },
+    {
+     "exp": "lieferanten/sub2/teil-50.pdf: renamed→zulieferer/sub2/teil-50.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub2/teil-50.pdf"
+    },
+    {
+     "exp": "lieferanten/sub3/teil-51.pdf: renamed→zulieferer/sub3/teil-51.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub3/teil-51.pdf"
+    },
+    {
+     "exp": "lieferanten/sub0/teil-52.pdf: renamed→zulieferer/sub0/teil-52.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub0/teil-52.pdf"
+    },
+    {
+     "exp": "lieferanten/sub1/teil-53.pdf: renamed→zulieferer/sub1/teil-53.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub1/teil-53.pdf"
+    },
+    {
+     "exp": "lieferanten/sub2/teil-54.pdf: renamed→zulieferer/sub2/teil-54.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub2/teil-54.pdf"
+    },
+    {
+     "exp": "lieferanten/sub3/teil-55.pdf: renamed→zulieferer/sub3/teil-55.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub3/teil-55.pdf"
+    },
+    {
+     "exp": "lieferanten/sub0/teil-56.pdf: renamed→zulieferer/sub0/teil-56.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub0/teil-56.pdf"
+    },
+    {
+     "exp": "lieferanten/sub1/teil-57.pdf: renamed→zulieferer/sub1/teil-57.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/sub1/teil-57.pdf"
+    },
+    {
+     "exp": "lieferanten/agb-a.pdf: renamed→zulieferer/agb-a.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/agb-a.pdf"
+    },
+    {
+     "exp": "lieferanten/agb-b.pdf: renamed→zulieferer/agb-b.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→zulieferer/agb-b.pdf"
+    }
+   ],
+   "postError": null,
+   "info": {},
+   "ms": 986.7800859999988,
+   "decisionMs": 167.16011900000012,
+   "events": [
+    {
+     "dt": 0.4,
+     "type": "delete",
+     "path": "lieferanten"
+    },
+    {
+     "dt": 0.4,
+     "type": "create",
+     "path": "zulieferer"
+    }
+   ],
+   "eventCount": 2,
+   "batches": 1
+  },
+  {
+   "id": "5a",
+   "group": 5,
+   "title": "Umbenannt + Inhalt geändert (in-place, Datei-ID bleibt), ähnlicher Name",
+   "mode": "live",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "mech/halter.FCStd: question mit mech/halter_v2.FCStd",
+     "outcome": "rueckfrage-richtig",
+     "got": "question(content-changed)[mech/halter_v2.FCStd]",
+     "top1": true
+    },
+    {
+     "exp": "neu mech/halter_v2.FCStd",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "neu"
+    }
+   ],
+   "postError": null,
+   "info": {},
+   "ms": 1234.8765170000006,
+   "decisionMs": 420.4085809999997,
+   "events": [
+    {
+     "dt": 0.3,
+     "type": "delete",
+     "path": "mech/halter.FCStd"
+    },
+    {
+     "dt": 0.3,
+     "type": "create",
+     "path": "mech/halter_v2.FCStd"
+    }
+   ],
+   "eventCount": 2,
+   "batches": 1
+  },
+  {
+   "id": "5b",
+   "group": 5,
+   "title": "Umbenannt + geändert per sicherem Speichern (neue Datei-ID), anderer Name, gleicher Ordner, ähnliche Größe",
+   "mode": "live",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "elektro/stueckliste.csv: question mit elektro/BOM-final.csv",
+     "outcome": "rueckfrage-richtig",
+     "got": "question(content-changed)[elektro/BOM-final.csv]",
+     "top1": true
+    }
+   ],
+   "postError": null,
+   "info": {},
+   "ms": 1232.3838810000016,
+   "decisionMs": 421.8104800000001,
+   "events": [
+    {
+     "dt": 0.5,
+     "type": "delete",
+     "path": "elektro/stueckliste.csv"
+    },
+    {
+     "dt": 50.6,
+     "type": "create",
+     "path": "elektro/BOM-final.csv"
+    }
+   ],
+   "eventCount": 2,
+   "batches": 1
+  },
+  {
+   "id": "5c",
+   "group": 5,
+   "title": "Umbenannt + stark geändert, anderer Ordner, unähnlicher Name, neue Datei-ID (Grenzfall)",
+   "mode": "live",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "a/konzept.odt: missing-or-question mit b/pflichtenheft-2027.odt",
+     "outcome": "rueckfrage-richtig",
+     "got": "question(content-changed)[b/pflichtenheft-2027.odt]",
+     "top1": true
+    },
+    {
+     "exp": "neu b/pflichtenheft-2027.odt",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "neu"
+    }
+   ],
+   "postError": null,
+   "info": {},
+   "ms": 1232.4196669999983,
+   "decisionMs": 420.0682310000011,
+   "events": [
+    {
+     "dt": 0.5,
+     "type": "delete",
+     "path": "a/konzept.odt"
+    },
+    {
+     "dt": 50.6,
+     "type": "create",
+     "path": "b/pflichtenheft-2027.odt"
+    }
+   ],
+   "eventCount": 2,
+   "batches": 1
+  },
+  {
+   "id": "6a",
+   "group": 6,
+   "title": "Zwei inhaltsgleiche Dateien, eine umbenannt",
+   "mode": "live",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "norm/din-a.pdf: renamed→norm/din-912.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→norm/din-912.pdf"
+    },
+    {
+     "exp": "norm/din-b.pdf: unchanged",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "unchanged"
+    }
+   ],
+   "postError": null,
+   "info": {},
+   "ms": 955.812077999999,
+   "decisionMs": 151.7145100000016,
+   "events": [
+    {
+     "dt": 0.4,
+     "type": "create",
+     "path": "norm/din-912.pdf"
+    },
+    {
+     "dt": 0.4,
+     "type": "delete",
+     "path": "norm/din-a.pdf"
+    }
+   ],
+   "eventCount": 2,
+   "batches": 1
+  },
+  {
+   "id": "6b",
+   "group": 6,
+   "title": "Zwei inhaltsgleiche Dateien, beide umbenannt (verschiedene neue Namen)",
+   "mode": "live",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "norm/din-a.pdf: question mit norm/x1.pdf",
+     "outcome": "rueckfrage-richtig",
+     "got": "question(ambiguous-hash)[norm/x1.pdf,norm/x2.pdf]",
+     "top1": true
+    },
+    {
+     "exp": "norm/din-b.pdf: question mit norm/x2.pdf",
+     "outcome": "rueckfrage-richtig",
+     "got": "question(ambiguous-hash)[norm/x2.pdf,norm/x1.pdf]",
+     "top1": true
+    }
+   ],
+   "postError": null,
+   "info": {},
+   "ms": 956.0450710000005,
+   "decisionMs": 151.84252600000036,
+   "events": [
+    {
+     "dt": 0.4,
+     "type": "delete",
+     "path": "norm/din-a.pdf"
+    },
+    {
+     "dt": 0.4,
+     "type": "delete",
+     "path": "norm/din-b.pdf"
+    },
+    {
+     "dt": 0.4,
+     "type": "create",
+     "path": "norm/x1.pdf"
+    },
+    {
+     "dt": 0.4,
+     "type": "create",
+     "path": "norm/x2.pdf"
+    }
+   ],
+   "eventCount": 4,
+   "batches": 1
+  },
+  {
+   "id": "6c",
+   "group": 6,
+   "title": "Zwei inhaltsgleiche Dateien, beide mit gleichem Namen verschoben",
+   "mode": "live",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "alt/din-a.pdf: renamed→neu/din-a.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→neu/din-a.pdf"
+    },
+    {
+     "exp": "alt/din-b.pdf: renamed→neu/din-b.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→neu/din-b.pdf"
+    }
+   ],
+   "postError": null,
+   "info": {},
+   "ms": 955.03226,
+   "decisionMs": 151.76833400000032,
+   "events": [
+    {
+     "dt": 0.4,
+     "type": "delete",
+     "path": "alt/din-a.pdf"
+    },
+    {
+     "dt": 0.4,
+     "type": "delete",
+     "path": "alt/din-b.pdf"
+    },
+    {
+     "dt": 0.4,
+     "type": "create",
+     "path": "neu/din-a.pdf"
+    },
+    {
+     "dt": 0.4,
+     "type": "create",
+     "path": "neu/din-b.pdf"
+    }
+   ],
+   "eventCount": 4,
+   "batches": 1
+  },
+  {
+   "id": "7",
+   "group": 7,
+   "title": "Kopie (Original bleibt)",
+   "mode": "live",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "cad/platte.step: unchanged",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "unchanged"
+    },
+    {
+     "exp": "neu cad/platte - Kopie.step",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "neu"
+    }
+   ],
+   "postError": null,
+   "info": {},
+   "ms": 1231.8316300000006,
+   "decisionMs": 420.63817100000233,
+   "events": [
+    {
+     "dt": 0.4,
+     "type": "create",
+     "path": "cad/platte - Kopie.step"
+    }
+   ],
+   "eventCount": 1,
+   "batches": 1
+  },
+  {
+   "id": "8a",
+   "group": 8,
+   "title": "Löschen",
+   "mode": "live",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "x/alt.pdf: missing",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "missing"
+    }
+   ],
+   "postError": null,
+   "info": {},
+   "ms": 956.4211929999983,
+   "decisionMs": 150.39039299999786,
+   "events": [
+    {
+     "dt": 0.3,
+     "type": "delete",
+     "path": "x/alt.pdf"
+    }
+   ],
+   "eventCount": 1,
+   "batches": 1
+  },
+  {
+   "id": "8b",
+   "group": 8,
+   "title": "Neue Datei",
+   "mode": "live",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "neu x/neu.pdf",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "neu"
+    },
+    {
+     "exp": "x/notiz-0.txt: unchanged",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "unchanged"
+    }
+   ],
+   "postError": null,
+   "info": {},
+   "ms": 1232.6766449999996,
+   "decisionMs": 419.53216699999757,
+   "events": [
+    {
+     "dt": 0.3,
+     "type": "create",
+     "path": "x/neu.pdf"
+    }
+   ],
+   "eventCount": 1,
+   "batches": 1
+  },
+  {
+   "id": "9",
+   "group": 9,
+   "title": "Nur Groß-/Kleinschreibung (Gehaeuse.STEP → gehaeuse.step)",
+   "mode": "live",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "cad/Gehaeuse.STEP: renamed→cad/gehaeuse.step",
+     "outcome": "auto-richtig",
+     "got": "renamed→cad/gehaeuse.step"
+    }
+   ],
+   "postError": null,
+   "info": {},
+   "ms": 955.6603590000013,
+   "decisionMs": 151.8941679999989,
+   "events": [
+    {
+     "dt": 0.4,
+     "type": "delete",
+     "path": "cad/Gehaeuse.STEP"
+    },
+    {
+     "dt": 0.4,
+     "type": "create",
+     "path": "cad/gehaeuse.step"
+    }
+   ],
+   "eventCount": 2,
+   "batches": 1
+  },
+  {
+   "id": "10a",
+   "group": 10,
+   "title": "Umlaut-Name als NFC angelegt, unverändert",
+   "mode": "live",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "u/Gehäuse-Übersicht.pdf: unchanged",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "unchanged"
+    }
+   ],
+   "postError": null,
+   "info": {},
+   "ms": 805.736582000005,
+   "events": [],
+   "eventCount": 0,
+   "batches": 0
+  },
+  {
+   "id": "10b",
+   "group": 10,
+   "title": "Umlaut-Name als NFD angelegt (Schlüssel muss NFC sein), unverändert",
+   "mode": "live",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "u/Gehäuse-Übersicht.pdf: unchanged",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "unchanged"
+    }
+   ],
+   "postError": null,
+   "info": {
+    "rawNames": [
+     "NFD"
+    ]
+   },
+   "ms": 804.9537689999997,
+   "events": [],
+   "eventCount": 0,
+   "batches": 0
+  },
+  {
+   "id": "10c",
+   "group": 10,
+   "title": "Umlaut-Datei NFC → NFD umbenannt (gleicher sichtbarer Name)",
+   "mode": "live",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "u/Gehäuse-Übersicht.pdf: unchanged",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "unchanged"
+    }
+   ],
+   "postError": null,
+   "info": {
+    "rawNames": [
+     "NFD"
+    ]
+   },
+   "ms": 954.5362870000026,
+   "decisionMs": 151.4621860000043,
+   "events": [
+    {
+     "dt": 0.3,
+     "type": "create",
+     "path": "u/Gehäuse-Übersicht.pdf"
+    },
+    {
+     "dt": 0.3,
+     "type": "delete",
+     "path": "u/Gehäuse-Übersicht.pdf"
+    }
+   ],
+   "eventCount": 2,
+   "batches": 1
+  },
+  {
+   "id": "10d",
+   "group": 10,
+   "title": "Zweite Datei mit NFD-Namen neben NFC-Datei anlegen",
+   "mode": "live",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "u/Gehäuse-Übersicht.pdf: question",
+     "outcome": "rueckfrage-richtig",
+     "got": "question(name-conflict)[/tmp/sc10d-Mw4yVZ/u/Gehäuse-Übersicht.pdf,/tmp/sc10d-Mw4yVZ/u/Gehäuse-Übersicht.pdf]"
+    }
+   ],
+   "postError": null,
+   "info": {
+    "rawNames": [
+     "NFD",
+     "NFC"
+    ],
+    "twoFiles": true
+   },
+   "ms": 956.5926299999992,
+   "decisionMs": 151.3679110000012,
+   "events": [
+    {
+     "dt": 0.4,
+     "type": "create",
+     "path": "u/Gehäuse-Übersicht.pdf"
+    }
+   ],
+   "eventCount": 1,
+   "batches": 1
+  },
+  {
+   "id": "10e",
+   "group": 10,
+   "title": "Umlaut-Datei verschoben, neuer Name in NFD geschrieben",
+   "mode": "live",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "u/plan.pdf: renamed→ü/Plän.pdf",
+     "outcome": "auto-richtig",
+     "got": "renamed→ü/Plän.pdf"
+    }
+   ],
+   "postError": null,
+   "info": {},
+   "ms": 954.0369259999934,
+   "decisionMs": 152.11981699999887,
+   "events": [
+    {
+     "dt": 0.4,
+     "type": "delete",
+     "path": "u/plan.pdf"
+    },
+    {
+     "dt": 0.4,
+     "type": "create",
+     "path": "ü/Plän.pdf"
+    }
+   ],
+   "eventCount": 2,
+   "batches": 1
+  },
+  {
+   "id": "11a",
+   "group": 11,
+   "title": "Sicheres Speichern (tmp schreiben, über Original umbenennen)",
+   "mode": "live",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "doku/spez.docx: modified",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "modified"
+    },
+    {
+     "exp": "nicht neu doku/spez.docx.tmp",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "ignoriert"
+    }
+   ],
+   "postError": null,
+   "info": {},
+   "ms": 1232.7728470000002,
+   "decisionMs": 419.63702000000194,
+   "events": [
+    {
+     "dt": 0.5,
+     "type": "create",
+     "path": "doku/spez.docx.tmp"
+    },
+    {
+     "dt": 50.5,
+     "type": "create",
+     "path": "doku/spez.docx"
+    },
+    {
+     "dt": 50.5,
+     "type": "delete",
+     "path": "doku/spez.docx.tmp"
+    }
+   ],
+   "eventCount": 3,
+   "batches": 1
+  },
+  {
+   "id": "11b",
+   "group": 11,
+   "title": "Sicheres Speichern mit Sicherungskopie (datei → datei.bak, neue datei)",
+   "mode": "live",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "doku/spez.docx: modified",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "modified"
+    },
+    {
+     "exp": "nicht neu doku/spez.docx.bak",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "ignoriert"
+    }
+   ],
+   "postError": null,
+   "info": {},
+   "ms": 1234.6772500000006,
+   "decisionMs": 420.30980300000374,
+   "events": [
+    {
+     "dt": 0.4,
+     "type": "create",
+     "path": "doku/spez.docx.tmp"
+    },
+    {
+     "dt": 50.5,
+     "type": "update",
+     "path": "doku/spez.docx"
+    },
+    {
+     "dt": 50.5,
+     "type": "create",
+     "path": "doku/spez.docx.bak"
+    },
+    {
+     "dt": 50.5,
+     "type": "delete",
+     "path": "doku/spez.docx.tmp"
+    }
+   ],
+   "eventCount": 4,
+   "batches": 1
+  },
+  {
+   "id": "11c",
+   "group": 11,
+   "title": "Office-Muster (Original → ~WRL0001.tmp, ~$-Sperrdatei, neue Datei, Aufräumen)",
+   "mode": "live",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "doku/kalk.xlsx: modified",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "modified"
+    }
+   ],
+   "postError": null,
+   "info": {},
+   "ms": 1230.735839999994,
+   "decisionMs": 421.3761760000052,
+   "events": [
+    {
+     "dt": 0.6,
+     "type": "create",
+     "path": "doku/~$kalk.xlsx"
+    },
+    {
+     "dt": 50.7,
+     "type": "update",
+     "path": "doku/kalk.xlsx"
+    },
+    {
+     "dt": 50.7,
+     "type": "delete",
+     "path": "doku/~$kalk.xlsx"
+    }
+   ],
+   "eventCount": 3,
+   "batches": 1
+  },
+  {
+   "id": "11d",
+   "group": 11,
+   "title": "Hilfsdateien werden ignoriert",
+   "mode": "live",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "cad/teil.FCStd: unchanged",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "unchanged"
+    },
+    {
+     "exp": "nicht neu cad/.DS_Store",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "ignoriert"
+    },
+    {
+     "exp": "nicht neu cad/~$teil.xlsx",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "ignoriert"
+    },
+    {
+     "exp": "nicht neu cad/teil.FCStd1",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "ignoriert"
+    },
+    {
+     "exp": "nicht neu cad/proj-backups/proj-2026.zip",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "ignoriert"
+    },
+    {
+     "exp": "nicht neu cad/.~lock.teil.ods#",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "ignoriert"
+    },
+    {
+     "exp": "nicht neu cad/x.tmp",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "ignoriert"
+    },
+    {
+     "exp": "nicht neu cad/fp-info-cache",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "ignoriert"
+    },
+    {
+     "exp": "nicht neu cad/~proj.kicad_sch.lck",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "ignoriert"
+    }
+   ],
+   "postError": null,
+   "info": {},
+   "ms": 1005.6546019999951,
+   "events": [
+    {
+     "dt": 0.6,
+     "type": "create",
+     "path": "cad/.DS_Store"
+    },
+    {
+     "dt": 0.6,
+     "type": "create",
+     "path": "cad/~$teil.xlsx"
+    },
+    {
+     "dt": 50.7,
+     "type": "create",
+     "path": "cad/.~lock.teil.ods#"
+    },
+    {
+     "dt": 50.7,
+     "type": "create",
+     "path": "cad/fp-info-cache"
+    },
+    {
+     "dt": 50.7,
+     "type": "create",
+     "path": "cad/proj-backups"
+    },
+    {
+     "dt": 50.7,
+     "type": "create",
+     "path": "cad/teil.FCStd1"
+    },
+    {
+     "dt": 50.7,
+     "type": "create",
+     "path": "cad/x.tmp"
+    },
+    {
+     "dt": 50.7,
+     "type": "create",
+     "path": "cad/~proj.kicad_sch.lck"
+    }
+   ],
+   "eventCount": 8,
+   "batches": 1
+  },
+  {
+   "id": "12",
+   "group": 12,
+   "title": "Datei wird während des Abgleichs noch geschrieben",
+   "mode": "live",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "log/messung.csv: modified",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "modified"
+    },
+    {
+     "exp": "neu log/neu-wachsend.bin",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "neu"
+    }
+   ],
+   "postError": null,
+   "info": {},
+   "ms": 4272.594995000007,
+   "decisionMs": 3447.6269790000006,
+   "events": [
+    {
+     "dt": 24,
+     "type": "create",
+     "path": "log/neu-wachsend.bin"
+    },
+    {
+     "dt": 174.6,
+     "type": "update",
+     "path": "log/messung.csv"
+    },
+    {
+     "dt": 174.6,
+     "type": "update",
+     "path": "log/neu-wachsend.bin"
+    },
+    {
+     "dt": 275,
+     "type": "update",
+     "path": "log/messung.csv"
+    },
+    {
+     "dt": 275,
+     "type": "update",
+     "path": "log/neu-wachsend.bin"
+    },
+    {
+     "dt": 375.2,
+     "type": "update",
+     "path": "log/messung.csv"
+    },
+    {
+     "dt": 375.2,
+     "type": "update",
+     "path": "log/neu-wachsend.bin"
+    },
+    {
+     "dt": 475.5,
+     "type": "update",
+     "path": "log/messung.csv"
+    },
+    {
+     "dt": 475.5,
+     "type": "update",
+     "path": "log/neu-wachsend.bin"
+    },
+    {
+     "dt": 575.9,
+     "type": "update",
+     "path": "log/messung.csv"
+    },
+    {
+     "dt": 575.9,
+     "type": "update",
+     "path": "log/neu-wachsend.bin"
+    },
+    {
+     "dt": 676.3,
+     "type": "update",
+     "path": "log/messung.csv"
+    },
+    {
+     "dt": 676.3,
+     "type": "update",
+     "path": "log/neu-wachsend.bin"
+    },
+    {
+     "dt": 776.7,
+     "type": "update",
+     "path": "log/messung.csv"
+    },
+    {
+     "dt": 776.7,
+     "type": "update",
+     "path": "log/neu-wachsend.bin"
+    },
+    {
+     "dt": 876,
+     "type": "update",
+     "path": "log/messung.csv"
+    },
+    {
+     "dt": 876,
+     "type": "update",
+     "path": "log/neu-wachsend.bin"
+    },
+    {
+     "dt": 976.6,
+     "type": "update",
+     "path": "log/messung.csv"
+    },
+    {
+     "dt": 976.6,
+     "type": "update",
+     "path": "log/neu-wachsend.bin"
+    },
+    {
+     "dt": 1076.2,
+     "type": "update",
+     "path": "log/messung.csv"
+    },
+    {
+     "dt": 1076.2,
+     "type": "update",
+     "path": "log/neu-wachsend.bin"
+    },
+    {
+     "dt": 1176.5,
+     "type": "update",
+     "path": "log/messung.csv"
+    },
+    {
+     "dt": 1176.5,
+     "type": "update",
+     "path": "log/neu-wachsend.bin"
+    },
+    {
+     "dt": 1276.9,
+     "type": "update",
+     "path": "log/messung.csv"
+    },
+    {
+     "dt": 1276.9,
+     "type": "update",
+     "path": "log/neu-wachsend.bin"
+    },
+    {
+     "dt": 1377.1,
+     "type": "update",
+     "path": "log/messung.csv"
+    },
+    {
+     "dt": 1377.1,
+     "type": "update",
+     "path": "log/neu-wachsend.bin"
+    },
+    {
+     "dt": 1477.5,
+     "type": "update",
+     "path": "log/messung.csv"
+    },
+    {
+     "dt": 1477.5,
+     "type": "update",
+     "path": "log/neu-wachsend.bin"
+    },
+    {
+     "dt": 1577.8,
+     "type": "update",
+     "path": "log/messung.csv"
+    },
+    {
+     "dt": 1577.8,
+     "type": "update",
+     "path": "log/neu-wachsend.bin"
+    },
+    {
+     "dt": 1678.1,
+     "type": "update",
+     "path": "log/messung.csv"
+    },
+    {
+     "dt": 1678.1,
+     "type": "update",
+     "path": "log/neu-wachsend.bin"
+    },
+    {
+     "dt": 1778.4,
+     "type": "update",
+     "path": "log/messung.csv"
+    },
+    {
+     "dt": 1778.4,
+     "type": "update",
+     "path": "log/neu-wachsend.bin"
+    },
+    {
+     "dt": 1878.7,
+     "type": "update",
+     "path": "log/messung.csv"
+    },
+    {
+     "dt": 1878.7,
+     "type": "update",
+     "path": "log/neu-wachsend.bin"
+    },
+    {
+     "dt": 1979,
+     "type": "update",
+     "path": "log/messung.csv"
+    },
+    {
+     "dt": 1979,
+     "type": "update",
+     "path": "log/neu-wachsend.bin"
+    },
+    {
+     "dt": 2079.3,
+     "type": "update",
+     "path": "log/messung.csv"
+    }
+   ],
+   "eventCount": 61,
+   "batches": 1
+  },
+  {
+   "id": "13a",
+   "group": 13,
+   "title": "KiCad: Projektordner umbenennen/verschieben",
+   "mode": "live",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "hw/motor/motor: renamed→archiv/motorsteuerung/motor",
+     "outcome": "auto-richtig",
+     "got": "renamed→archiv/motorsteuerung/motor"
+    }
+   ],
+   "postError": null,
+   "info": {},
+   "ms": 957.6123699999953,
+   "decisionMs": 153.39948999999615,
+   "events": [
+    {
+     "dt": 0.4,
+     "type": "create",
+     "path": "archiv/motorsteuerung"
+    },
+    {
+     "dt": 0.4,
+     "type": "delete",
+     "path": "hw/motor"
+    }
+   ],
+   "eventCount": 2,
+   "batches": 1
+  },
+  {
+   "id": "13b1",
+   "group": 13,
+   "title": "KiCad: Speichern unter neuem Namen (neuer Ordner, alter gelöscht), Unterblätter ohne Projektnamen",
+   "mode": "live",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "hw/motor/motor: renamed→hw/antrieb/antrieb",
+     "outcome": "auto-richtig",
+     "got": "renamed→hw/antrieb/antrieb"
+    }
+   ],
+   "postError": null,
+   "info": {},
+   "ms": 1236.3443049999987,
+   "decisionMs": 421.02235400000063,
+   "events": [
+    {
+     "dt": 2.2,
+     "type": "create",
+     "path": "hw/antrieb"
+    },
+    {
+     "dt": 52.4,
+     "type": "create",
+     "path": "hw/antrieb/antrieb.kicad_pcb"
+    },
+    {
+     "dt": 52.4,
+     "type": "create",
+     "path": "hw/antrieb/antrieb.kicad_prl"
+    },
+    {
+     "dt": 52.4,
+     "type": "create",
+     "path": "hw/antrieb/antrieb.kicad_pro"
+    },
+    {
+     "dt": 52.4,
+     "type": "update",
+     "path": "hw/antrieb/antrieb.kicad_sch"
+    },
+    {
+     "dt": 52.4,
+     "type": "create",
+     "path": "hw/antrieb/fp-lib-table"
+    },
+    {
+     "dt": 52.4,
+     "type": "create",
+     "path": "hw/antrieb/io.kicad_sch"
+    },
+    {
+     "dt": 52.4,
+     "type": "create",
+     "path": "hw/antrieb/mcu.kicad_sch"
+    },
+    {
+     "dt": 52.4,
+     "type": "create",
+     "path": "hw/antrieb/power.kicad_sch"
+    },
+    {
+     "dt": 52.4,
+     "type": "create",
+     "path": "hw/antrieb/sym-lib-table"
+    },
+    {
+     "dt": 52.4,
+     "type": "delete",
+     "path": "hw/motor"
+    },
+    {
+     "dt": 52.4,
+     "type": "delete",
+     "path": "hw/motor/fp-lib-table"
+    },
+    {
+     "dt": 52.4,
+     "type": "delete",
+     "path": "hw/motor/io.kicad_sch"
+    },
+    {
+     "dt": 52.4,
+     "type": "delete",
+     "path": "hw/motor/mcu.kicad_sch"
+    },
+    {
+     "dt": 52.4,
+     "type": "delete",
+     "path": "hw/motor/motor.kicad_pcb"
+    },
+    {
+     "dt": 52.4,
+     "type": "delete",
+     "path": "hw/motor/motor.kicad_prl"
+    },
+    {
+     "dt": 52.4,
+     "type": "delete",
+     "path": "hw/motor/motor.kicad_pro"
+    },
+    {
+     "dt": 52.4,
+     "type": "delete",
+     "path": "hw/motor/motor.kicad_sch"
+    },
+    {
+     "dt": 52.4,
+     "type": "delete",
+     "path": "hw/motor/power.kicad_sch"
+    },
+    {
+     "dt": 52.4,
+     "type": "delete",
+     "path": "hw/motor/sym-lib-table"
+    }
+   ],
+   "eventCount": 20,
+   "batches": 1
+  },
+  {
+   "id": "13b2",
+   "group": 13,
+   "title": "KiCad: Speichern unter (KiCad-8-realistisch: Projektname in allen Blättern), alter gelöscht",
+   "mode": "live",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "hw/motor/motor: question mit hw/antrieb/antrieb.kicad_pro",
+     "outcome": "rueckfrage-richtig",
+     "got": "question(bundle-partial)[hw/antrieb/antrieb.kicad_pro]",
+     "top1": true
+    }
+   ],
+   "postError": null,
+   "info": {},
+   "ms": 1231.917469,
+   "decisionMs": 421.39256100000057,
+   "events": [
+    {
+     "dt": 2,
+     "type": "create",
+     "path": "hw/antrieb"
+    },
+    {
+     "dt": 52.1,
+     "type": "create",
+     "path": "hw/antrieb/antrieb.kicad_pcb"
+    },
+    {
+     "dt": 52.1,
+     "type": "create",
+     "path": "hw/antrieb/antrieb.kicad_prl"
+    },
+    {
+     "dt": 52.1,
+     "type": "create",
+     "path": "hw/antrieb/antrieb.kicad_pro"
+    },
+    {
+     "dt": 52.1,
+     "type": "create",
+     "path": "hw/antrieb/fp-lib-table"
+    },
+    {
+     "dt": 52.1,
+     "type": "create",
+     "path": "hw/antrieb/mcu.kicad_sch"
+    },
+    {
+     "dt": 52.1,
+     "type": "create",
+     "path": "hw/antrieb/power.kicad_sch"
+    },
+    {
+     "dt": 52.1,
+     "type": "create",
+     "path": "hw/antrieb/sym-lib-table"
+    },
+    {
+     "dt": 52.1,
+     "type": "delete",
+     "path": "hw/motor"
+    },
+    {
+     "dt": 52.1,
+     "type": "delete",
+     "path": "hw/motor/fp-lib-table"
+    },
+    {
+     "dt": 52.1,
+     "type": "delete",
+     "path": "hw/motor/mcu.kicad_sch"
+    },
+    {
+     "dt": 52.1,
+     "type": "delete",
+     "path": "hw/motor/motor.kicad_pcb"
+    },
+    {
+     "dt": 52.1,
+     "type": "delete",
+     "path": "hw/motor/motor.kicad_prl"
+    },
+    {
+     "dt": 52.1,
+     "type": "delete",
+     "path": "hw/motor/motor.kicad_pro"
+    },
+    {
+     "dt": 52.1,
+     "type": "delete",
+     "path": "hw/motor/motor.kicad_sch"
+    },
+    {
+     "dt": 52.1,
+     "type": "delete",
+     "path": "hw/motor/power.kicad_sch"
+    },
+    {
+     "dt": 52.1,
+     "type": "delete",
+     "path": "hw/motor/sym-lib-table"
+    }
+   ],
+   "eventCount": 17,
+   "batches": 1
+  },
+  {
+   "id": "13b3",
+   "group": 13,
+   "title": "KiCad: Speichern unter, altes Projekt bleibt",
+   "mode": "live",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "hw/motor/motor: unchanged",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "unchanged"
+    },
+    {
+     "exp": "neu hw/antrieb/antrieb.kicad_pro",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "neu"
+    }
+   ],
+   "postError": null,
+   "info": {},
+   "ms": 1232.0911199999973,
+   "events": [
+    {
+     "dt": 1.3,
+     "type": "create",
+     "path": "hw/antrieb"
+    },
+    {
+     "dt": 1.3,
+     "type": "create",
+     "path": "hw/antrieb/power.kicad_sch"
+    },
+    {
+     "dt": 51.4,
+     "type": "create",
+     "path": "hw/antrieb/antrieb.kicad_pcb"
+    },
+    {
+     "dt": 51.4,
+     "type": "create",
+     "path": "hw/antrieb/antrieb.kicad_prl"
+    },
+    {
+     "dt": 51.4,
+     "type": "create",
+     "path": "hw/antrieb/antrieb.kicad_pro"
+    },
+    {
+     "dt": 51.4,
+     "type": "create",
+     "path": "hw/antrieb/fp-lib-table"
+    },
+    {
+     "dt": 51.4,
+     "type": "update",
+     "path": "hw/antrieb/power.kicad_sch"
+    },
+    {
+     "dt": 51.4,
+     "type": "create",
+     "path": "hw/antrieb/sym-lib-table"
+    }
+   ],
+   "eventCount": 8,
+   "batches": 1
+  },
+  {
+   "id": "13c",
+   "group": 13,
+   "title": "KiCad: nur ein Blatt geändert",
+   "mode": "live",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "hw/motor/motor: modified",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "modified"
+    },
+    {
+     "exp": "nicht neu hw/motor/power.kicad_sch",
+     "outcome": "neu/fehlt/geaendert-richtig",
+     "got": "ignoriert"
+    }
+   ],
+   "postError": null,
+   "info": {},
+   "ms": 1232.204131999999,
+   "decisionMs": 420.17469999999594,
+   "events": [
+    {
+     "dt": 0.3,
+     "type": "update",
+     "path": "hw/motor/power.kicad_sch"
+    }
+   ],
+   "eventCount": 1,
+   "batches": 1
+  },
+  {
+   "id": "15",
+   "group": 15,
+   "title": "Umbenannt UND am alten Pfad neue Datei angelegt",
+   "mode": "live",
+   "ok": true,
+   "falseAuto": 0,
+   "lines": [
+    {
+     "exp": "cad/rahmen.step: question mit cad/rahmen-alt.step",
+     "outcome": "rueckfrage-richtig",
+     "got": "question(modified-or-replaced)[cad/rahmen.step,cad/rahmen-alt.step]",
+     "top1": false
+    }
+   ],
+   "postError": null,
+   "info": {},
+   "ms": 1232.2868859999944,
+   "decisionMs": 421.29393100000016,
+   "events": [
+    {
+     "dt": 0.4,
+     "type": "create",
+     "path": "cad/rahmen-alt.step"
+    },
+    {
+     "dt": 0.4,
+     "type": "delete",
+     "path": "cad/rahmen.step"
+    },
+    {
+     "dt": 50.5,
+     "type": "create",
+     "path": "cad/rahmen.step"
+    }
+   ],
+   "eventCount": 3,
+   "batches": 1
+  }
+ ],
+ "random": [
+  {
+   "mode": "start",
+   "seed": 20261219,
+   "files": 2000,
+   "actions": 200,
+   "actionCounts": {
+    "delete": 14,
+    "edit": 18,
+    "create": 6,
+    "rename+edit": 17,
+    "rename": 19,
+    "copy+delete": 17,
+    "move": 15,
+    "dup-create": 14,
+    "copy": 14,
+    "replace": 12,
+    "folder-rename": 16,
+    "case": 15,
+    "safe-save": 13,
+    "rename+move": 10
+   },
+   "counts": {
+    "unverändert/geändert-richtig": 1444,
+    "Rückfrage-richtig (mehrdeutig)": 15,
+    "auto-richtig": 498,
+    "Rückfrage (gelöscht, harmlos)": 14,
+    "Rückfrage-richtig (geändert)": 26,
+    "Rückfrage ohne richtigen Kandidaten": 1,
+    "Rückfrage (am Ort, harmlos)": 2
+   },
+   "movedSame": {
+    "total": 513,
+    "auto": 498,
+    "question": 15,
+    "missing": 0
+   },
+   "falseAuto": 0,
+   "falseList": [],
+   "misses": [],
+   "ms": 753.5773499999996
+  },
+  {
+   "mode": "live",
+   "seed": 20261219,
+   "files": 2000,
+   "actions": 200,
+   "actionCounts": {
+    "delete": 13,
+    "rename+edit": 18,
+    "edit": 13,
+    "move": 17,
+    "safe-save": 13,
+    "copy+delete": 10,
+    "rename+move": 11,
+    "copy": 20,
+    "replace": 16,
+    "rename": 17,
+    "case": 11,
+    "dup-create": 17,
+    "create": 14,
+    "folder-rename": 10
+   },
+   "counts": {
+    "unverändert/geändert-richtig": 1475,
+    "auto-richtig": 454,
+    "Rückfrage-richtig (mehrdeutig)": 27,
+    "Rückfrage-richtig (geändert)": 25,
+    "Rückfrage (gelöscht, harmlos)": 12,
+    "gleichwertig (Kopie+Löschen)": 1,
+    "Rückfrage (am Ort, harmlos)": 6
+   },
+   "movedSame": {
+    "total": 481,
+    "auto": 454,
+    "question": 27,
+    "missing": 0
+   },
+   "falseAuto": 0,
+   "falseList": [],
+   "misses": [],
+   "ms": 3317.068905,
+   "idle": true,
+   "events": 311
+  },
+  {
+   "mode": "start",
+   "seed": 1,
+   "files": 2000,
+   "actions": 200,
+   "actionCounts": {
+    "create": 17,
+    "delete": 18,
+    "safe-save": 14,
+    "move": 13,
+    "replace": 9,
+    "folder-rename": 18,
+    "dup-create": 18,
+    "rename+edit": 16,
+    "copy+delete": 19,
+    "edit": 15,
+    "rename+move": 14,
+    "case": 12,
+    "copy": 10,
+    "rename": 7
+   },
+   "counts": {
+    "unverändert/geändert-richtig": 1358,
+    "Rückfrage-richtig (geändert)": 22,
+    "Rückfrage-richtig (mehrdeutig)": 19,
+    "auto-richtig": 577,
+    "fehlt-richtig": 3,
+    "Rückfrage (gelöscht, harmlos)": 15,
+    "Rückfrage ohne richtigen Kandidaten": 2,
+    "Rückfrage (am Ort, harmlos)": 4
+   },
+   "movedSame": {
+    "total": 596,
+    "auto": 577,
+    "question": 19,
+    "missing": 0
+   },
+   "falseAuto": 0,
+   "falseList": [],
+   "misses": [],
+   "ms": 744.6142519999994
+  },
+  {
+   "mode": "live",
+   "seed": 1,
+   "files": 2000,
+   "actions": 200,
+   "actionCounts": {
+    "create": 14,
+    "safe-save": 18,
+    "copy+delete": 17,
+    "move": 14,
+    "delete": 24,
+    "edit": 10,
+    "case": 12,
+    "rename+edit": 20,
+    "copy": 14,
+    "rename+move": 19,
+    "dup-create": 10,
+    "folder-rename": 9,
+    "rename": 11,
+    "replace": 8
+   },
+   "counts": {
+    "unverändert/geändert-richtig": 1564,
+    "Rückfrage (gelöscht, harmlos)": 24,
+    "auto-richtig": 369,
+    "Rückfrage-richtig (mehrdeutig)": 9,
+    "Rückfrage (am Ort, harmlos)": 8,
+    "Rückfrage ohne richtigen Kandidaten": 2,
+    "Rückfrage-richtig (geändert)": 24
+   },
+   "movedSame": {
+    "total": 378,
+    "auto": 369,
+    "question": 9,
+    "missing": 0
+   },
+   "falseAuto": 0,
+   "falseList": [],
+   "misses": [],
+   "ms": 2936.686904999995,
+   "idle": true,
+   "events": 310
+  },
+  {
+   "mode": "start",
+   "seed": 2,
+   "files": 2000,
+   "actions": 200,
+   "actionCounts": {
+    "delete": 12,
+    "copy+delete": 10,
+    "rename+move": 14,
+    "rename": 13,
+    "create": 22,
+    "edit": 14,
+    "move": 16,
+    "copy": 12,
+    "safe-save": 19,
+    "rename+edit": 15,
+    "replace": 12,
+    "folder-rename": 13,
+    "dup-create": 11,
+    "case": 17
+   },
+   "counts": {
+    "unverändert/geändert-richtig": 1538,
+    "auto-richtig": 408,
+    "Rückfrage (gelöscht, harmlos)": 11,
+    "Rückfrage (am Ort, harmlos)": 8,
+    "Rückfrage-richtig (geändert)": 19,
+    "Rückfrage-richtig (mehrdeutig)": 15,
+    "fehlt-richtig": 1
+   },
+   "movedSame": {
+    "total": 423,
+    "auto": 408,
+    "question": 15,
+    "missing": 0
+   },
+   "falseAuto": 0,
+   "falseList": [],
+   "misses": [],
+   "ms": 721.8114679999999
+  },
+  {
+   "mode": "live",
+   "seed": 2,
+   "files": 2000,
+   "actions": 200,
+   "actionCounts": {
+    "delete": 19,
+    "copy": 7,
+    "folder-rename": 14,
+    "dup-create": 15,
+    "rename": 13,
+    "edit": 18,
+    "create": 18,
+    "rename+edit": 15,
+    "replace": 12,
+    "move": 9,
+    "rename+move": 18,
+    "copy+delete": 13,
+    "case": 10,
+    "safe-save": 19
+   },
+   "counts": {
+    "unverändert/geändert-richtig": 1347,
+    "Rückfrage-richtig (geändert)": 25,
+    "auto-richtig": 580,
+    "Rückfrage (gelöscht, harmlos)": 19,
+    "Rückfrage-richtig (mehrdeutig)": 19,
+    "Rückfrage (am Ort, harmlos)": 10
+   },
+   "movedSame": {
+    "total": 599,
+    "auto": 580,
+    "question": 19,
+    "missing": 0
+   },
+   "falseAuto": 0,
+   "falseList": [],
+   "misses": [],
+   "ms": 3018.9746000000014,
+   "idle": true,
+   "events": 302
+  },
+  {
+   "mode": "start",
+   "seed": 3,
+   "files": 2000,
+   "actions": 200,
+   "actionCounts": {
+    "copy+delete": 12,
+    "copy": 14,
+    "dup-create": 13,
+    "replace": 12,
+    "case": 21,
+    "create": 14,
+    "edit": 20,
+    "move": 14,
+    "rename+edit": 12,
+    "safe-save": 12,
+    "rename+move": 19,
+    "rename": 9,
+    "folder-rename": 16,
+    "delete": 12
+   },
+   "counts": {
+    "unverändert/geändert-richtig": 1400,
+    "auto-richtig": 544,
+    "Rückfrage-richtig (geändert)": 16,
+    "Rückfrage-richtig (mehrdeutig)": 22,
+    "Rückfrage (gelöscht, harmlos)": 11,
+    "Rückfrage (am Ort, harmlos)": 7
+   },
+   "movedSame": {
+    "total": 566,
+    "auto": 544,
+    "question": 22,
+    "missing": 0
+   },
+   "falseAuto": 0,
+   "falseList": [],
+   "misses": [],
+   "ms": 725.326510999992
+  },
+  {
+   "mode": "live",
+   "seed": 3,
+   "files": 2000,
+   "actions": 200,
+   "actionCounts": {
+    "copy+delete": 12,
+    "edit": 14,
+    "folder-rename": 13,
+    "rename+move": 18,
+    "safe-save": 16,
+    "copy": 11,
+    "move": 14,
+    "replace": 17,
+    "case": 14,
+    "rename": 15,
+    "dup-create": 15,
+    "delete": 15,
+    "create": 9,
+    "rename+edit": 17
+   },
+   "counts": {
+    "unverändert/geändert-richtig": 1478,
+    "auto-richtig": 462,
+    "Rückfrage-richtig (geändert)": 21,
+    "Rückfrage (am Ort, harmlos)": 5,
+    "Rückfrage (gelöscht, harmlos)": 13,
+    "Rückfrage-richtig (mehrdeutig)": 20,
+    "gleichwertig (gelöscht, inhaltsgleiche Datei neu)": 1
+   },
+   "movedSame": {
+    "total": 482,
+    "auto": 462,
+    "question": 20,
+    "missing": 0
+   },
+   "falseAuto": 0,
+   "falseList": [],
+   "misses": [],
+   "ms": 2879.97533500001,
+   "idle": true,
+   "events": 309
+  },
+  {
+   "mode": "start",
+   "seed": 4,
+   "files": 2000,
+   "actions": 200,
+   "actionCounts": {
+    "copy": 16,
+    "rename+move": 17,
+    "folder-rename": 9,
+    "rename+edit": 18,
+    "rename": 11,
+    "safe-save": 16,
+    "case": 14,
+    "edit": 15,
+    "move": 18,
+    "delete": 16,
+    "dup-create": 19,
+    "create": 7,
+    "copy+delete": 10,
+    "replace": 14
+   },
+   "counts": {
+    "unverändert/geändert-richtig": 1552,
+    "Rückfrage (am Ort, harmlos)": 7,
+    "Rückfrage-richtig (geändert)": 25,
+    "Rückfrage-richtig (mehrdeutig)": 21,
+    "auto-richtig": 377,
+    "gleichwertig (Kopie+Löschen)": 1,
+    "Rückfrage (gelöscht, harmlos)": 15,
+    "Rückfrage ohne richtigen Kandidaten": 1,
+    "FALSCH": 1
+   },
+   "movedSame": {
+    "total": 398,
+    "auto": 377,
+    "question": 21,
+    "missing": 0
+   },
+   "falseAuto": 1,
+   "falseList": [
+    "a1339 d6/s0/datei_1622_dywi.txt → d6/s0/datei_2049_41la.txt (geändert), aber am alten Pfad als modified behalten"
+   ],
+   "misses": [],
+   "ms": 711.6679210000002
+  },
+  {
+   "mode": "live",
+   "seed": 4,
+   "files": 2000,
+   "actions": 200,
+   "actionCounts": {
+    "copy": 11,
+    "delete": 14,
+    "rename": 13,
+    "rename+edit": 18,
+    "case": 20,
+    "replace": 16,
+    "safe-save": 10,
+    "dup-create": 16,
+    "copy+delete": 11,
+    "folder-rename": 13,
+    "create": 17,
+    "edit": 14,
+    "move": 14,
+    "rename+move": 13
+   },
+   "counts": {
+    "unverändert/geändert-richtig": 1370,
+    "auto-richtig": 566,
+    "Rückfrage-richtig (mehrdeutig)": 24,
+    "Rückfrage-richtig (geändert)": 24,
+    "Rückfrage (gelöscht, harmlos)": 13,
+    "Rückfrage (am Ort, harmlos)": 3
+   },
+   "movedSame": {
+    "total": 590,
+    "auto": 566,
+    "question": 24,
+    "missing": 0
+   },
+   "falseAuto": 0,
+   "falseList": [],
+   "misses": [],
+   "ms": 3352.8926490000013,
+   "idle": true,
+   "events": 319
+  }
+ ],
+ "ino": {
+  "Umbenennen gleicher Ordner": true,
+  "Verschieben anderer Ordner": true,
+  "Groß/klein": true,
+  "Ändern an Ort (anhängen)": true,
+  "Sicheres Speichern (tmp + rename)": false,
+  "Ordner umbenannt (Datei darin)": true,
+  "Kopie + Löschen": false,
+  "Wiederverwendung nach Löschen (von 20)": 20,
+  "inoBeispiel": "8543157",
+  "ino > 2^53 (Zahl ungenau)": false,
+  "nonBigintIno": 8543157
+ },
+ "crossVolume": {
+  "otherVolume": "/dev/shm",
+  "projektVerschoben_zeitErhalten": {
+   "artifacts": 51,
+   "unchanged": 51,
+   "touched": 0,
+   "modified": 0,
+   "renamed": 0,
+   "missing": 0,
+   "questions": 0,
+   "hashedFiles": 0,
+   "ms": 1.5,
+   "ok": true
+  },
+  "projektVerschoben_zeitNeu": {
+   "artifacts": 51,
+   "unchanged": 0,
+   "touched": 51,
+   "modified": 0,
+   "renamed": 0,
+   "missing": 0,
+   "questions": 0,
+   "hashedFiles": 57,
+   "ms": 8.3,
+   "ok": true
+  },
+  "einzeldatei_hinUndZurueck_start": {
+   "status": "renamed",
+   "to": "archiv/teil-alt.step",
+   "ok": true,
+   "inoGleich": false,
+   "ms": 502.4
+  },
+  "einzeldatei_hinUndZurueck_live": {
+   "status": "renamed",
+   "to": "archiv/teil-alt.step",
+   "ok": true,
+   "inoGleich": false,
+   "ms": 1231.5
+  }
+ },
+ "watcherEvents": {
+  "Umbenennen": [
+   {
+    "dt": 0.5,
+    "type": "delete",
+    "path": "a/x.pdf"
+   },
+   {
+    "dt": 0.5,
+    "type": "create",
+    "path": "a/y.pdf"
+   }
+  ],
+  "Verschieben": [
+   {
+    "dt": 0.4,
+    "type": "delete",
+    "path": "a/x.pdf"
+   },
+   {
+    "dt": 0.4,
+    "type": "create",
+    "path": "b/x.pdf"
+   }
+  ],
+  "Groß/klein": [
+   {
+    "dt": 0.4,
+    "type": "delete",
+    "path": "a/Teil.STEP"
+   },
+   {
+    "dt": 0.4,
+    "type": "create",
+    "path": "a/teil.step"
+   }
+  ],
+  "Sicheres Speichern": [
+   {
+    "dt": 0.4,
+    "type": "create",
+    "path": "a/x.docx.tmp"
+   },
+   {
+    "dt": 50.6,
+    "type": "create",
+    "path": "a/x.docx"
+   },
+   {
+    "dt": 50.6,
+    "type": "delete",
+    "path": "a/x.docx.tmp"
+   }
+  ],
+  "Sicheres Speichern + .bak": [
+   {
+    "dt": 0.4,
+    "type": "create",
+    "path": "a/x.docx.tmp"
+   },
+   {
+    "dt": 50.5,
+    "type": "update",
+    "path": "a/x.docx"
+   },
+   {
+    "dt": 50.5,
+    "type": "create",
+    "path": "a/x.docx.bak"
+   },
+   {
+    "dt": 50.5,
+    "type": "delete",
+    "path": "a/x.docx.tmp"
+   }
+  ],
+  "Ordner umbenennen (10 Dateien)": [
+   {
+    "dt": 0.6,
+    "type": "delete",
+    "path": "a/s"
+   },
+   {
+    "dt": 0.6,
+    "type": "create",
+    "path": "a/t"
+   }
+  ],
+  "Ändern (anhängen)": [
+   {
+    "dt": 0.5,
+    "type": "update",
+    "path": "a/x.csv"
+   }
+  ],
+  "Kopieren": [
+   {
+    "dt": 0.4,
+    "type": "create",
+    "path": "a/x2.pdf"
+   }
+  ],
+  "Löschen": [
+   {
+    "dt": 0.3,
+    "type": "delete",
+    "path": "a/x.pdf"
+   }
+  ],
+  "Neu": [
+   {
+    "dt": 0.4,
+    "type": "create",
+    "path": "a/neu.pdf"
+   }
+  ]
+ },
+ "burst1000": {
+  "raw": {
+   "renames": 1000,
+   "renameLoopMs": 21.4,
+   "events": 2000,
+   "callbacks": 2,
+   "errors": [],
+   "missingDeleteEvents": 0,
+   "missingCreateEvents": 0,
+   "firstEventMs": 21.7,
+   "lastEventMs": 73.5
+  },
+  "endToEnd_region": {
+   "idle": true,
+   "renamedCorrect": 1000,
+   "of": 1000,
+   "wrong": 0,
+   "questions": 0,
+   "missing": 0,
+   "doneAfterMs": 412.6,
+   "batches": 1,
+   "retried": 0,
+   "errors": [],
+   "loopMs": 24
+  },
+  "endToEnd_full": {
+   "idle": true,
+   "renamedCorrect": 1000,
+   "of": 1000,
+   "wrong": 0,
+   "questions": 0,
+   "missing": 0,
+   "doneAfterMs": 336.5,
+   "batches": 1,
+   "retried": 0,
+   "errors": [],
+   "loopMs": 24.6
+  }
+ },
+ "latency": {
+  "region_quiet50": {
+   "smallMedianMs": 105.6,
+   "smallMaxMs": 107,
+   "bigMs": [
+    280,
+    56.4
+   ],
+   "folder100Ms": 117.7,
+   "errors": []
+  },
+  "region_quiet150": {
+   "smallMedianMs": 205.6,
+   "smallMaxMs": 206,
+   "bigMs": [
+    372.3,
+    152
+   ],
+   "folder100Ms": 215,
+   "errors": []
+  },
+  "region_quiet300": {
+   "smallMedianMs": 305.7,
+   "smallMaxMs": 306,
+   "bigMs": [
+    474.3,
+    306.5
+   ],
+   "folder100Ms": 315.9,
+   "errors": []
+  },
+  "full_quiet150": {
+   "smallMedianMs": 186.9,
+   "smallMaxMs": 188,
+   "bigMs": [
+    357.5,
+    184.9
+   ],
+   "folder100Ms": 197.3,
+   "errors": []
+  },
+  "rawEventDelayMs": {
+   "median": 0.4,
+   "max": 50.5,
+   "n": 40
+  }
+ },
+ "hashBench": {
+  "memoryMBps": {
+   "sha256": 1363.6,
+   "sha1": 1347.1,
+   "blake3 (napi, nativ)": 5484.9,
+   "blake3 (hash-wasm)": 697.8,
+   "xxh128 (hash-wasm)": 4720.2,
+   "xxh3-64 (hash-wasm)": 4713.1
+  },
+  "streamSingleFileMBps": {
+   "sha256": 1212.3,
+   "blake3": 3899.7,
+   "blake3-wasm": 642,
+   "xxh128-wasm": 2906.6,
+   "xxh3-wasm": 2414.2
+  },
+  "parallel8x64MBps": {
+   "sha256 x1": 1164.1,
+   "blake3 x1": 3711.8,
+   "sha256 x2": 2097.5,
+   "blake3 x2": 5107.6,
+   "sha256 x4": 2166.1,
+   "blake3 x4": 6051
+  },
+  "coldParallelSha256MBps": 464.4,
+  "coldMethod": "sudo drop_caches"
+ },
+ "startupPerf": {
+  "files": 2000,
+  "totalMB": 1024,
+  "writeMs": 792,
+  "workers": 4,
+  "firstRunWarm": {
+   "ms": 815,
+   "scanMs": 79,
+   "hashMs": 734,
+   "MBps": 1394.8
+  },
+  "coldMethod": "sudo drop_caches",
+  "firstRunCold": {
+   "ms": 2488,
+   "scanMs": 33,
+   "hashMs": 2454,
+   "MBps": 417.3
+  },
+  "unchangedWarm": {
+   "medianMs": 35.6,
+   "maxMs": 37.1,
+   "scanMedianMs": 32.6
+  },
+  "unchangedCold": {
+   "ms": 49.7,
+   "scanMs": 47.5
+  },
+  "renamed20Warm": {
+   "ms": 798.6,
+   "scanMs": 34,
+   "hashMs": 762.1,
+   "hashedFiles": 20,
+   "hashedMB": 402.4,
+   "ok": true,
+   "renamed": 20,
+   "questions": 0,
+   "missing": 0
+  },
+  "renamed20Cold": {
+   "ms": 936.3,
+   "scanMs": 44.1,
+   "hashMs": 889.7,
+   "hashedFiles": 20,
+   "hashedMB": 402.4,
+   "ok": true,
+   "renamed": 20,
+   "questions": 0,
+   "missing": 0
+  },
+  "fullStatScanMs": 43.2
+ },
+ "finishedAt": "2026-12-19T23:59:40.547Z"
+}
