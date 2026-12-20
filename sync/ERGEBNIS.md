@@ -10,8 +10,8 @@ macOS und Windows – gegen ein lokales `file://`-Remote und gegen GitHub:
 - Alle 16 Szenarien bestehen auf allen drei Betriebssystemen (Szenario 16 „Anmeldung“ ist nur gegen GitHub prüfbar
   und besteht dort überall).
 - In keiner der Prüfungen weicht ein SHA-256 ab.
-- Es wurde nie ein LFS-Objekt geladen, das nicht angefordert war (nach jedem Schritt wird der Inhalt von
-  `.git/lfs/objects` mit der erwarteten Menge verglichen).
+- Es wurde nie ein LFS-Objekt geladen, das nicht angefordert war (nach dem Laden, nach jedem Einzelabruf, nach dem
+  Holen und nach dem Zusammenführen wird der Inhalt von `.git/lfs/objects` mit der erwarteten Menge verglichen).
 - Kein Push wurde je erzwungen; die Historie wird nie umgeschrieben.
 - `merge3` braucht für 5.000 Objekte + 15.000 Verknüpfungen im Median 61–78 ms, im 95-%-Wert 71–118 ms (Ziel: unter 200 ms).
 
@@ -193,6 +193,11 @@ Die Tabellen dieses Abschnitts erzeugt `src/report.ts` aus den Rohdaten. `linux-
 Alle Beobachtungen im Wortlaut je Umgebung: `results/TABELLEN.md` und die JSON-Dateien.
 
 <!-- TABELLEN-ENDE -->
+
+**Mit Nacharbeit bestanden (gekennzeichnet):** Szenario 10 prüft im `file://`-Lauf zusätzlich den Weg über
+`git merge --no-commit`. Dieser Weg besteht nur, weil der Versuch die dabei zum Zeiger gewordene große Datei danach
+aus dem lokalen LFS-Speicher wiederherstellt (Abschnitt 6). Der gewählte Plumbing-Weg braucht das nicht. Alle anderen
+Szenarien bestehen ohne Sonderbehandlung.
 
 **Zu den Zeiten:** Die Werte gegen `file://` zeigen den reinen Aufwand von Git und LFS auf dem jeweiligen System.
 Derselbe Durchlauf dauert auf dem Windows-Runner 196 s, auf dem macOS-Runner 92 s, unter Linux 27 s – jeder
@@ -545,7 +550,8 @@ Datei als ein JSON-Feld lesen, und ein Wörterbuch je Zeile.
 
 ## 10. Empfehlungen für die Architektur
 
-1. **dugite verwenden.** Git 2.56 und LFS 3.8 reichen für alles hier; es gab keinen Fall, der nur mit einem Trick ging.
+1. **dugite verwenden.** Git 2.56 und LFS 3.8 reichen für alles hier. Auf den empfohlenen Wegen ging nichts nur mit
+   einem Trick; die eine Stelle mit Nacharbeit ist der nicht gewählte Index-Weg in Szenario 10 (Abschnitt 6).
 2. **Eigene Git-Umgebung der App:** `GIT_CONFIG_GLOBAL` auf eine Datei der App, `GIT_CONFIG_NOSYSTEM=1` unter
    Linux/macOS, `GIT_TERMINAL_PROMPT=0`, `GCM_INTERACTIVE=never`, `GIT_LFS_SKIP_SMUDGE=1`, fremde `GIT_*` entfernen.
 3. **Zusammenführen über Plumbing** (5.8); `git merge` nur zum Vorspulen (`--ff-only`). Das Modell immer vollständig aus
