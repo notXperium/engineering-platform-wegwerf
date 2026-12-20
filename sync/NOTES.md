@@ -49,3 +49,17 @@ Kurze Notizen in der Reihenfolge, in der sie entstanden sind. Der Bericht steht 
   Workflows löscht alle `synctest/*`-Zweige. Folge: der GitHub-Teil läuft nur in Actions, nicht aus dieser Sitzung.
 - Datenmenge bei GitHub klein halten: Szenario 5 gibt den Deckel (1 MB) frei statt der Baugruppe (5 MB), damit je
   Lauf weniger erneut geladen wird.
+- **Actions-Lauf 1 (50567701212, Commit f9806d1):** Ubuntu, macOS und Windows bestehen alle Szenarien in beiden
+  Betriebsarten (file:// 15 von 15, GitHub 16 von 16). Einziger roter Punkt: die Laufzeit von `merge3` lag auf dem
+  macOS-Runner mit dem 95-%-Wert bei 203 ms (Median 149 ms; Ziel < 200 ms). Die Runner sind etwa 1,7-mal langsamer als
+  die lokale Sitzung; die meiste Zeit ging ins Lesen der drei Stände.
+- Abhilfe (echte Verbesserung, kein weicheres Kriterium): die drei Stände werden gemeinsam gelesen. Zeilen, die mit der
+  Basis textgleich sind, werden nicht noch einmal gelesen; weil die Dateien nach id sortiert sind, genügt ein
+  mitlaufender Zeiger und ein Zeichenkettenvergleich (kein Wörterbuch – das war der Fehler beim ersten Versuch mit
+  einem Zwischenspeicher). Lokal: Median 85 → 58 ms. Ein Eigenschaftstest sichert ab, dass das gemeinsame Lesen
+  dasselbe liefert wie einzelnes Lesen, auch bei unsortierten Zeilen.
+- Der Aufräum-Job hat auch den aus der lokalen Sitzung übrig gebliebenen Testzweig gelöscht (0 Zweige `synctest/*`).
+- Beobachtungen aus Lauf 1: alle drei Anmeldewege (extraheader, Hilfsprogramm, GIT_ASKPASS) gehen auf allen drei
+  Systemen für Git und LFS. Ohne `core.longpaths` scheitert der Klon unter Windows. macOS speichert einen zerlegt
+  angelegten Umlaut als NFC, Linux/Windows als NFD. Namenskollision: macOS/Windows nur eine Datei, `git status` meldet
+  eine Änderung. Unter Windows nimmt `update-index` einen Namen mit Doppelpunkt nicht an („Ignoring path“).

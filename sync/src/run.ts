@@ -69,7 +69,17 @@ async function environmentInfo(git: Git, scratch: string): Promise<Record<string
   await walk(gitDir);
   big.sort((a, b) => b.bytes - a.bytes);
   const lfsExe = (await git.out(['--exec-path'], scratch)).trim();
-  const gcm = big.filter((b) => /credential-manager|gcm|Avalonia|Skia|HarfBuzz|coreclr|System\.Private/i.test(b.file)).reduce((s, b) => s + b.bytes, 0);
+  // Dateien des Git Credential Manager (eigene .NET-Laufzeit und Oberfläche) – am Namen erkannt, daher ungefähr
+  const GCM = /^(git-credential-manager|gcmcore|GitCredentialManager|Microsoft\.|System\.|Avalonia|Atlassian|GitHub\.|GitLab\.|MicroCom|Tmds|SkiaSharp|HarfBuzzSharp|libSkiaSharp|libHarfBuzzSharp|libcoreclr|libclrjit|libclrgc|libhostfxr|libhostpolicy|libmscordaccore|libmscordbi|libSystem\.|createdump|av_libglesv2|mscorlib|netstandard|WindowsBase|coreclr|clrjit|hostfxr|hostpolicy|Azure\.|Polly|Newtonsoft)/i;
+  let gcm = 0;
+  const walkGcm = async (d: string): Promise<void> => {
+    for (const e of await fs.readdir(d, { withFileTypes: true })) {
+      const full = path.join(d, e.name);
+      if (e.isDirectory()) await walkGcm(full);
+      else if (GCM.test(e.name)) gcm += (await fs.lstat(full)).size;
+    }
+  };
+  await walkGcm(gitDir);
   const sys = await git.run(['config', '--system', '--list', '--show-origin'], scratch, { ok: [0, 1, 128], quiet: true, env: { GIT_CONFIG_NOSYSTEM: undefined } });
   const effective = await git.run(['config', '--list', '--show-origin'], scratch, { quiet: true });
   return {

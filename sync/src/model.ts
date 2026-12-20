@@ -141,10 +141,28 @@ export function serializeProject(project: JsonObject): string {
 
 export class ModelFormatError extends Error {}
 
-/** Liest eine JSONL-Datei. Verträgt CRLF, Leerzeilen und beliebige Zeilenreihenfolge. Doppelte ids sind ein Formatfehler. */
-export function parseJsonl(text: string, fileLabel = 'jsonl'): Obj[] {
-  const out: Obj[] = [];
+/** Eine gelesene Datei: `lines[i]` ist die Textzeile, aus der `objects[i]` entstand. */
+export interface ParsedFile {
+  objects: Obj[];
+  lines: string[];
+}
+
+/**
+ * Liest eine JSONL-Datei. Verträgt CRLF, Leerzeilen und beliebige Zeilenreihenfolge. Doppelte ids sind ein Formatfehler.
+ *
+ * Mit `ref` (derselben Datei in einem anderen Stand, z. B. der Basis) werden textgleiche Zeilen nicht noch einmal
+ * gelesen: das Objekt des anderen Stands wird wiederverwendet. Weil die Dateien nach id sortiert sind, genügt ein
+ * mitlaufender Zeiger; bei unsortierten Dateien wird nur seltener wiederverwendet, das Ergebnis bleibt gleich.
+ * Wiederverwendete Objekte dürfen nicht verändert werden.
+ */
+export function parseJsonlLines(text: string, fileLabel = 'jsonl', ref?: ParsedFile): ParsedFile {
+  const objects: Obj[] = [];
+  const lines: string[] = [];
   const seen = new Set<string>();
+  const refLines = ref?.lines;
+  const refObjects = ref?.objects;
+  const refLen = refLines?.length ?? 0;
+  let k = 0;
   let start = 0;
   let lineNo = 0;
   const len = text.length;
@@ -156,22 +174,34 @@ export function parseJsonl(text: string, fileLabel = 'jsonl'): Obj[] {
     start = end + 1;
     if (line.endsWith('\r')) line = line.slice(0, -1);
     if (line.charCodeAt(0) !== 123 && line.trim() === '') continue;
-    let parsed: unknown;
-    try {
-      parsed = JSON.parse(line);
-    } catch (e) {
-      throw new ModelFormatError(`${fileLabel}:${lineNo}: kein gültiges JSON (${(e as Error).message})`);
+    let obj: Obj;
+    if (k < refLen && refLines![k] === line) {
+      obj = refObjects![k++]!;
+    } else {
+      let parsed: unknown;
+      try {
+        parsed = JSON.parse(line);
+      } catch (e) {
+        throw new ModelFormatError(`${fileLabel}:${lineNo}: kein gültiges JSON (${(e as Error).message})`);
+      }
+      if (!isPlainObject(parsed) || typeof parsed.id !== 'string' || parsed.id === '') {
+        throw new ModelFormatError(`${fileLabel}:${lineNo}: Objekt ohne id`);
+      }
+      obj = parsed as Obj;
+      // Zeiger im anderen Stand nachführen: dort gelöschte Zeilen überspringen, die geänderte Zeile selbst auch
+      while (k < refLen && refObjects![k]!.id < obj.id) k++;
+      if (k < refLen && refObjects![k]!.id === obj.id) k++;
     }
-    if (!isPlainObject(parsed) || typeof parsed.id !== 'string' || parsed.id === '') {
-      throw new ModelFormatError(`${fileLabel}:${lineNo}: Objekt ohne id`);
-    }
-    if (seen.has(parsed.id)) {
-      throw new ModelFormatError(`${fileLabel}:${lineNo}: id ${parsed.id} kommt doppelt vor`);
-    }
-    seen.add(parsed.id);
-    out.push(parsed as Obj);
+    if (seen.has(obj.id)) throw new ModelFormatError(`${fileLabel}:${lineNo}: id ${obj.id} kommt doppelt vor`);
+    seen.add(obj.id);
+    objects.push(obj);
+    lines.push(line);
   }
-  return out;
+  return { objects, lines };
+}
+
+export function parseJsonl(text: string, fileLabel = 'jsonl'): Obj[] {
+  return parseJsonlLines(text, fileLabel).objects;
 }
 
 export function parseProject(text: string): JsonObject {
@@ -191,6 +221,27 @@ export function parseModel(texts: Record<string, string | undefined>): Model {
     files[m[1]!] = parseJsonl(text, path);
   }
   return { project: parseProject(texts[PROJECT_FILE] ?? ''), files };
+}
+
+/**
+ * Liest mehrere Stände desselben Modells (Basis zuerst, dann unsere und deren Fassung). Zeilen, die mit der Basis
+ * textgleich sind, werden nur einmal gelesen und stehen als dasselbe Objekt in allen Ständen – das spart beim
+ * üblichen Fall (fast alles unverändert) zwei Drittel der Lesezeit und macht den Vergleich beim Zusammenführen billig.
+ */
+export function parseModels(states: ReadonlyArray<Record<string, string | undefined>>): Model[] {
+  const baseFiles = new Map<string, ParsedFile>();
+  return states.map((texts, i) => {
+    const files: Record<string, Obj[]> = {};
+    for (const [path, text] of Object.entries(texts)) {
+      if (path === PROJECT_FILE || text === undefined) continue;
+      const m = /^\.platform\/data\/(.+)\.jsonl$/.exec(path);
+      if (!m) continue;
+      const parsed = parseJsonlLines(text, path, i === 0 ? undefined : baseFiles.get(m[1]!));
+      if (i === 0) baseFiles.set(m[1]!, parsed);
+      files[m[1]!] = parsed.objects;
+    }
+    return { project: parseProject(texts[PROJECT_FILE] ?? ''), files };
+  });
 }
 
 /** Modell → Texte je Pfad (deterministisch). */

@@ -274,7 +274,8 @@ export async function s15(ctx: Ctx): Promise<void> {
   } else ctx.check('Klon des Stands mit Namensfallen gelingt', false, git.redact(cl.stderr).slice(0, 300));
   // unter Windows verbotene Zeichen: nimmt Git den Namen überhaupt an?
   const colon = await git.run(['update-index', '--add', '--index-info'], X.dir, { stdin: `100644 ${await blob('x\n')}\tfiles/documentation/a:b.txt\n`, ok: [0, 1, 128] });
-  ctx.observe('doppelpunktImNamen_gitNimmtIhnAn', { angenommen: colon.exitCode === 0, meldung: firstLine(colon.stderr).slice(0, 160) });
+  const colonInIndex = (await git.out(['ls-files', '-z'], X.dir)).split('\0').includes('files/documentation/a:b.txt');
+  ctx.observe('doppelpunktImNamen', { rueckgabe: colon.exitCode, stehtDanachImIndex: colonInIndex, meldung: firstLine(colon.stderr).slice(0, 160) });
   ctx.check('die Namensprüfung meldet unter Windows verbotene Zeichen', portabilityProblems(['files/documentation/a:b.txt']).some((x) => x.kind === 'windows-zeichen'));
 }
 

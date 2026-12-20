@@ -3,7 +3,7 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import * as fc from 'fast-check';
 import { type Conflict, type Resolutions, type Side, merge3, mergeModel } from '../src/merge3.ts';
-import { type Json, type Model, type Obj, parseJsonl, parseModel, serializeJsonl, serializeModel } from '../src/model.ts';
+import { type Json, type Model, type Obj, parseJsonl, parseJsonlLines, parseModel, parseModels, serializeJsonl, serializeModel } from '../src/model.ts';
 
 const RUNS = Number(process.env.SPIKE_FC_RUNS ?? 300);
 const opts = { numRuns: RUNS };
@@ -420,6 +420,39 @@ test('mergeModel hängt nicht von der Zeilenreihenfolge ab', async () => {
       assert.equal(modelText(r1.model), modelText(r2.model));
       assert.deepEqual(r1.conflicts, r2.conflicts);
       assert.deepEqual(r1.notices, r2.notices);
+    }),
+    opts,
+  );
+});
+
+test('gemeinsames Lesen (parseModels, parseJsonlLines mit Bezugsstand) liefert dasselbe wie einzelnes Lesen – auch bei unsortierten Zeilen', async () => {
+  await fc.assert(
+    fc.property(fileArb, fileArb, fc.boolean(), (b, a, shuffle) => {
+      // a enthält teils dieselben Objekte wie b (kleiner id-Vorrat); zusätzlich einige Zeilen wörtlich aus b übernehmen
+      const mixed = [...a.filter((o) => !b.some((x) => x.id === o.id)), ...b.filter((_, i) => i % 2 === 0)];
+      const toText = (objs: Obj[], rev: boolean): string => {
+        const lines = serializeJsonl(objs).split('\n').filter(Boolean);
+        return (rev ? lines.reverse() : lines).join('\n') + (lines.length ? '\n' : '');
+      };
+      const bt = toText(b, false);
+      const mt = toText(mixed, shuffle);
+      const ref = parseJsonlLines(bt);
+      const shared = parseJsonlLines(mt, 'x', ref).objects;
+      assert.equal(text(shared), text(parseJsonl(mt)));
+      assert.deepEqual(shared.map((o) => o.id), parseJsonl(mt).map((o) => o.id));
+    }),
+    opts,
+  );
+  await fc.assert(
+    fc.property(validModelArb, validModelArb, validModelArb, (b, a, t) => {
+      const texts = [b, a, t].map((m) => serializeModel(m));
+      const shared = parseModels(texts);
+      const single = texts.map((x) => parseModel(x));
+      assert.equal(JSON.stringify(shared.map(serializeModel)), JSON.stringify(single.map(serializeModel)));
+      const r1 = mergeModel(shared[0]!, shared[1]!, shared[2]!);
+      const r2 = mergeModel(single[0]!, single[1]!, single[2]!);
+      assert.equal(modelText(r1.model), modelText(r2.model));
+      assert.deepEqual(r1.conflicts, r2.conflicts);
     }),
     opts,
   );

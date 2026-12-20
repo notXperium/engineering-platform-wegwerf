@@ -4,7 +4,7 @@ import * as fs from 'node:fs/promises';
 import * as path from 'node:path';
 import { type Git, GitFailed } from './gitx.ts';
 import { type Conflict, type Notice, type Resolutions, mergeModel } from './merge3.ts';
-import { MODEL_DIR, parseModel, serializeModel } from './model.ts';
+import { type Model, MODEL_DIR, parseModels, serializeModel } from './model.ts';
 
 export interface Repo {
   /** Ordner der Arbeitskopie */
@@ -401,7 +401,8 @@ export class Engine {
 
     // 1. Modell: drei Stände lesen, zusammenführen, prüfen
     const [bt, ot, tt] = await Promise.all([this.modelTexts(repo, base), this.modelTexts(repo, ours), this.modelTexts(repo, theirs)]);
-    const merged = mergeModel(parseModel(bt), parseModel(ot), parseModel(tt), options.resolutions ?? {});
+    const [bm, om, tm] = parseModels([bt, ot, tt]) as [Model, Model, Model];
+    const merged = mergeModel(bm, om, tm, options.resolutions ?? {});
     const mergedTexts = serializeModel(merged.model);
 
     const message = options.message ?? `Zusammengeführt: ${repo.name} und Remote`;

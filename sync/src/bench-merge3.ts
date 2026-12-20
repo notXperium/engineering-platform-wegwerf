@@ -3,7 +3,7 @@
 // zusammenführen samt Integritätsprüfung, Ergebnis deterministisch schreiben.
 import { pathToFileURL } from 'node:url';
 import { mergeModel } from './merge3.ts';
-import { type Model, type Obj, PROJECT_FILE, dataPath, parseModel, serializeModel } from './model.ts';
+import { type Model, type Obj, PROJECT_FILE, dataPath, parseModels, serializeModel } from './model.ts';
 import { mulberry32 } from './fixtures.ts';
 
 const CROCKFORD = '0123456789ABCDEFGHJKMNPQRSTVWXYZ';
@@ -170,9 +170,7 @@ export function benchMerge3(iterations = 30, objects = 5000, links = 15000): Ben
   // 5 Läufe zum Warmwerden, dann messen
   for (let i = -5; i < iterations; i++) {
     const t0 = performance.now();
-    const b = parseModel(input.base);
-    const o = parseModel(input.ours);
-    const t = parseModel(input.theirs);
+    const [b, o, t] = parseModels([input.base, input.ours, input.theirs]) as [Model, Model, Model];
     const t1 = performance.now();
     const r = mergeModel(b, o, t);
     const t2 = performance.now();
