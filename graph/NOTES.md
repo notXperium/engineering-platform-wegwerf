@@ -1,0 +1,12 @@
+# Fortschrittsprotokoll Spike „Systemgraph“
+
+- 2026-12-19: Projekt angelegt (`graph/`), Pakete: electron 45.8.2, @xyflow/react 13.1.0, elkjs 0.12.2, react 19.3.1, esbuild, typescript 5.
+  Hinweis: @xyflow/react 13 hat geteilte Stores (`useNodesStore`, `useViewportStore`, …) statt `useStore`, und `changeParent()` im Instanz-API.
+  pnpm 10 blockiert Postinstall-Skripte -> `pnpm.onlyBuiltDependencies: [electron, esbuild]` in package.json.
+- Aufbau steht: `src/` (Modell+Ansichtsobjekt, externer Store, Knoten, ELK-Worker), `bench/main.cjs` (Electron-Hauptprozess, echte Eingaben per `sendInputEvent`),
+  `bench/trace.cjs` (CDP-Tracing über `webContents.debugger`, weil `contentTracing` in Electron 45 Perfetto-Protobuf liefert), `bench/summary.cjs` (Tabellen).
+- Fallen gefunden: (1) LOD mit `display:none` auf Handles zerstört Kantenanker bei erneutem Messen -> `opacity:0`. (2) Erster mousemove nach mousedown startet nur den Drag.
+  (3) Subsystem-Körper ist „nopan“ (jeder ziehbare Knoten) -> Pan auf großen Subsystemen nicht möglich. (4) Software-Rendering: Raster auf Renderer-ThreadPool.
+- Lokaler Volllauf: `node bench/run.cjs --budget-min 60 --out results/tmp/full1.json` (Log in results/tmp/full1.log).
+- 2026-12-20: Erkundung 1000/2000 (1 Durchgang): `lod` (memo + vereinfachte Knoten) am besten; `onlyRenderVisibleElements` verschlechtert Pan in der Gesamtansicht (Ein-/Aushängen von Knoten). Hauptkonfigurationen jetzt `standard` und `lod`; `optimized` (+onlyVisible) und `memo` als Zusatz bei 500/1000/2000.
+  Fix: waitStable ignoriert Viewport-Änderungen während ELK (sonst Hänger, weil der Nutzer weiter verschiebt).

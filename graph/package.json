@@ -1,0 +1,33 @@
+{
+  "name": "spike-graph",
+  "private": true,
+  "version": "0.0.0",
+  "description": "Spike: React Flow + ELK performance and feasibility in Electron",
+  "main": "bench/main.cjs",
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc --noEmit",
+    "bench": "node build.mjs && node bench/run.cjs",
+    "bench:quick": "node build.mjs && node bench/run.cjs --quick",
+    "demo": "node build.mjs && electron . --demo"
+  },
+  "dependencies": {
+    "@xyflow/react": "^13.1.0",
+    "elkjs": "^0.12.2",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "electron": "45.8.2",
+    "esbuild": "^0.28.2",
+    "typescript": "^5.9.3"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "electron",
+      "esbuild"
+    ]
+  }
+}

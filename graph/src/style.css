@@ -1,0 +1,31 @@
+html, body, #root { margin: 0; height: 100%; width: 100%; font-family: system-ui, "Segoe UI", Roboto, sans-serif; }
+.flow-wrap { width: 100%; height: 100%; }
+.empty { padding: 20px; color: #888; }
+
+.sys-node { width: 180px; height: 64px; box-sizing: border-box; background: #fff; border: 1px solid #8a94a6; border-radius: 6px; padding: 5px 8px; font-size: 12px; color: #1d2433; overflow: hidden; }
+.sys-node.sel, .sys-group.sel { border-color: #2f6fed; box-shadow: 0 0 0 2px #2f6fed55; }
+.sys-node .row1 { display: flex; align-items: center; gap: 6px; white-space: nowrap; }
+.sys-node .title { font-weight: 600; overflow: hidden; text-overflow: ellipsis; }
+.sys-node .code, .sys-group .code { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; font-size: 11px; color: #4b5568; }
+.sys-node .detail { font-size: 11px; color: #6b7280; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.st { display: inline-block; width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.st-ok { background: #2e9e5b; } .st-warn { background: #e0a100; } .st-error { background: #d33f3f; } .st-draft { background: #9aa3b2; }
+
+.sys-collapsed { width: 200px; height: 72px; background: #eef2f8; border-style: dashed; }
+.tgl { border: 0; background: transparent; cursor: pointer; padding: 0 2px; font-size: 12px; line-height: 1; }
+
+.react-flow__node-group { padding: 0; border: none; background: transparent; }
+.sys-group { width: 100%; height: 100%; box-sizing: border-box; border: 1.5px solid #9aa7bd; border-radius: 8px; background: rgba(240, 244, 250, 0.55); }
+.sys-header { height: 32px; display: flex; align-items: center; gap: 6px; padding: 0 8px; border-bottom: 1px solid #d5dbe6; font-size: 12px; white-space: nowrap; overflow: hidden; cursor: grab; }
+.sys-header .title { font-weight: 600; }
+.sys-header .cnt { margin-left: auto; color: #6b7280; font-size: 11px; }
+
+.react-flow__edge.interface path { stroke: #2f6fed; }
+.react-flow__edge.relation path { stroke: #9aa3b2; stroke-dasharray: 4 3; }
+.react-flow__edge.agg path { stroke: #7a4fd6; stroke-width: 2; }
+
+/* Level of detail: at small zoom only box + title (no code/detail, no handles) */
+.lod-low .sys-node .code, .lod-low .sys-node .detail, .lod-low .sys-header .code, .lod-low .sys-header .cnt { display: none; }
+/* handles must keep their box (display:none would break edge anchor measurement on re-measure) */
+.lod-low .react-flow__handle { opacity: 0; }
+.lod-low .sys-node .title { font-size: 20px; }

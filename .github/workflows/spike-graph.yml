@@ -1,0 +1,52 @@
+name: spike-graph
+on:
+  push:
+    branches: [spike-graph]
+    paths: ['graph/**', '.github/workflows/spike-graph.yml']
+  workflow_dispatch:
+concurrency:
+  group: spike-graph-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  bench:
+    name: bench (${{ matrix.label }})
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, label: linux-x64 }
+          - { os: macos-latest, label: macos-arm64 }
+          - { os: macos-15-intel, label: macos-x64 }
+          - { os: windows-latest, label: windows-x64 }
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: graph
+    steps:
+      - uses: actions/checkout@v4
+        with: { lfs: false }
+      - uses: pnpm/action-setup@v4
+        with: { version: 10 }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: pnpm, cache-dependency-path: graph/pnpm-lock.yaml }
+      - name: xvfb (Linux)
+        if: runner.os == 'Linux'
+        run: command -v xvfb-run || (sudo apt-get update && sudo apt-get install -y xvfb)
+      - run: pnpm install --frozen-lockfile
+      - name: bench
+        run: pnpm run bench -- --label ${{ matrix.label }} --out results/${{ matrix.label }}.json --budget-min 16
+      - name: summary
+        if: always()
+        shell: bash
+        run: test -f results/${{ matrix.label }}.json && node bench/summary.cjs results/${{ matrix.label }}.json || echo "no results"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: spike-graph-${{ matrix.label }}
+          path: |
+            graph/results/${{ matrix.label }}.json
+            graph/results/tmp/screens/
+          if-no-files-found: warn

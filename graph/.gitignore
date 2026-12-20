@@ -1,0 +1,4 @@
+node_modules/
+dist/
+results/trace-*.json
+results/tmp/
