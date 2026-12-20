@@ -18,3 +18,5 @@
   Fix: `enableLargerThanScreen`, `setContentSize(1600,1000)`, Windows `Set-DisplayResolution 1920x1200`; Zusatzkonfigurationen in CI reduziert (macOS-x64 hatte 15 Läufe übersprungen).
 - Actions-Lauf 2 (run 50571094731): Linux, macOS-arm64, Windows jetzt 1600×1000. macOS-x64 (i7-8700B, Software-Rendering) sehr langsam: Budget reichte nicht (realistisch nur 2 Durchgänge), Artefakt-Upload scheiterte (GitHub-Timeout).
   Lauf 3: Stufenreihenfolge 100, realistisch, 250, … (Alltag zuerst), ELK-Abbruch 20 s in CI, Upload mit Wiederholung.
+- Actions-Lauf 3 (run 50572928954, Commit a5b10ee): alle 4 Jobs grün, alle 1600×1000, nichts übersprungen. Ergebnisse nach results/<os>.json, Bilder nach results/screens/<os>/.
+- ERGEBNIS.md geschrieben (Zahlen aus Lauf 3 + linux-local). Insgesamt 3 Workflow-Läufe verbraucht.
