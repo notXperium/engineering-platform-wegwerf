@@ -1,0 +1,43 @@
+# Fortschrittsprotokoll – Versuch „Synchronisation mit Git + Git LFS über dugite“
+
+Kurze Notizen in der Reihenfolge, in der sie entstanden sind. Der Bericht steht in `ERGEBNIS.md`.
+
+## 19.12.2026
+
+- `dugite` 3.3.4 installiert. Liefert Git 2.56.1 und Git LFS 3.8.1 mit, dazu den Git Credential Manager
+  (allein rund 90 MB von 158 MB unter Linux).
+- dugite legt `process.env` unter jeden Aufruf. Eine Variable wird man nur los, indem man sie mit dem Wert
+  `undefined` übergibt. Unter Linux/macOS setzt dugite `GIT_CONFIG_SYSTEM` auf eine eigene Datei, die
+  `/etc/gitconfig` einbindet → die Konfiguration des Rechners wirkt mit. Der Versuch setzt deshalb
+  `GIT_CONFIG_NOSYSTEM=1` (nicht unter Windows, dort bringt dugite eine eigene Systemkonfiguration mit) und
+  `GIT_CONFIG_GLOBAL=<Datei der App>`.
+- Erste Handversuche mit dem mitgelieferten Git:
+  - `GIT_LFS_SKIP_SMUDGE=1` beim Klonen: nur Zeiger, kein Objekt lokal. Die LFS-Hooks (pre-push usw.) legt der
+    Filter von selbst an.
+  - `git lfs pull --include=<pfad>` lädt eine Datei – scheitert aber **stumm** bei Namen mit Komma oder eckigen
+    Klammern (Komma trennt Muster, Klammern sind Muster).
+  - Zuverlässig: Zeigerdatei löschen, dann `GIT_LFS_SKIP_SMUDGE=0 GIT_LITERAL_PATHSPECS=1 git checkout -- <pfad>`.
+  - Mit `GIT_LFS_SKIP_SMUDGE=1` schreibt `git checkout` immer den Zeiger, auch wenn das Objekt lokal liegt.
+  - `-merge` in `.gitattributes`: `git merge --no-commit` und `git merge-tree --write-tree` lassen bei beidseitig
+    geänderten Dateien die drei Stände stehen (`:1:`, `:2:`, `:3:`), die Arbeitskopie behält „unsere“ Fassung.
+  - dugite-Git erreicht GitHub über den Proxy dieser Sitzung (`ls-remote` geht).
+- `merge3`/`mergeModel` als reine Funktionen gebaut, 14 Beispieltests, 12 Eigenschaftstests (fast-check 5).
+  - fast-check 5: `fc.assert` liefert ein Promise – ohne `await` laufen Fehlschläge am Test vorbei (so zuerst passiert).
+  - Eigenschaftstest fand: `mergeModel(b, a, b) = a` gilt nicht, wenn `a` einen Zähler gesenkt hat (Zähler = Maximum,
+    Absicht). Und: Meldungen der Integritätsprüfung sind erst ohne offene Konflikte symmetrisch (vorher steht
+    vorläufig „unser“ Wert im Ergebnis).
+  - Laufzeit 5.000 Objekte + 15.000 Verknüpfungen lokal: Median rund 85 ms, p95 rund 115 ms.
+    Schreiben ging von 36 ms auf 8 ms, weil Objekte in Normalreihenfolge direkt mit `JSON.stringify` geschrieben
+    werden. Zeilen der drei Stände gemeinsam zu lesen (Zwischenspeicher je Zeile) brachte nichts → wieder entfernt.
+
+## 20.12.2026
+
+- Szenarien 1–13 laufen lokal gegen ein `file://`-Remote.
+- Falle (Szenario 5): Nur den Zeigertext in die Datei schreiben reicht nicht. `git status` meldet die Datei als
+  geändert (` M`), weil Git zuerst die Dateigröße mit der im Index gemerkten vergleicht und den LFS-Filter gar nicht
+  fragt. Abhilfe: Datei löschen + `git checkout -- <pfad>` (Git schreibt selbst und merkt sich die Größe) oder nach
+  dem Schreiben `git add -- <pfad>`.
+- Falle (Szenario 10, Index-Weg): `git merge --no-commit` schreibt beidseitig geänderte Dateien neu in die
+  Arbeitskopie; mit abgeschaltetem LFS-Laden wird eine geladene große Datei dabei zum Zeiger – auch bei „eigene
+  Fassung“ und nach `git merge --abort`. Kein Datenverlust (das Objekt liegt im lokalen LFS-Speicher), aber die App
+  muss nacharbeiten. Der Plumbing-Weg (`merge-tree` + `commit-tree`) fasst die Arbeitskopie bis zum Schluss nicht an.

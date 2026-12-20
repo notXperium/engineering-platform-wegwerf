@@ -1,0 +1,22 @@
+{
+  "name": "spike-sync",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Spike: Synchronisation über Git + Git LFS mit dugite (Linux, macOS, Windows)",
+  "engines": { "node": ">=22.18" },
+  "scripts": {
+    "test:merge": "node --test test/merge3.test.ts test/merge3.prop.test.ts",
+    "bench:merge": "node src/bench-merge3.ts",
+    "scenarios": "node src/run.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "dugite": "3.3.4"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "fast-check": "5.0.1",
+    "typescript": "^5.7.0"
+  }
+}
