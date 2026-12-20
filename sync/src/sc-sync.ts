@@ -1,6 +1,7 @@
 // Szenarien 7–13: abwechselnd arbeiten, zusammenführen, Konflikte, Notausgang, Zurücksetzen, Offline.
 import * as fs from 'node:fs/promises';
 import * as path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { Engine, type MergeOptions, type Repo, pointerOnDisk } from './engine.ts';
 import {
   P_BOARD,
@@ -230,10 +231,54 @@ async function run08(ctx: Ctx, strategy: 'plumbing' | 'index'): Promise<string> 
   return engine.rev(A, 'HEAD^{tree}');
 }
 
+/**
+ * Probe für den dritten Weg: ein eigener Merge-Treiber (merge=platform in .gitattributes, Befehl in der Git-Konfiguration).
+ * Nur eine Beobachtung – der Treiber sieht je Aufruf eine Datei, die Prüfung über das ganze Modell bräuchte es zusätzlich.
+ */
+async function probeMergeDriver(ctx: Ctx): Promise<void> {
+  const { engine, git } = ctx;
+  const p = await setupPair(ctx, 'treiber');
+  const { A, B } = p;
+  const man = { ...p.man };
+  const attrs = (await fs.readFile(path.join(A.dir, '.gitattributes'), 'utf8')) + '.platform/data/*.jsonl text eol=lf merge=platform\n';
+  await put(A, man, '.gitattributes', attrs);
+  await engine.save(A, 'Merge-Treiber für Modelldateien');
+  await engine.sync(A);
+  await engine.sync(B);
+  await putModel(A, man, edit(p.model, (m) => (findObj(m, 'requirements', R(1)).title = 'A: Titel')));
+  await engine.save(A, 'A ändert Titel');
+  await engine.sync(A);
+  await putModel(B, { ...man }, edit(p.model, (m) => (findObj(m, 'requirements', R(1)).status = 'approved')));
+  await engine.save(B, 'B ändert Status');
+  await engine.fetch(B);
+  const script = fileURLToPath(new URL('./merge-driver.ts', import.meta.url)).split(path.sep).join('/');
+  const node = process.execPath.split(path.sep).join('/');
+  const driver = `"${node}" "${script}" %O %A %B %P`;
+  const r = await ctx.recipe('Probe: eigener Merge-Treiber', () =>
+    git.run(['-c', `merge.platform.driver=${driver}`, 'merge', '--no-commit', '--no-ff', `origin/${B.branch}`], B.dir, { ok: [0, 1, 2, 128] }),
+  );
+  const unmerged = (await git.out(['ls-files', '-u'], B.dir)).trim();
+  const obj = findObj(parseModel({ '.platform/project.json': '{}', '.platform/data/requirements.jsonl': await fs.readFile(path.join(B.dir, '.platform/data/requirements.jsonl'), 'utf8') }), 'requirements', R(1));
+  ctx.observe('mergeTreiber', {
+    rueckgabe: r.exitCode,
+    ohneOffeneDateien: unmerged === '',
+    beideFelderImErgebnis: obj.title === 'A: Titel' && obj.status === 'approved',
+    meldung: r.exitCode === 0 ? '' : git.redact(r.stderr.trim().split('\n')[0] ?? '').slice(0, 200),
+  });
+  await git.run(['merge', '--abort'], B.dir, { ok: [0, 1, 128] });
+}
+
 export async function s08(ctx: Ctx): Promise<void> {
   const treePlumbing = await run08(ctx, 'plumbing');
   const treeIndex = await run08(ctx, 'index');
   ctx.equal('beide Wege (Plumbing und Index) liefern denselben Baum', treePlumbing, treeIndex);
+  if (ctx.env.mode === 'file') {
+    try {
+      await probeMergeDriver(ctx);
+    } catch (e) {
+      ctx.observe('mergeTreiber', { fehler: ctx.git.redact(e instanceof Error ? e.message : String(e)).slice(0, 300) });
+    }
+  }
 }
 
 // ---------------------------------------------------------------------------------------------

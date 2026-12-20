@@ -63,3 +63,8 @@ Kurze Notizen in der Reihenfolge, in der sie entstanden sind. Der Bericht steht 
   Systemen für Git und LFS. Ohne `core.longpaths` scheitert der Klon unter Windows. macOS speichert einen zerlegt
   angelegten Umlaut als NFC, Linux/Windows als NFD. Namenskollision: macOS/Windows nur eine Datei, `git status` meldet
   eine Änderung. Unter Windows nimmt `update-index` einen Namen mit Doppelpunkt nicht an („Ignoring path“).
+- **Actions-Lauf 2 (50568807188, Commit 59b39b4):** alles grün auf Ubuntu, macOS, Windows – file:// 15 von 15
+  (Szenario 16 entfällt dort), GitHub 16 von 16. `merge3`: Median 59–82 ms, 95-%-Wert 73–128 ms.
+- Für den Abschlusslauf ergänzt: Größe im Zustand „eine Datei geladen“ (Szenario 3), die Variante „nur die zweite Kopie
+  in .git/lfs/objects entfernen“ (Szenario 5) und eine Probe des dritten Wegs „eigener Merge-Treiber“ (Szenario 8, nur
+  als Beobachtung).

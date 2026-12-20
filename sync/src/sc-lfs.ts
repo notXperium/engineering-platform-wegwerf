@@ -165,6 +165,11 @@ export async function s03(ctx: Ctx): Promise<void> {
   const progress = path.join(ctx.env.root, `s${ctx.id}-progress.txt`);
   await ctx.recipe('Eine große Datei bei Bedarf laden', () => ctx.timed('einzeldateiMs', () => engine.hydrate(B, [P_GEHAEUSE], progress)));
   ctx.metric('einzeldateiMB', mb(BIG.gehaeuse(2).size));
+  const sizes = await repoSizes(B);
+  ctx.metric('arbeitskopieMB', mb(sizes.worktree));
+  ctx.metric('gitMB', mb(sizes.git));
+  ctx.metric('lfsMB', mb(sizes.lfs));
+  ctx.metric('gesamtMB', mb(sizes.total));
   ctx.equal('die angeforderte Datei hat den richtigen Inhalt (SHA-256)', await sha256File(path.join(B.dir, P_GEHAEUSE)), c.man[P_GEHAEUSE]!.sha);
   await checkWorktree(ctx, B, c.man, [P_GEHAEUSE], 'B nach Einzeldatei');
   await checkLocalOids(ctx, B, [c.man[P_GEHAEUSE]!.sha], 'B nach Einzeldatei');
@@ -259,6 +264,18 @@ export async function s05(ctx: Ctx): Promise<void> {
   await engine.hydrate(B, [P_DECKEL]);
   ctx.equal('erneut geladen: Inhalt stimmt wieder (SHA-256)', await sha256File(path.join(B.dir, P_DECKEL)), oid);
   await checkClean(ctx, B, 'B nach erneutem Laden');
+
+  // Variante „Platz sparen, Datei behalten“: nur die zweite Kopie in .git/lfs/objects entfernen, der Inhalt bleibt in der Arbeitskopie
+  const datenblattOid = c.man[P_DATENBLATT]!.sha;
+  const objectFile = path.join(await engine.lfsObjectsDir(B), datenblattOid.slice(0, 2), datenblattOid.slice(2, 4), datenblattOid);
+  const halfBefore = await repoSizes(B);
+  await fs.chmod(objectFile, 0o644);
+  await fs.rm(objectFile);
+  ctx.metric('nurZweiteKopieEntfernt_freiMB', mb(halfBefore.total - (await repoSizes(B)).total));
+  await checkClean(ctx, B, 'B ohne zweite Kopie (Inhalt bleibt in der Arbeitskopie)');
+  await git.run(['add', '-A'], B.dir);
+  ctx.check('ohne zweite Kopie: „alles sichern“ findet keine Änderung', (await git.run(['diff', '--cached', '--quiet'], B.dir, { ok: [0, 1] })).exitCode === 0);
+  ctx.equal('ohne zweite Kopie: der Inhalt in der Arbeitskopie ist unverändert (SHA-256)', await sha256File(path.join(B.dir, P_DATENBLATT)), datenblattOid);
 
   // Schutz: eine lokal geänderte große Datei wird nicht freigegeben
   const original = await fs.readFile(path.join(B.dir, P_BAUGRUPPE));

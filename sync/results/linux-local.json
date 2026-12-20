@@ -1,9 +1,9 @@
 {
   "spike": "sync",
   "os": "linux-local",
-  "runId": "localmxv7jg7r",
-  "startedAt": "2026-12-20T02:09:03.447Z",
-  "finishedAt": "2026-12-20T02:09:37.638Z",
+  "runId": "localmxv7z44c",
+  "startedAt": "2026-12-20T02:21:14.268Z",
+  "finishedAt": "2026-12-20T02:21:43.583Z",
   "summary": {
     "pass": 15,
     "fail": 0,
@@ -16,14 +16,14 @@
       "inputBytes": 11753644,
       "iterations": 30,
       "totalMs": {
-        "min": 51.4,
-        "median": 68.6,
-        "p95": 85.6,
-        "max": 93.7
+        "min": 49,
+        "median": 60.9,
+        "p95": 70.7,
+        "max": 80
       },
-      "parseMs": 29.3,
-      "mergeMs": 28.5,
-      "serializeMs": 10.5,
+      "parseMs": 25.5,
+      "mergeMs": 25.9,
+      "serializeMs": 9.2,
       "conflicts": 6,
       "notices": {
         "dangling-link-removed": 19,
@@ -39,7 +39,7 @@
       "pass": 31,
       "fail": 0,
       "runsPerProperty": 300,
-      "durationMs": 1101
+      "durationMs": 865
     }
   },
   "modes": [
@@ -47,9 +47,9 @@
       "mode": "file",
       "remote": "file:// (bare-Repository im Temp-Ordner)",
       "auth": "keine",
-      "startedAt": "2026-12-20T02:09:07.424Z",
-      "durationMs": 30213,
-      "gitCalls": 604,
+      "startedAt": "2026-12-20T02:21:17.521Z",
+      "durationMs": 26061,
+      "gitCalls": 632,
       "http429Retries": 0,
       "forcedPushes": 0,
       "distinctLfsBytesGenerated": 15250000,
@@ -151,7 +151,7 @@
           "id": "01",
           "title": "Anlegen mit LFS-Regeln, Push",
           "status": "pass",
-          "durationMs": 730,
+          "durationMs": 640,
           "checks": [
             {
               "name": "erster Commit ist angelegt",
@@ -211,8 +211,8 @@
             }
           ],
           "metrics": {
-            "ersterCommitMs": 185.28,
-            "ersterPushMs": 118.11,
+            "ersterCommitMs": 150.02,
+            "ersterPushMs": 97.21,
             "A_arbeitskopieMB": 8.71,
             "A_gitMB": 0.04,
             "A_lfsMB": 11.7
@@ -221,15 +221,15 @@
           "notes": [],
           "recipes": {
             "Projekt anlegen": [
-              "git init -q -b synctest/localmxv7jg7r-linux-local/s01-projekt    [in A]",
-              "git remote add -t synctest/localmxv7jg7r-linux-local/s01-projekt origin file:///tmp/spike-sync-yJgV8e/remotes/s01-projekt.git    [in A]",
+              "git init -q -b synctest/localmxv7z44c-linux-local/s01-projekt    [in A]",
+              "git remote add -t synctest/localmxv7z44c-linux-local/s01-projekt origin file:///tmp/spike-sync-Ixh7p5/remotes/s01-projekt.git    [in A]",
               "git config remote.origin.tagOpt --no-tags    [in A]"
             ],
             "Sichern und hochladen": [
-              "git push --porcelain -u origin synctest/localmxv7jg7r-linux-local/s01-projekt    [in A]"
+              "git push --porcelain -u origin synctest/localmxv7z44c-linux-local/s01-projekt    [in A]"
             ],
             "Prüfen, was im Remote liegt": [
-              "git fetch -q --no-tags file:///tmp/spike-sync-yJgV8e/remotes/s01-projekt.git refs/heads/synctest/localmxv7jg7r-linux-local/s01-projekt    [in <probe>]"
+              "git fetch -q --no-tags file:///tmp/spike-sync-Ixh7p5/remotes/s01-projekt.git refs/heads/synctest/localmxv7z44c-linux-local/s01-projekt    [in <probe>]"
             ]
           },
           "gitCalls": 12
@@ -238,7 +238,7 @@
           "id": "02",
           "title": "Laden ohne große Dateien",
           "status": "pass",
-          "durationMs": 388,
+          "durationMs": 339,
           "checks": [
             {
               "name": "B steht auf demselben Commit wie A",
@@ -262,14 +262,14 @@
             }
           ],
           "metrics": {
-            "klonOhneLfsMs": 91.52,
+            "klonOhneLfsMs": 85.02,
             "arbeitskopieMB": 0.01,
             "gitMB": 0.04,
             "lfsMB": 0,
             "gesamtMB": 0.05
           },
           "observations": {
-            "fetchRefspec": "+refs/heads/synctest/localmxv7jg7r-linux-local/s01-projekt:refs/remotes/origin/synctest/localmxv7jg7r-linux-local/s01-projekt",
+            "fetchRefspec": "+refs/heads/synctest/localmxv7z44c-linux-local/s01-projekt:refs/remotes/origin/synctest/localmxv7z44c-linux-local/s01-projekt",
             "variante_fetchexclude_zeigerNachKlon": "5/5",
             "variante_fetchexclude_einzeldateiMitInclude": "bleibt Zeiger (exclude gewinnt)",
             "variante_fetchexclude_einzeldateiMitIncludeUndLeeremExclude": "geladen",
@@ -278,7 +278,7 @@
           "notes": [],
           "recipes": {
             "Laden ohne große Dateien": [
-              "git clone -q --single-branch --branch synctest/localmxv7jg7r-linux-local/s01-projekt --no-tags file:///tmp/spike-sync-yJgV8e/remotes/s01-projekt.git B    [in <tmp>/s02]"
+              "git clone -q --single-branch --branch synctest/localmxv7z44c-linux-local/s01-projekt --no-tags file:///tmp/spike-sync-Ixh7p5/remotes/s01-projekt.git B    [in <tmp>/s02]"
             ]
           },
           "gitCalls": 4
@@ -287,7 +287,7 @@
           "id": "03",
           "title": "Eine Datei bei Bedarf laden",
           "status": "pass",
-          "durationMs": 385,
+          "durationMs": 372,
           "checks": [
             {
               "name": "die angeforderte Datei hat den richtigen Inhalt (SHA-256)",
@@ -315,8 +315,12 @@
             }
           ],
           "metrics": {
-            "einzeldateiMs": 129.67,
-            "einzeldateiMB": 2.1
+            "einzeldateiMs": 91.66,
+            "einzeldateiMB": 2.1,
+            "arbeitskopieMB": 2.11,
+            "gitMB": 0.04,
+            "lfsMB": 2.1,
+            "gesamtMB": 4.25
           },
           "observations": {},
           "notes": [],
@@ -334,7 +338,7 @@
           "id": "04",
           "title": "Alles bereithalten",
           "status": "pass",
-          "durationMs": 258,
+          "durationMs": 229,
           "checks": [
             {
               "name": "B mit allen Dateien: alle 12 Dateien stimmen (SHA-256)",
@@ -358,7 +362,7 @@
             }
           ],
           "metrics": {
-            "allesLadenMs": 161.69,
+            "allesLadenMs": 135.68,
             "geladenMB": 6.6,
             "arbeitskopieMB": 8.71,
             "gitMB": 0.04,
@@ -380,7 +384,7 @@
           "id": "05",
           "title": "Freigeben",
           "status": "pass",
-          "durationMs": 1242,
+          "durationMs": 1123,
           "checks": [
             {
               "name": "Freigeben wurde ausgeführt",
@@ -439,6 +443,18 @@
               "ok": true
             },
             {
+              "name": "B ohne zweite Kopie (Inhalt bleibt in der Arbeitskopie): git status ist sauber",
+              "ok": true
+            },
+            {
+              "name": "ohne zweite Kopie: „alles sichern“ findet keine Änderung",
+              "ok": true
+            },
+            {
+              "name": "ohne zweite Kopie: der Inhalt in der Arbeitskopie ist unverändert (SHA-256)",
+              "ok": true
+            },
+            {
               "name": "eine lokal geänderte Datei wird nicht freigegeben",
               "ok": true
             },
@@ -456,8 +472,9 @@
             }
           ],
           "metrics": {
-            "freigebenMs": 176.55,
-            "freigegebenMB": 2.1
+            "freigebenMs": 143.93,
+            "freigegebenMB": 2.1,
+            "nurZweiteKopieEntfernt_freiMB": 0.5
           },
           "observations": {
             "falle_nurZeigertextSchreiben_status": " M files/documentation/datenblatt.pdf",
@@ -469,13 +486,13 @@
               "GIT_LITERAL_PATHSPECS=1 git checkout -- files/mechanical/deckel.stl    [in B]"
             ]
           },
-          "gitCalls": 10
+          "gitCalls": 12
         },
         {
           "id": "06",
           "title": "Alte Fassung ansehen",
           "status": "pass",
-          "durationMs": 308,
+          "durationMs": 243,
           "checks": [
             {
               "name": "die alte Fassung liegt vorher nicht lokal",
@@ -519,13 +536,13 @@
             }
           ],
           "metrics": {
-            "alteFassungMs": 71.75
+            "alteFassungMs": 65.94
           },
           "observations": {},
           "notes": [],
           "recipes": {
             "Alte Fassung ansehen": [
-              "git cat-file blob 49945e11fee34689cb7f59efc7b158e003437382:files/mechanical/gehaeuse.step    [in B]",
+              "git cat-file blob 581bded02fafa8c5b713bffca783394d6ce83226:files/mechanical/gehaeuse.step    [in B]",
               "GIT_LFS_SKIP_SMUDGE=0 git lfs smudge -- files/mechanical/gehaeuse.step    [in B]"
             ],
             "Alte Fassungen wieder entfernen": [
@@ -538,7 +555,7 @@
           "id": "07",
           "title": "Abwechselnd arbeiten",
           "status": "pass",
-          "durationMs": 2485,
+          "durationMs": 1932,
           "checks": [
             {
               "name": "B vor Runde 1: lokal liegen genau 1 LFS-Objekte",
@@ -641,11 +658,11 @@
           "recipes": {
             "Sichern und abgleichen (nur eine Seite hat geändert)": [
               "git fetch -q --no-tags origin    [in A]",
-              "git push --porcelain origin synctest/localmxv7jg7r-linux-local/s07-wechsel    [in A]"
+              "git push --porcelain origin synctest/localmxv7z44c-linux-local/s07-wechsel    [in A]"
             ],
             "Holen ohne große Dateien (Vorspulen)": [
               "git fetch -q --no-tags origin    [in B]",
-              "git merge -q --ff-only origin/synctest/localmxv7jg7r-linux-local/s07-wechsel    [in B]"
+              "git merge -q --ff-only origin/synctest/localmxv7z44c-linux-local/s07-wechsel    [in B]"
             ]
           },
           "gitCalls": 41
@@ -654,7 +671,7 @@
           "id": "08",
           "title": "Beidseitig ohne Überschneidung",
           "status": "pass",
-          "durationMs": 2709,
+          "durationMs": 2978,
           "checks": [
             {
               "name": "Plumbing: A pusht zuerst",
@@ -766,15 +783,22 @@
             }
           ],
           "metrics": {
-            "zusammenfuehren_plumbing_Ms": 286.12,
-            "zusammenfuehren_index_Ms": 389.49
+            "zusammenfuehren_plumbing_Ms": 246.13,
+            "zusammenfuehren_index_Ms": 316.3
           },
-          "observations": {},
+          "observations": {
+            "mergeTreiber": {
+              "rueckgabe": 0,
+              "ohneOffeneDateien": true,
+              "beideFelderImErgebnis": true,
+              "meldung": ""
+            }
+          },
           "notes": [],
           "recipes": {
             "Zusammenführen mit eigener Logik (Plumbing: merge-tree + commit-tree)": [
               "git fetch -q --no-tags origin    [in B]",
-              "git merge-tree --write-tree -z --no-messages -X no-renames d8a6c0939761497708b75bbcd42ea69e946f945e a38528347cffef32630cde97eb0f5fde944d3df8    [in B, Rückgabe 1]",
+              "git merge-tree --write-tree -z --no-messages -X no-renames fd39ec716600510bcf6c66d64b480e84e4ea3c41 c4a43d9ba452cfaf5e1ac12fb05333bbffdc9f33    [in B, Rückgabe 1]",
               "GIT_INDEX_FILE=B/.git/app-merge-index git read-tree 790d8b842bb48455573a9aa999e1c3095784c580    [in B]",
               "git hash-object -w --stdin    [in B]",
               "git hash-object -w --stdin    [in B]",
@@ -782,26 +806,29 @@
               "git hash-object -w --stdin    [in B]",
               "GIT_INDEX_FILE=B/.git/app-merge-index git update-index --add --index-info    [in B]",
               "GIT_INDEX_FILE=B/.git/app-merge-index git write-tree    [in B]",
-              "git commit-tree 5ebd079648d5ff910128f99a8b4fad75f52dbe36 -p d8a6c0939761497708b75bbcd42ea69e946f945e -p a38528347cffef32630cde97eb0f5fde944d3df8 -m \"Zusammengeführt: B und Remote\"    [in B]",
-              "git merge -q --ff-only e19b873c8e7421fe6f136c6b18333c9bba7e3a45    [in B]",
-              "git push --porcelain origin synctest/localmxv7jg7r-linux-local/s08-auto-plumbing    [in B]"
+              "git commit-tree 5ebd079648d5ff910128f99a8b4fad75f52dbe36 -p fd39ec716600510bcf6c66d64b480e84e4ea3c41 -p c4a43d9ba452cfaf5e1ac12fb05333bbffdc9f33 -m \"Zusammengeführt: B und Remote\"    [in B]",
+              "git merge -q --ff-only 05bc74697b21350f0b6a2e3545a2d0fdf55ba917    [in B]",
+              "git push --porcelain origin synctest/localmxv7z44c-linux-local/s08-auto-plumbing    [in B]"
             ],
             "Zusammenführen mit eigener Logik (Index: git merge --no-commit)": [
               "git fetch -q --no-tags origin    [in B]",
-              "git merge --no-commit --no-ff -X no-renames bae1e2f159658037ad22b88edb5cb8965b614c88    [in B, Rückgabe 1]",
+              "git merge --no-commit --no-ff -X no-renames 771d44a5118b7908357e2a40ad8b0b07a042d480    [in B, Rückgabe 1]",
               "git ls-files -u -z    [in B]",
               "GIT_LITERAL_PATHSPECS=1 git add -- .platform    [in B]",
               "git commit -q -m \"Zusammengeführt: B und Remote\"    [in B]",
-              "git push --porcelain origin synctest/localmxv7jg7r-linux-local/s08-auto-index    [in B]"
+              "git push --porcelain origin synctest/localmxv7z44c-linux-local/s08-auto-index    [in B]"
+            ],
+            "Probe: eigener Merge-Treiber": [
+              "git -c \"merge.platform.driver=\\\"/opt/node22/bin/node\\\" \\\"/home/user/work/spikes/sync/sync/src/merge-driver.ts\\\" %O %A %B %P\" merge --no-commit --no-ff origin/synctest/localmxv7z44c-linux-local/s08-treiber    [in B]"
             ]
           },
-          "gitCalls": 54
+          "gitCalls": 80
         },
         {
           "id": "09",
           "title": "Echter Modellkonflikt",
           "status": "pass",
-          "durationMs": 2395,
+          "durationMs": 1915,
           "checks": [
             {
               "name": "Plumbing: A pusht zuerst",
@@ -1006,11 +1033,11 @@
           "recipes": {
             "Modellkonflikt erkennen (Plumbing)": [
               "git fetch -q --no-tags origin    [in B]",
-              "git merge-tree --write-tree -z --no-messages -X no-renames 7b384b8b63e206307da5f94a324989fe84f0b693 647d2521174c794f7b5c3a32ff47b92b40711f87    [in B, Rückgabe 1]"
+              "git merge-tree --write-tree -z --no-messages -X no-renames 6cf8ec11e8c9bf89dd76bfabac7a32a9541bcaca 7ab5a7cb63e204c7569d676b494e907d001e7f7c    [in B, Rückgabe 1]"
             ],
             "Modellkonflikt auflösen (Plumbing)": [
               "git fetch -q --no-tags origin    [in B]",
-              "git merge-tree --write-tree -z --no-messages -X no-renames 7b384b8b63e206307da5f94a324989fe84f0b693 647d2521174c794f7b5c3a32ff47b92b40711f87    [in B, Rückgabe 1]",
+              "git merge-tree --write-tree -z --no-messages -X no-renames 6cf8ec11e8c9bf89dd76bfabac7a32a9541bcaca 7ab5a7cb63e204c7569d676b494e907d001e7f7c    [in B, Rückgabe 1]",
               "GIT_INDEX_FILE=B/.git/app-merge-index git read-tree 7e1551508550619bb950f93f74f493bce73888bf    [in B]",
               "git hash-object -w --stdin    [in B]",
               "git hash-object -w --stdin    [in B]",
@@ -1018,23 +1045,23 @@
               "git hash-object -w --stdin    [in B]",
               "GIT_INDEX_FILE=B/.git/app-merge-index git update-index --add --index-info    [in B]",
               "GIT_INDEX_FILE=B/.git/app-merge-index git write-tree    [in B]",
-              "git commit-tree 4b67a69e45b1b930f2bdcf750abec24e92a41e62 -p 7b384b8b63e206307da5f94a324989fe84f0b693 -p 647d2521174c794f7b5c3a32ff47b92b40711f87 -m \"Zusammengeführt: B und Remote\"    [in B]",
-              "git merge -q --ff-only 02351bcd6d765a47557e64e4caa51b4770d38df5    [in B]",
-              "git push --porcelain origin synctest/localmxv7jg7r-linux-local/s09-konflikt-plumbing    [in B]"
+              "git commit-tree 4b67a69e45b1b930f2bdcf750abec24e92a41e62 -p 6cf8ec11e8c9bf89dd76bfabac7a32a9541bcaca -p 7ab5a7cb63e204c7569d676b494e907d001e7f7c -m \"Zusammengeführt: B und Remote\"    [in B]",
+              "git merge -q --ff-only 75f717922840859acbdac8fe30dd00c8d91f275c    [in B]",
+              "git push --porcelain origin synctest/localmxv7z44c-linux-local/s09-konflikt-plumbing    [in B]"
             ],
             "Modellkonflikt erkennen (Index)": [
               "git fetch -q --no-tags origin    [in B]",
-              "git merge --no-commit --no-ff -X no-renames addbdc21373b244b79a0f3cda67c9206681865a3    [in B, Rückgabe 1]",
+              "git merge --no-commit --no-ff -X no-renames fa5ec5a6a68729535694f8606ace45e5b0d42a6e    [in B, Rückgabe 1]",
               "git ls-files -u -z    [in B]",
               "git merge --abort    [in B]"
             ],
             "Modellkonflikt auflösen (Index)": [
               "git fetch -q --no-tags origin    [in B]",
-              "git merge --no-commit --no-ff -X no-renames addbdc21373b244b79a0f3cda67c9206681865a3    [in B, Rückgabe 1]",
+              "git merge --no-commit --no-ff -X no-renames fa5ec5a6a68729535694f8606ace45e5b0d42a6e    [in B, Rückgabe 1]",
               "git ls-files -u -z    [in B]",
               "GIT_LITERAL_PATHSPECS=1 git add -- .platform    [in B]",
               "git commit -q -m \"Zusammengeführt: B und Remote\"    [in B]",
-              "git push --porcelain origin synctest/localmxv7jg7r-linux-local/s09-konflikt-index    [in B]"
+              "git push --porcelain origin synctest/localmxv7z44c-linux-local/s09-konflikt-index    [in B]"
             ]
           },
           "gitCalls": 60
@@ -1043,7 +1070,7 @@
           "id": "10",
           "title": "Konflikt an großer Datei",
           "status": "pass",
-          "durationMs": 7777,
+          "durationMs": 6564,
           "checks": [
             {
               "name": "Plumbing: Konflikt an der großen Datei wird erkannt",
@@ -1274,11 +1301,11 @@
           "recipes": {
             "Dateikonflikt erkennen (Plumbing)": [
               "git fetch -q --no-tags origin    [in B]",
-              "git merge-tree --write-tree -z --no-messages -X no-renames 3d1ccd55b15363743283e483fb6156a975ec9e95 162c2a8192a2415b68f12aa7549f2b5e0c7f518c    [in B, Rückgabe 1]"
+              "git merge-tree --write-tree -z --no-messages -X no-renames 87cbad77444786a3f72687fd6348fe44e5ed4682 b93b2a66f5fc949247f1c375f856dc6d138b1f0e    [in B, Rückgabe 1]"
             ],
             "Dateikonflikt auflösen: eigene Fassung (Plumbing)": [
               "git fetch -q --no-tags origin    [in B]",
-              "git merge-tree --write-tree -z --no-messages -X no-renames 3d1ccd55b15363743283e483fb6156a975ec9e95 162c2a8192a2415b68f12aa7549f2b5e0c7f518c    [in B, Rückgabe 1]",
+              "git merge-tree --write-tree -z --no-messages -X no-renames 87cbad77444786a3f72687fd6348fe44e5ed4682 b93b2a66f5fc949247f1c375f856dc6d138b1f0e    [in B, Rückgabe 1]",
               "GIT_INDEX_FILE=B/.git/app-merge-index git read-tree 7e2019afcbcae9dcba26112705d5cc370faa00ef    [in B]",
               "git hash-object -w --stdin    [in B]",
               "git hash-object -w --stdin    [in B]",
@@ -1286,13 +1313,13 @@
               "git hash-object -w --stdin    [in B]",
               "GIT_INDEX_FILE=B/.git/app-merge-index git update-index --add --index-info    [in B]",
               "GIT_INDEX_FILE=B/.git/app-merge-index git write-tree    [in B]",
-              "git commit-tree cfdf24cd0e51e470b5b7b4487c722b48048a4895 -p 3d1ccd55b15363743283e483fb6156a975ec9e95 -p 162c2a8192a2415b68f12aa7549f2b5e0c7f518c -m \"Zusammengeführt: B und Remote\"    [in B]",
-              "git merge -q --ff-only aaf25b7f553bad03a5e5a63c59b3ad213167509a    [in B]",
-              "git push --porcelain origin synctest/localmxv7jg7r-linux-local/s10-datei-plumbing    [in B]"
+              "git commit-tree cfdf24cd0e51e470b5b7b4487c722b48048a4895 -p 87cbad77444786a3f72687fd6348fe44e5ed4682 -p b93b2a66f5fc949247f1c375f856dc6d138b1f0e -m \"Zusammengeführt: B und Remote\"    [in B]",
+              "git merge -q --ff-only a513ca2e59805fca959055762cda932c63aec3c1    [in B]",
+              "git push --porcelain origin synctest/localmxv7z44c-linux-local/s10-datei-plumbing    [in B]"
             ],
             "Dateikonflikt auflösen: andere Fassung (Plumbing)": [
               "git fetch -q --no-tags origin    [in B]",
-              "git merge-tree --write-tree -z --no-messages -X no-renames a7c606479117788135087782226bda4cbe08d829 354638d99bd5d9992820e50dc00829f45baef0f8    [in B, Rückgabe 1]",
+              "git merge-tree --write-tree -z --no-messages -X no-renames 69f243288a581db941df5718170dd7ddb68a3c48 5a7d66002ddba478ee15338142fcc3e3a7924fcd    [in B, Rückgabe 1]",
               "GIT_INDEX_FILE=B/.git/app-merge-index git read-tree 323a9d89b56c15809c5ad1bc2c8f0158c00f8c6f    [in B]",
               "git hash-object -w --stdin    [in B]",
               "git hash-object -w --stdin    [in B]",
@@ -1300,13 +1327,13 @@
               "git hash-object -w --stdin    [in B]",
               "GIT_INDEX_FILE=B/.git/app-merge-index git update-index --add --index-info    [in B]",
               "GIT_INDEX_FILE=B/.git/app-merge-index git write-tree    [in B]",
-              "git commit-tree fbb1743ac3fb1b949a5c8c380e43154603cd6a02 -p a7c606479117788135087782226bda4cbe08d829 -p 354638d99bd5d9992820e50dc00829f45baef0f8 -m \"Zusammengeführt: B und Remote\"    [in B]",
-              "git merge -q --ff-only afb0480f169e4153c4ca5442b442241c2d751fc5    [in B]",
-              "git push --porcelain origin synctest/localmxv7jg7r-linux-local/s10-datei-plumbing    [in B]"
+              "git commit-tree fbb1743ac3fb1b949a5c8c380e43154603cd6a02 -p 69f243288a581db941df5718170dd7ddb68a3c48 -p 5a7d66002ddba478ee15338142fcc3e3a7924fcd -m \"Zusammengeführt: B und Remote\"    [in B]",
+              "git merge -q --ff-only aa9a0ce551bf9004e0897084198d916b16c515bf    [in B]",
+              "git push --porcelain origin synctest/localmxv7z44c-linux-local/s10-datei-plumbing    [in B]"
             ],
             "Dateikonflikt auflösen: beide behalten (Plumbing)": [
               "git fetch -q --no-tags origin    [in B]",
-              "git merge-tree --write-tree -z --no-messages -X no-renames af139e2ef868b67b02c8beb60b1ede94737d901b 86e6d86f5581a078b87d2761b0a0867a2156514e    [in B, Rückgabe 1]",
+              "git merge-tree --write-tree -z --no-messages -X no-renames 728b3e19428c3520086028c90614a8e5a63fe774 93415267fec314ee53b1ab256b443b631cac35b3    [in B, Rückgabe 1]",
               "GIT_INDEX_FILE=B/.git/app-merge-index git read-tree 60521b5c2123d880d02100a287b22e2b3e49833b    [in B]",
               "git hash-object -w --stdin    [in B]",
               "git hash-object -w --stdin    [in B]",
@@ -1314,48 +1341,48 @@
               "git hash-object -w --stdin    [in B]",
               "GIT_INDEX_FILE=B/.git/app-merge-index git update-index --add --index-info    [in B]",
               "GIT_INDEX_FILE=B/.git/app-merge-index git write-tree    [in B]",
-              "git commit-tree c5bbe3d1748b1fc0147ab5139cd601015f3087f4 -p af139e2ef868b67b02c8beb60b1ede94737d901b -p 86e6d86f5581a078b87d2761b0a0867a2156514e -m \"Zusammengeführt: B und Remote\"    [in B]",
-              "git merge -q --ff-only c0f5174c76ccd3413ad4709de5e5f640719823cb    [in B]",
-              "git push --porcelain origin synctest/localmxv7jg7r-linux-local/s10-datei-plumbing    [in B]"
+              "git commit-tree 7631165cfe7972f1ca5a8aa9a1530bd415e062b5 -p 728b3e19428c3520086028c90614a8e5a63fe774 -p 93415267fec314ee53b1ab256b443b631cac35b3 -m \"Zusammengeführt: B und Remote\"    [in B]",
+              "git merge -q --ff-only c99162e46d12876f344f5a6b0b768aa64b62fb46    [in B]",
+              "git push --porcelain origin synctest/localmxv7z44c-linux-local/s10-datei-plumbing    [in B]"
             ],
             "Dateikonflikt erkennen (Index)": [
               "git fetch -q --no-tags origin    [in B]",
-              "git merge --no-commit --no-ff -X no-renames 79230db6007e11aadc91ff21090ae5e578913dc8    [in B, Rückgabe 1]",
+              "git merge --no-commit --no-ff -X no-renames b6540d02eb139c9f1c32c40922c7ada437d7fc7c    [in B, Rückgabe 1]",
               "git ls-files -u -z    [in B]",
               "git merge --abort    [in B]",
               "GIT_LFS_SKIP_SMUDGE=0 GIT_LITERAL_PATHSPECS=1 git checkout -- files/mechanical/gehaeuse.step    [in B]"
             ],
             "Dateikonflikt auflösen: eigene Fassung (Index)": [
               "git fetch -q --no-tags origin    [in B]",
-              "git merge --no-commit --no-ff -X no-renames 79230db6007e11aadc91ff21090ae5e578913dc8    [in B, Rückgabe 1]",
+              "git merge --no-commit --no-ff -X no-renames b6540d02eb139c9f1c32c40922c7ada437d7fc7c    [in B, Rückgabe 1]",
               "git ls-files -u -z    [in B]",
               "GIT_LITERAL_PATHSPECS=1 git add -- .platform    [in B]",
               "GIT_LITERAL_PATHSPECS=1 git checkout --theirs -- files/electronics/board.kicad_sch    [in B]",
               "GIT_LITERAL_PATHSPECS=1 git add -- files/electronics/board.kicad_sch    [in B]",
               "GIT_LITERAL_PATHSPECS=1 git add -- files/mechanical/gehaeuse.step    [in B]",
               "git commit -q -m \"Zusammengeführt: B und Remote\"    [in B]",
-              "git push --porcelain origin synctest/localmxv7jg7r-linux-local/s10-datei-index    [in B]"
+              "git push --porcelain origin synctest/localmxv7z44c-linux-local/s10-datei-index    [in B]"
             ],
             "Dateikonflikt auflösen: andere Fassung (Index)": [
               "git fetch -q --no-tags origin    [in B]",
-              "git merge --no-commit --no-ff -X no-renames b7b8f22ed03db7466e9ff5099708d76e6fcbab94    [in B, Rückgabe 1]",
+              "git merge --no-commit --no-ff -X no-renames 9833095e416219ae2272544e64b77e9011459e9c    [in B, Rückgabe 1]",
               "git ls-files -u -z    [in B]",
               "GIT_LITERAL_PATHSPECS=1 git add -- .platform    [in B]",
               "GIT_LITERAL_PATHSPECS=1 git checkout --theirs -- files/mechanical/gehaeuse.step    [in B]",
               "GIT_LITERAL_PATHSPECS=1 git add -- files/mechanical/gehaeuse.step    [in B]",
               "git commit -q -m \"Zusammengeführt: B und Remote\"    [in B]",
-              "git push --porcelain origin synctest/localmxv7jg7r-linux-local/s10-datei-index    [in B]"
+              "git push --porcelain origin synctest/localmxv7z44c-linux-local/s10-datei-index    [in B]"
             ],
             "Dateikonflikt auflösen: beide behalten (Index)": [
               "git fetch -q --no-tags origin    [in B]",
-              "git merge --no-commit --no-ff -X no-renames d35dbc733e6c31e93c9f416d387ddccf75b8431b    [in B, Rückgabe 1]",
+              "git merge --no-commit --no-ff -X no-renames 9fe70ca36bf0f66591f8dbe139581072b23b44c2    [in B, Rückgabe 1]",
               "git ls-files -u -z    [in B]",
               "GIT_LITERAL_PATHSPECS=1 git add -- .platform    [in B]",
               "GIT_LITERAL_PATHSPECS=1 git add -- files/mechanical/gehaeuse.step    [in B]",
-              "git update-index --add --cacheinfo \"100644,8ca93336af931b650dbedaa68ae9eb419b7659a7,files/mechanical/gehaeuse (Konflikt d35dbc7).step\"    [in B]",
-              "GIT_LITERAL_PATHSPECS=1 git checkout-index -- \"files/mechanical/gehaeuse (Konflikt d35dbc7).step\"    [in B]",
+              "git update-index --add --cacheinfo \"100644,8ca93336af931b650dbedaa68ae9eb419b7659a7,files/mechanical/gehaeuse (Konflikt 9fe70ca).step\"    [in B]",
+              "GIT_LITERAL_PATHSPECS=1 git checkout-index -- \"files/mechanical/gehaeuse (Konflikt 9fe70ca).step\"    [in B]",
               "git commit -q -m \"Zusammengeführt: B und Remote\"    [in B]",
-              "git push --porcelain origin synctest/localmxv7jg7r-linux-local/s10-datei-index    [in B]"
+              "git push --porcelain origin synctest/localmxv7z44c-linux-local/s10-datei-index    [in B]"
             ]
           },
           "gitCalls": 169
@@ -1364,7 +1391,7 @@
           "id": "11",
           "title": "Notausgang (ganzes Projekt)",
           "status": "pass",
-          "durationMs": 2144,
+          "durationMs": 1625,
           "checks": [
             {
               "name": "„dieser Rechner“: Push ohne Erzwingen gelingt",
@@ -1448,14 +1475,14 @@
           "notes": [],
           "recipes": {
             "Notausgang: Stand dieses Rechners": [
-              "git commit-tree 6024c607112c6bd88f3de0dbb157cd3eec4ada0b -p 3492350831bd0128571544c73111248f726caef8 -p 5c4873e82097f0c1461fd7560574485a265200d7 -m \"Notausgang: Stand dieses Rechners übernommen\"    [in B]",
-              "git merge -q --ff-only e6bc0f7d533ec9359e8f86eed1e92ab3492ae55e    [in B]",
-              "git push --porcelain origin synctest/localmxv7jg7r-linux-local/s11-notausgang    [in B]"
+              "git commit-tree 6024c607112c6bd88f3de0dbb157cd3eec4ada0b -p 0f34ba3b77922929cc28b97051653d30865ca44e -p 9446629597341d73638abddf69a0f117c7d73ccd -m \"Notausgang: Stand dieses Rechners übernommen\"    [in B]",
+              "git merge -q --ff-only 2f807a0365b2120d4785b384be76741f42d83bf9    [in B]",
+              "git push --porcelain origin synctest/localmxv7z44c-linux-local/s11-notausgang    [in B]"
             ],
             "Notausgang: Stand des anderen Rechners": [
-              "git commit-tree babb04d27045e412c37d30ed91153fab417f15ef -p 0e4b43ba8c6952339fd02fe2c02cf9f30e179af4 -p a67a430553cf278a1cc2f36bbec251a5a2c3873c -m \"Notausgang: Stand des anderen Rechners übernommen\"    [in B]",
-              "git merge -q --ff-only e4ba3d91097c9edc8fa2ddab412ba6563cc3c3e8    [in B]",
-              "git push --porcelain origin synctest/localmxv7jg7r-linux-local/s11-notausgang    [in B]"
+              "git commit-tree babb04d27045e412c37d30ed91153fab417f15ef -p 10984ed064bb151245b82b13b5c693f5b3e53d2c -p f8e179e6eadd0eca1d705449f2336b0626dbb8b7 -m \"Notausgang: Stand des anderen Rechners übernommen\"    [in B]",
+              "git merge -q --ff-only 12d1c1754ecc5a142cdcb2040274be36c0d7fd6c    [in B]",
+              "git push --porcelain origin synctest/localmxv7z44c-linux-local/s11-notausgang    [in B]"
             ]
           },
           "gitCalls": 41
@@ -1464,7 +1491,7 @@
           "id": "12",
           "title": "Zurücksetzen ohne Löschen",
           "status": "pass",
-          "durationMs": 2002,
+          "durationMs": 1489,
           "checks": [
             {
               "name": "B holt Stand 3",
@@ -1536,9 +1563,9 @@
           "notes": [],
           "recipes": {
             "Zurücksetzen auf einen früheren Stand": [
-              "git commit-tree 83e11da25019e4babba011f8ca07073f979f122e -p 7ea9203e82a16c92ebe3b12b8a4e7870d6cde317 -m \"Zurückgesetzt auf den Stand d01c81b\"    [in A]",
-              "git merge -q --ff-only 252ed911b73fac8cf20c5cc04baa199dc70192b3    [in A]",
-              "git push --porcelain origin synctest/localmxv7jg7r-linux-local/s12-zurueck    [in A]"
+              "git commit-tree 83e11da25019e4babba011f8ca07073f979f122e -p a9dc503d251db190f1802859218ef9ec6ba35926 -m \"Zurückgesetzt auf den Stand ee07062\"    [in A]",
+              "git merge -q --ff-only cbfce7698a68b9c677c450f27cdb35030eb4cd79    [in A]",
+              "git push --porcelain origin synctest/localmxv7z44c-linux-local/s12-zurueck    [in A]"
             ]
           },
           "gitCalls": 32
@@ -1547,7 +1574,7 @@
           "id": "13",
           "title": "Offline",
           "status": "pass",
-          "durationMs": 2151,
+          "durationMs": 1795,
           "checks": [
             {
               "name": "Push ohne Netz schlägt fehl (als Netzfehler erkannt, nicht als Abweisung)",
@@ -1643,17 +1670,17 @@
             }
           ],
           "metrics": {
-            "pushOhneNetzMs": 8.03
+            "pushOhneNetzMs": 7.62
           },
           "observations": {},
           "notes": [],
           "recipes": {
             "Push ohne Netz": [
-              "git push --porcelain origin synctest/localmxv7jg7r-linux-local/s13-offline    [in A, Rückgabe 128]"
+              "git push --porcelain origin synctest/localmxv7z44c-linux-local/s13-offline    [in A, Rückgabe 128]"
             ],
             "Abgleich nach Offline-Phase": [
               "git fetch -q --no-tags origin    [in A]",
-              "git merge-tree --write-tree -z --no-messages -X no-renames 03d00b03c7eba173f9fd8b857ca6a82be076698f e88e3573271b7c1560f52e87ee80a373aca4fc92    [in A, Rückgabe 1]",
+              "git merge-tree --write-tree -z --no-messages -X no-renames 82660917dbc6b9021ad5b4ab90b2d95b4d462491 0285cd3d379485d7251f89ed15ef39d0e55f629e    [in A, Rückgabe 1]",
               "GIT_INDEX_FILE=A/.git/app-merge-index git read-tree dbb7b63aa51a02e290d9153f8a945ad8fac82475    [in A]",
               "git hash-object -w --stdin    [in A]",
               "git hash-object -w --stdin    [in A]",
@@ -1661,9 +1688,9 @@
               "git hash-object -w --stdin    [in A]",
               "GIT_INDEX_FILE=A/.git/app-merge-index git update-index --add --index-info    [in A]",
               "GIT_INDEX_FILE=A/.git/app-merge-index git write-tree    [in A]",
-              "git commit-tree b61c99051132c7acc61aaedcede2da71ca70fb31 -p 03d00b03c7eba173f9fd8b857ca6a82be076698f -p e88e3573271b7c1560f52e87ee80a373aca4fc92 -m \"Zusammengeführt: A und Remote\"    [in A]",
-              "git merge -q --ff-only 6bd933589b7910e75f381f2087cfdf3cbb91a5d9    [in A]",
-              "git push --porcelain origin synctest/localmxv7jg7r-linux-local/s13-offline    [in A]"
+              "git commit-tree b61c99051132c7acc61aaedcede2da71ca70fb31 -p 82660917dbc6b9021ad5b4ab90b2d95b4d462491 -p 0285cd3d379485d7251f89ed15ef39d0e55f629e -m \"Zusammengeführt: A und Remote\"    [in A]",
+              "git merge -q --ff-only f87f9de484dfdb4ec4aa81c8abf98ae877996c6b    [in A]",
+              "git push --porcelain origin synctest/localmxv7z44c-linux-local/s13-offline    [in A]"
             ]
           },
           "gitCalls": 59
@@ -1672,7 +1699,7 @@
           "id": "14",
           "title": "LFS-Umzug",
           "status": "pass",
-          "durationMs": 2466,
+          "durationMs": 2193,
           "checks": [
             {
               "name": "Vorbereitung: A pusht drei Fassungen",
@@ -1740,21 +1767,21 @@
             }
           ],
           "metrics": {
-            "alleFassungenHolenMs": 76.19,
-            "alleFassungenUebertragenMs": 68.79
+            "alleFassungenHolenMs": 63.04,
+            "alleFassungenUebertragenMs": 67.36
           },
           "observations": {},
           "notes": [],
           "recipes": {
             "LFS-Umzug zu einem zweiten Remote": [
               "git lfs fetch --all origin    [in M]",
-              "git remote add ziel file:///tmp/spike-sync-yJgV8e/remotes/s14-ziel.git    [in M]",
+              "git remote add ziel file:///tmp/spike-sync-Ixh7p5/remotes/s14-ziel.git    [in M]",
               "git lfs push --all ziel    [in M]",
-              "git push -q ziel synctest/localmxv7jg7r-linux-local/s14-umzug    [in M]"
+              "git push -q ziel synctest/localmxv7z44c-linux-local/s14-umzug    [in M]"
             ],
             "Variante: nur der LFS-Speicher zieht um (lfs.url)": [
-              "git remote add nurgit file:///tmp/spike-sync-yJgV8e/remotes/s14-nur-git.git    [in M]",
-              "GIT_LFS_SKIP_PUSH=1 git push -q nurgit synctest/localmxv7jg7r-linux-local/s14-umzug    [in M]"
+              "git remote add nurgit file:///tmp/spike-sync-Ixh7p5/remotes/s14-nur-git.git    [in M]",
+              "GIT_LFS_SKIP_PUSH=1 git push -q nurgit synctest/localmxv7z44c-linux-local/s14-umzug    [in M]"
             ]
           },
           "gitCalls": 55
@@ -1763,7 +1790,7 @@
           "id": "15",
           "title": "Plattformfallen",
           "status": "pass",
-          "durationMs": 2358,
+          "durationMs": 2133,
           "checks": [
             {
               "name": "A pusht Dateien mit Leerzeichen, Sonderzeichen, Umlaut und sehr langem Pfad",
@@ -1957,7 +1984,7 @@
           "id": "16",
           "title": "Anmeldung (Token an Git und LFS)",
           "status": "skip",
-          "durationMs": 1,
+          "durationMs": 0,
           "checks": [],
           "metrics": {},
           "observations": {},

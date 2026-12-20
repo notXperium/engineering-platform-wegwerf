@@ -107,7 +107,9 @@ const size = (c: (typeof cols)[number], id: string): string => {
   return typeof g('gesamtMB') === 'number' ? `${num(g('gesamtMB'), 2)} (${num(g('arbeitskopieMB'), 2)} + ${num(g('gitMB'), 2)} + ${num(g('lfsMB'), 2)})` : '–';
 };
 line(`| nur Zeiger (nach dem Laden ohne große Dateien) | ${cols.map((c) => size(c, '02')).join(' | ')} |`);
+line(`| eine Datei geladen (2,1 MB) | ${cols.map((c) => size(c, '03')).join(' | ')} |`);
 line(`| alles geladen (5 große Dateien, 8,7 MB) | ${cols.map((c) => size(c, '04')).join(' | ')} |`);
+line(`| Platz, den „nur die zweite Kopie entfernen“ bei einer 0,5-MB-Datei zurückgibt | ${cols.map((c) => num(metric(c, '05', 'nurZweiteKopieEntfernt_freiMB'), 2)).join(' | ')} |`);
 line(`| Platz, den das Freigeben einer 1-MB-Datei zurückgibt | ${cols.map((c) => num(metric(c, '05', 'freigegebenMB'), 2)).join(' | ')} |`);
 line();
 
@@ -144,7 +146,7 @@ line();
 
 // Beobachtungen, die sich je Betriebssystem unterscheiden (Szenario 15 und 16)
 const obsKeys = new Set<string>();
-for (const c of cols) for (const id of ['05', '07', '15', '16']) for (const k of Object.keys(c.m.scenarios.find((x) => x.id === id)?.observations ?? {})) obsKeys.add(`${id}:${k}`);
+for (const c of cols) for (const id of ['02', '05', '07', '08', '10', '15', '16']) for (const k of Object.keys(c.m.scenarios.find((x) => x.id === id)?.observations ?? {})) obsKeys.add(`${id}:${k}`);
 line('### Beobachtungen je Umgebung');
 line();
 line(`| Beobachtung | ${cols.map((c) => c.label).join(' | ')} |`);
