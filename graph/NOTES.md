@@ -16,3 +16,5 @@
 - Nächster Schritt: Push -> Actions (Linux/macOS arm64/macOS x64/Windows), Artefakte nach results/<os>.json.
 - Actions-Lauf 1 (run 50569225158): alle 4 Jobs grün, aber macOS-arm64 und Windows hatten nur 1024×768-Bildschirm -> Fensterinhalt 1024×642 bzw. 1008×681 (nicht vergleichbar). macOS-arm64 hat echtes GPU-Compositing (virtualisierte M1-GPU), die anderen Software.
   Fix: `enableLargerThanScreen`, `setContentSize(1600,1000)`, Windows `Set-DisplayResolution 1920x1200`; Zusatzkonfigurationen in CI reduziert (macOS-x64 hatte 15 Läufe übersprungen).
+- Actions-Lauf 2 (run 50571094731): Linux, macOS-arm64, Windows jetzt 1600×1000. macOS-x64 (i7-8700B, Software-Rendering) sehr langsam: Budget reichte nicht (realistisch nur 2 Durchgänge), Artefakt-Upload scheiterte (GitHub-Timeout).
+  Lauf 3: Stufenreihenfolge 100, realistisch, 250, … (Alltag zuerst), ELK-Abbruch 20 s in CI, Upload mit Wiederholung.
