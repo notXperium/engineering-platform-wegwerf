@@ -35,9 +35,14 @@ jobs:
       - name: xvfb (Linux)
         if: runner.os == 'Linux'
         run: command -v xvfb-run || (sudo apt-get update && sudo apt-get install -y xvfb)
+      - name: screen resolution (Windows)
+        if: runner.os == 'Windows'
+        continue-on-error: true
+        shell: pwsh
+        run: Set-DisplayResolution -Width 1920 -Height 1200 -Force
       - run: pnpm install --frozen-lockfile
       - name: bench
-        run: pnpm run bench -- --label ${{ matrix.label }} --out results/${{ matrix.label }}.json --budget-min 16
+        run: pnpm run bench -- --label ${{ matrix.label }} --out results/${{ matrix.label }}.json --budget-min 16 --extra optimized:500,optimized:1000
       - name: summary
         if: always()
         shell: bash

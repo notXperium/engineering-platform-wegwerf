@@ -14,3 +14,5 @@
   Daraufhin ELK-Abbruch nach 30 s (`--elk-timeout-ms`, Worker wird beendet) eingebaut, damit Actions-Läufe ins Zeitbudget passen.
   Linux-Kernaussage: Grenze standard=250, lod=500; 150 realistisch verfehlt ≤20 ms wegen Zoom (33 ms, viele Kanten). Raster (Software) dominiert beim Pan.
 - Nächster Schritt: Push -> Actions (Linux/macOS arm64/macOS x64/Windows), Artefakte nach results/<os>.json.
+- Actions-Lauf 1 (run 50569225158): alle 4 Jobs grün, aber macOS-arm64 und Windows hatten nur 1024×768-Bildschirm -> Fensterinhalt 1024×642 bzw. 1008×681 (nicht vergleichbar). macOS-arm64 hat echtes GPU-Compositing (virtualisierte M1-GPU), die anderen Software.
+  Fix: `enableLargerThanScreen`, `setContentSize(1600,1000)`, Windows `Set-DisplayResolution 1920x1200`; Zusatzkonfigurationen in CI reduziert (macOS-x64 hatte 15 Läufe übersprungen).

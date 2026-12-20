@@ -356,11 +356,14 @@ async function feasibility() {
 async function main() {
   const dist = path.join(ROOT, 'dist');
   const srv = await serve(dist);
-  win = new BrowserWindow({ width: 1600, height: 1000, useContentSize: true, show: true, webPreferences: { backgroundThrottling: false, contextIsolation: true } });
+  win = new BrowserWindow({ width: 1600, height: 1000, useContentSize: true, show: true, enableLargerThanScreen: true, x: 0, y: 0, webPreferences: { backgroundThrottling: false, contextIsolation: true } });
   wc = win.webContents;
   wc.on('console-message', (e) => { const m = e.message ?? ''; if (/error|warn/i.test(e.level ?? '') || /\[React Flow\]/.test(m)) log('renderer:', e.level, m.slice(0, 300)); });
   await win.loadURL(`http://127.0.0.1:${srv.address().port}/index.html`);
   win.focus();
+  // runners often have a 1024x768 desktop: try to force the 1600x1000 content size anyway
+  const cs = win.getContentSize();
+  if (cs[0] !== 1600 || cs[1] !== 1000) { win.setContentSize(1600, 1000); await sleep(300); log('content size', JSON.stringify(cs), '->', JSON.stringify(win.getContentSize())); }
   await sleep(500);
 
   const gpuInfo = await app.getGPUInfo('basic').catch((e) => ({ error: String(e) }));
