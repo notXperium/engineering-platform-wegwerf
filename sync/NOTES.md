@@ -68,3 +68,25 @@ Kurze Notizen in der Reihenfolge, in der sie entstanden sind. Der Bericht steht 
 - Für den Abschlusslauf ergänzt: Größe im Zustand „eine Datei geladen“ (Szenario 3), die Variante „nur die zweite Kopie
   in .git/lfs/objects entfernen“ (Szenario 5) und eine Probe des dritten Wegs „eigener Merge-Treiber“ (Szenario 8, nur
   als Beobachtung).
+- **Actions-Lauf 3 (50569925448, Commit 667a4a4), Abschlusslauf:** alles grün. Je Betriebssystem 321 Einzelprüfungen
+  gegen file:// und 278 gegen GitHub, keine davon fehlgeschlagen; kein erzwungener Push; danach keine Testzweige
+  mehr im Repository. `merge3`: Median 61–78 ms, 95-%-Wert 71–118 ms. Die Rohdaten dieses Laufs liegen in
+  `results/ubuntu.json`, `results/macos.json`, `results/windows.json`.
+- Die Probe „eigener Merge-Treiber“ läuft auf allen drei Systemen (eine Datei, ohne Konflikt). Gewählt bleibt der
+  Plumbing-Weg, Begründung in `ERGEBNIS.md`, Abschnitt 6.
+- Bericht geschrieben: `ERGEBNIS.md`; Tabellen kommen aus `src/report.ts` (`results/TABELLEN.md`).
+- Insgesamt 3 Actions-Läufe (erlaubt waren etwa 15). Verschiedene LFS-Inhalte über alle Läufe: 16,05 MB feste
+  Inhalte plus je Lauf und Betriebssystem 50 KB Zufallsdaten.
+
+## Verworfene oder gescheiterte Wege (Sammlung)
+
+| Weg | Was geschah | Stattdessen |
+|---|---|---|
+| `git lfs pull --include=<pfad>` als einziger Weg zum Einzelladen | lädt bei Komma/Klammern im Namen nichts, ohne Fehler | Zeiger löschen + `git checkout -- <pfad>` mit wörtlichem Pfad |
+| `lfs.fetchexclude=*` als Dauereinstellung | blockiert auch gezieltes Laden | `GIT_LFS_SKIP_SMUDGE=1` |
+| Freigeben durch Schreiben des Zeigertexts | `git status` meldet ` M` | löschen + `git checkout`, oder danach `git add` |
+| `git merge --no-commit` als Hauptweg | macht geladene, beidseitig geänderte Dateien zu Zeigern, auch nach Abbruch | `merge-tree` + `commit-tree` |
+| ganze JSONL-Datei als ein JSON-Feld lesen | nicht schneller | Zeile für Zeile |
+| Wörterbuch je Zeile, um gleiche Zeilen nur einmal zu lesen | nicht schneller (Schlüssel zu lang) | mitlaufender Zeiger gegen die Basis |
+| `fc.assert` ohne `await` (fast-check 5) | Fehlschläge liefen am Test vorbei | `await fc.assert(…)` |
+| Testzweige aus der Sitzung löschen | Proxy antwortet 403 | Aufräum-Job im Workflow |
