@@ -1,0 +1,1995 @@
+{
+ "meta": {
+  "label": "macos-x64",
+  "date": "2026-12-20T03:34:48.006Z",
+  "platform": "darwin",
+  "arch": "x64",
+  "osRelease": "24.6.0",
+  "cpuModel": "Intel(R) Core(TM) i7-8700B CPU @ 3.20GHz",
+  "cpuCount": 4,
+  "totalMemGB": 14,
+  "versions": {
+   "electron": "45.8.2",
+   "chrome": "156.0.8078.159",
+   "node": "24.24.0",
+   "v8": "15.6.75.113-electron.c7ba4130c1049e77"
+  },
+  "packages": {
+   "@xyflow/react": {
+    "version": "13.1.0",
+    "license": "MIT"
+   },
+   "elkjs": {
+    "version": "0.12.2",
+    "license": "EPL-2.0 OR GPL-3.0-or-later"
+   },
+   "react": {
+    "version": "19.3.1",
+    "license": "MIT"
+   },
+   "react-dom": {
+    "version": "19.3.1",
+    "license": "MIT"
+   },
+   "electron": {
+    "version": "45.8.2",
+    "license": "MIT"
+   },
+   "esbuild": {
+    "version": "0.28.2",
+    "license": "MIT"
+   },
+   "typescript": {
+    "version": "5.9.3",
+    "license": "Apache-2.0"
+   }
+  },
+  "gpuFeatureStatus": {
+   "2d_canvas": "disabled_software",
+   "direct_rendering_display_compositor": "disabled_off_ok",
+   "gpu_compositing": "disabled_software",
+   "multiple_raster_threads": "disabled_off",
+   "opengl": "disabled_off",
+   "rasterization": "disabled_software",
+   "raw_draw": "disabled_off_ok",
+   "skia_graphite": "disabled_off",
+   "trees_in_viz": "disabled_off",
+   "video_decode": "disabled_software",
+   "video_encode": "disabled_software",
+   "webgl": "disabled_off",
+   "webgpu": "disabled_off",
+   "webnn": "disabled_off"
+  },
+  "gpuInfo": {
+   "error": "Error: GPU access not allowed. Reason: GPU access is disabled due to frequent crashes."
+  },
+  "window": {
+   "contentSize": [
+    1600,
+    1000
+   ],
+   "devicePixelRatio": 1,
+   "screen": {
+    "w": 1920,
+    "h": 1080
+   }
+  },
+  "settings": {
+   "stages": [
+    "realistic",
+    "realistic-lifted"
+   ],
+   "configs": [
+    "lod"
+   ],
+   "extra": [],
+   "reps": 3,
+   "interactMs": 1500,
+   "budgetMin": 12,
+   "inputRateHz": 125
+  },
+  "env": {
+   "ci": true,
+   "runnerOs": "macOS",
+   "runnerArch": "X64",
+   "imageOS": "macos15"
+  },
+  "totalMinutes": 3.25925
+ },
+ "bundle": {
+  "renderer.js": {
+   "bytes": 505563,
+   "gzip": 167201
+  },
+  "renderer.css": {
+   "bytes": 17175,
+   "gzip": 3370
+  },
+  "elk-worker.min.js": {
+   "bytes": 1634903,
+   "gzip": 478327
+  },
+  "elk-api.js (unminified, in renderer bundle)": {
+   "bytes": 9782
+  },
+  "rendererBytesByPackage": {
+   "react": 8480,
+   "scheduler": 3713,
+   "react-dom": 209855,
+   "react-compiler-runtime": 5459,
+   "elkjs": 4477,
+   "app": 23799,
+   "@xyflow/react": 133296,
+   "classcat": 212,
+   "d3-dispatch": 1540,
+   "d3-selection": 12981,
+   "d3-drag": 3688,
+   "d3-color": 10229,
+   "d3-interpolate": 6272,
+   "d3-timer": 1420,
+   "d3-ease": 1562,
+   "d3-transition": 10967,
+   "d3-zoom": 9241,
+   "@xyflow/system": 54390,
+   "zustand": 1248
+  }
+ },
+ "runs": [
+  {
+   "stage": "realistic",
+   "config": "lod",
+   "rep": 0,
+   "elkWarmup": {
+    "coldStartMs": 250.40000000002328
+   },
+   "load": {
+    "stage": "realistic",
+    "config": "lod",
+    "genMs": 12.900000000023283,
+    "firstRenderMs": 365,
+    "modelElements": 5000,
+    "visibleNodes": 150,
+    "relations": 7500,
+    "rfNodes": 150,
+    "rfEdges": 1563,
+    "dom": {
+     "nodes": 150,
+     "edges": 1563,
+     "all": 7756
+    },
+    "zoom": 0.3460207612456747,
+    "version": 1
+   },
+   "memoryAfterLoad": {
+    "rendererWorkingSetMB": 200.39453125,
+    "rendererPeakWorkingSetMB": 200.484375,
+    "rendererPrivateMB": null,
+    "gpuProcessWorkingSetMB": 59.9140625,
+    "allProcessesWorkingSetMB": 434.93359375,
+    "js": {
+     "usedJSHeap": 21577533,
+     "totalJSHeap": 53108365
+    }
+   },
+   "points": {
+    "pane": {
+     "x": 6,
+     "y": 474,
+     "ok": true
+    },
+    "leaf": {
+     "x": 186,
+     "y": 234,
+     "ok": true,
+     "what": "e0_6"
+    },
+    "groupHeader": {
+     "x": 53,
+     "y": 187,
+     "ok": true,
+     "what": "l0"
+    },
+    "zoom": 0.3460207612456747,
+    "targetSubsystem": "l0",
+    "targetLeaf": "e0_6",
+    "otherSubsystem": "l1"
+   },
+   "interactions": {
+    "pan": {
+     "frames": 31,
+     "durationMs": 1633.8999999999996,
+     "fps": 18.973009364098175,
+     "median": 34.90000000000009,
+     "p95": 125.29999999999973,
+     "max": 141.4000000000001,
+     "mean": 52.706451612903216,
+     "over33": 25,
+     "over50": 13,
+     "loaf": {
+      "count": 0,
+      "totalMs": 0,
+      "scriptMs": 0,
+      "styleLayoutMs": 0,
+      "renderMs": 0,
+      "blockingMs": 0
+     },
+     "dom": {
+      "nodes": 150,
+      "edges": 1563,
+      "all": 7756
+     },
+     "inputEvents": 140,
+     "inputOk": true
+    },
+    "zoom": {
+     "frames": 20,
+     "durationMs": 1501,
+     "fps": 13.324450366422385,
+     "median": 66.89999999999964,
+     "p95": 100.69999999999982,
+     "max": 103.40000000000055,
+     "mean": 75.05,
+     "over33": 20,
+     "over50": 19,
+     "loaf": {
+      "count": 0,
+      "totalMs": 0,
+      "scriptMs": 0,
+      "styleLayoutMs": 0,
+      "renderMs": 0,
+      "blockingMs": 0
+     },
+     "dom": {
+      "nodes": 150,
+      "edges": 1563,
+      "all": 7756
+     },
+     "inputEvents": 127,
+     "inputOk": true
+    },
+    "dragLeaf": {
+     "frames": 24,
+     "durationMs": 1632.7999999999993,
+     "fps": 14.69867711905929,
+     "median": 65.29999999999927,
+     "p95": 133.60000000000218,
+     "max": 195.79999999999927,
+     "mean": 68.0333333333333,
+     "over33": 20,
+     "over50": 15,
+     "loaf": {
+      "count": 0,
+      "totalMs": 0,
+      "scriptMs": 0,
+      "styleLayoutMs": 0,
+      "renderMs": 0,
+      "blockingMs": 0
+     },
+     "dom": {
+      "nodes": 150,
+      "edges": 1563,
+      "all": 7756
+     },
+     "inputEvents": 132,
+     "inputOk": true
+    },
+    "dragGroup": {
+     "frames": 38,
+     "durationMs": 1623.9000000000015,
+     "fps": 23.400455693084528,
+     "median": 33.900000000001455,
+     "p95": 100.39999999999782,
+     "max": 101,
+     "mean": 42.73421052631583,
+     "over33": 22,
+     "over50": 9,
+     "loaf": {
+      "count": 0,
+      "totalMs": 0,
+      "scriptMs": 0,
+      "styleLayoutMs": 0,
+      "renderMs": 0,
+      "blockingMs": 0
+     },
+     "dom": {
+      "nodes": 150,
+      "edges": 1563,
+      "all": 7756
+     },
+     "inputEvents": 147,
+     "inputOk": true
+    }
+   },
+   "collapse": {
+    "ok": true,
+    "ms": 91.3000000000684,
+    "collapsed": true,
+    "rfNodes": 130,
+    "rfEdges": 1530,
+    "dom": {
+     "nodes": 130,
+     "edges": 1530,
+     "all": 7444
+    },
+    "input": "dblclick"
+   },
+   "expand": {
+    "ok": true,
+    "ms": 102.00000000002183,
+    "collapsed": false,
+    "rfNodes": 150,
+    "rfEdges": 1563,
+    "dom": {
+     "nodes": 150,
+     "edges": 1563,
+     "all": 7756
+    },
+    "input": "dblclick"
+   },
+   "memoryAfterInteractions": {
+    "rendererWorkingSetMB": 375.796875,
+    "rendererPeakWorkingSetMB": 375.796875,
+    "rendererPrivateMB": null,
+    "gpuProcessWorkingSetMB": 80.421875,
+    "allProcessesWorkingSetMB": 609.78515625,
+    "js": {
+     "usedJSHeap": 20916092,
+     "totalJSHeap": 44188460
+    }
+   },
+   "elk": {
+    "ok": false,
+    "error": "Error: timeout",
+    "timedOut": true,
+    "timeoutMs": 20000,
+    "nodeCount": 150,
+    "edgeCount": 1563,
+    "elkMs": 20041.20000000007,
+    "framesDuringLayout": {
+     "frames": 589,
+     "durationMs": 20500.299999999996,
+     "fps": 28.731286859216702,
+     "median": 33.30000000000291,
+     "p95": 38.89999999999782,
+     "max": 176.89999999999782,
+     "mean": 34.80526315789473,
+     "over33": 275,
+     "over50": 21,
+     "loaf": {
+      "count": 2,
+      "totalMs": 293.4000000000233,
+      "scriptMs": 213.69999999995343,
+      "styleLayoutMs": 0.4000000001396984,
+      "renderMs": 111,
+      "blockingMs": 60.4
+     },
+     "dom": {
+      "nodes": 150,
+      "edges": 1563,
+      "all": 7756
+     }
+    },
+    "panEventsDuringLayout": 11
+   },
+   "memoryAfterElk": {
+    "rendererWorkingSetMB": 445.4375,
+    "rendererPeakWorkingSetMB": 536.9765625,
+    "rendererPrivateMB": null,
+    "gpuProcessWorkingSetMB": 79.6640625,
+    "allProcessesWorkingSetMB": 687.34765625,
+    "js": {
+     "usedJSHeap": 21669842,
+     "totalJSHeap": 22541634
+    }
+   }
+  },
+  {
+   "stage": "realistic",
+   "config": "lod",
+   "rep": 1,
+   "elkWarmup": {
+    "coldStartMs": 241.40000000002328
+   },
+   "load": {
+    "stage": "realistic",
+    "config": "lod",
+    "genMs": 22.5,
+    "firstRenderMs": 329.9000000000233,
+    "modelElements": 5000,
+    "visibleNodes": 150,
+    "relations": 7500,
+    "rfNodes": 150,
+    "rfEdges": 1563,
+    "dom": {
+     "nodes": 150,
+     "edges": 1563,
+     "all": 7756
+    },
+    "zoom": 0.3460207612456747,
+    "version": 1
+   },
+   "memoryAfterLoad": {
+    "rendererWorkingSetMB": 478.92578125,
+    "rendererPeakWorkingSetMB": 536.9765625,
+    "rendererPrivateMB": null,
+    "gpuProcessWorkingSetMB": 66.69921875,
+    "allProcessesWorkingSetMB": 700.125,
+    "js": {
+     "usedJSHeap": 46365994,
+     "totalJSHeap": 56146022
+    }
+   },
+   "points": {
+    "pane": {
+     "x": 6,
+     "y": 474,
+     "ok": true
+    },
+    "leaf": {
+     "x": 186,
+     "y": 234,
+     "ok": true,
+     "what": "e0_6"
+    },
+    "groupHeader": {
+     "x": 53,
+     "y": 187,
+     "ok": true,
+     "what": "l0"
+    },
+    "zoom": 0.3460207612456747,
+    "targetSubsystem": "l0",
+    "targetLeaf": "e0_6",
+    "otherSubsystem": "l1"
+   },
+   "interactions": {
+    "pan": {
+     "frames": 38,
+     "durationMs": 1613.3000000000002,
+     "fps": 23.554205665406307,
+     "median": 34.29999999999973,
+     "p95": 68.29999999999973,
+     "max": 68.79999999999973,
+     "mean": 42.45526315789474,
+     "over33": 24,
+     "over50": 11,
+     "loaf": {
+      "count": 0,
+      "totalMs": 0,
+      "scriptMs": 0,
+      "styleLayoutMs": 0,
+      "renderMs": 0,
+      "blockingMs": 0
+     },
+     "dom": {
+      "nodes": 150,
+      "edges": 1563,
+      "all": 7756
+     },
+     "inputEvents": 141,
+     "inputOk": true
+    },
+    "zoom": {
+     "frames": 26,
+     "durationMs": 1468.1000000000004,
+     "fps": 17.709965261221985,
+     "median": 52.69999999999982,
+     "p95": 99.80000000000018,
+     "max": 134.5,
+     "mean": 56.46538461538463,
+     "over33": 16,
+     "over50": 14,
+     "loaf": {
+      "count": 0,
+      "totalMs": 0,
+      "scriptMs": 0,
+      "styleLayoutMs": 0,
+      "renderMs": 0,
+      "blockingMs": 0
+     },
+     "dom": {
+      "nodes": 150,
+      "edges": 1563,
+      "all": 7756
+     },
+     "inputEvents": 122,
+     "inputOk": true
+    },
+    "dragLeaf": {
+     "frames": 47,
+     "durationMs": 1633.2999999999993,
+     "fps": 28.77609747137698,
+     "median": 33.29999999999927,
+     "p95": 36.70000000000073,
+     "max": 67.19999999999891,
+     "mean": 34.75106382978722,
+     "over33": 21,
+     "over50": 2,
+     "loaf": {
+      "count": 0,
+      "totalMs": 0,
+      "scriptMs": 0,
+      "styleLayoutMs": 0,
+      "renderMs": 0,
+      "blockingMs": 0
+     },
+     "dom": {
+      "nodes": 150,
+      "edges": 1563,
+      "all": 7756
+     },
+     "inputEvents": 143,
+     "inputOk": true
+    },
+    "dragGroup": {
+     "frames": 46,
+     "durationMs": 1633.300000000001,
+     "fps": 28.163840078368928,
+     "median": 33.70000000000073,
+     "p95": 65.39999999999964,
+     "max": 67.79999999999927,
+     "mean": 35.506521739130456,
+     "over33": 25,
+     "over50": 3,
+     "loaf": {
+      "count": 0,
+      "totalMs": 0,
+      "scriptMs": 0,
+      "styleLayoutMs": 0,
+      "renderMs": 0,
+      "blockingMs": 0
+     },
+     "dom": {
+      "nodes": 150,
+      "edges": 1563,
+      "all": 7756
+     },
+     "inputEvents": 143,
+     "inputOk": true
+    }
+   },
+   "collapse": {
+    "ok": true,
+    "ms": 89.90000000002328,
+    "collapsed": true,
+    "rfNodes": 130,
+    "rfEdges": 1530,
+    "dom": {
+     "nodes": 130,
+     "edges": 1530,
+     "all": 7444
+    },
+    "input": "dblclick"
+   },
+   "expand": {
+    "ok": true,
+    "ms": 85.49999999993088,
+    "collapsed": false,
+    "rfNodes": 150,
+    "rfEdges": 1563,
+    "dom": {
+     "nodes": 150,
+     "edges": 1563,
+     "all": 7756
+    },
+    "input": "dblclick"
+   },
+   "memoryAfterInteractions": {
+    "rendererWorkingSetMB": 382.36328125,
+    "rendererPeakWorkingSetMB": 581.17578125,
+    "rendererPrivateMB": null,
+    "gpuProcessWorkingSetMB": 73.6171875,
+    "allProcessesWorkingSetMB": 602.19140625,
+    "js": {
+     "usedJSHeap": 31997313,
+     "totalJSHeap": 60198553
+    }
+   },
+   "elk": {
+    "ok": false,
+    "error": "Error: timeout",
+    "timedOut": true,
+    "timeoutMs": 20000,
+    "nodeCount": 150,
+    "edgeCount": 1563,
+    "elkMs": 20042.199999999953,
+    "framesDuringLayout": {
+     "frames": 515,
+     "durationMs": 20420.300000000003,
+     "fps": 25.220001665009814,
+     "median": 33.70000000000073,
+     "p95": 66.19999999999709,
+     "max": 76.09999999999854,
+     "mean": 39.651067961165054,
+     "over33": 314,
+     "over50": 101,
+     "loaf": {
+      "count": 2,
+      "totalMs": 135.09999999997672,
+      "scriptMs": 0,
+      "styleLayoutMs": 0.2999999999301508,
+      "renderMs": 0.8999999999068677,
+      "blockingMs": 0
+     },
+     "dom": {
+      "nodes": 150,
+      "edges": 1563,
+      "all": 7756
+     }
+    },
+    "panEventsDuringLayout": 12
+   },
+   "memoryAfterElk": {
+    "rendererWorkingSetMB": 473.6171875,
+    "rendererPeakWorkingSetMB": 607.4375,
+    "rendererPrivateMB": null,
+    "gpuProcessWorkingSetMB": 73.6171875,
+    "allProcessesWorkingSetMB": 693.48828125,
+    "js": {
+     "usedJSHeap": 21739542,
+     "totalJSHeap": 25040230
+    }
+   }
+  },
+  {
+   "stage": "realistic",
+   "config": "lod",
+   "rep": 2,
+   "elkWarmup": {
+    "coldStartMs": 257.9000000000233
+   },
+   "load": {
+    "stage": "realistic",
+    "config": "lod",
+    "genMs": 20.699999999953434,
+    "firstRenderMs": 363.5000000000698,
+    "modelElements": 5000,
+    "visibleNodes": 150,
+    "relations": 7500,
+    "rfNodes": 150,
+    "rfEdges": 1563,
+    "dom": {
+     "nodes": 150,
+     "edges": 1563,
+     "all": 7756
+    },
+    "zoom": 0.3460207612456747,
+    "version": 1
+   },
+   "memoryAfterLoad": {
+    "rendererWorkingSetMB": 494.515625,
+    "rendererPeakWorkingSetMB": 607.4375,
+    "rendererPrivateMB": null,
+    "gpuProcessWorkingSetMB": 60.08984375,
+    "allProcessesWorkingSetMB": 701.20703125,
+    "js": {
+     "usedJSHeap": 46237643,
+     "totalJSHeap": 56407847
+    }
+   },
+   "points": {
+    "pane": {
+     "x": 6,
+     "y": 474,
+     "ok": true
+    },
+    "leaf": {
+     "x": 186,
+     "y": 234,
+     "ok": true,
+     "what": "e0_6"
+    },
+    "groupHeader": {
+     "x": 53,
+     "y": 187,
+     "ok": true,
+     "what": "l0"
+    },
+    "zoom": 0.3460207612456747,
+    "targetSubsystem": "l0",
+    "targetLeaf": "e0_6",
+    "otherSubsystem": "l1"
+   },
+   "interactions": {
+    "pan": {
+     "frames": 38,
+     "durationMs": 1607.6000000000001,
+     "fps": 23.637720826076137,
+     "median": 34.30000000000018,
+     "p95": 67.40000000000009,
+     "max": 69.30000000000018,
+     "mean": 42.30526315789474,
+     "over33": 26,
+     "over50": 11,
+     "loaf": {
+      "count": 0,
+      "totalMs": 0,
+      "scriptMs": 0,
+      "styleLayoutMs": 0,
+      "renderMs": 0,
+      "blockingMs": 0
+     },
+     "dom": {
+      "nodes": 150,
+      "edges": 1563,
+      "all": 7756
+     },
+     "inputEvents": 144,
+     "inputOk": true
+    },
+    "zoom": {
+     "frames": 27,
+     "durationMs": 1567.6000000000004,
+     "fps": 17.223781576932886,
+     "median": 64.19999999999982,
+     "p95": 101.60000000000036,
+     "max": 101.80000000000018,
+     "mean": 58.05925925925927,
+     "over33": 21,
+     "over50": 15,
+     "loaf": {
+      "count": 0,
+      "totalMs": 0,
+      "scriptMs": 0,
+      "styleLayoutMs": 0,
+      "renderMs": 0,
+      "blockingMs": 0
+     },
+     "dom": {
+      "nodes": 150,
+      "edges": 1563,
+      "all": 7756
+     },
+     "inputEvents": 124,
+     "inputOk": true
+    },
+    "dragLeaf": {
+     "frames": 49,
+     "durationMs": 1633.2999999999993,
+     "fps": 30.000612257393023,
+     "median": 33.30000000000109,
+     "p95": 35.20000000000073,
+     "max": 36.20000000000073,
+     "mean": 33.33265306122448,
+     "over33": 22,
+     "over50": 0,
+     "loaf": {
+      "count": 0,
+      "totalMs": 0,
+      "scriptMs": 0,
+      "styleLayoutMs": 0,
+      "renderMs": 0,
+      "blockingMs": 0
+     },
+     "dom": {
+      "nodes": 150,
+      "edges": 1563,
+      "all": 7756
+     },
+     "inputEvents": 142,
+     "inputOk": true
+    },
+    "dragGroup": {
+     "frames": 49,
+     "durationMs": 1635.2000000000007,
+     "fps": 29.96575342465752,
+     "median": 33.5,
+     "p95": 34.79999999999927,
+     "max": 35.30000000000109,
+     "mean": 33.37142857142859,
+     "over33": 26,
+     "over50": 0,
+     "loaf": {
+      "count": 0,
+      "totalMs": 0,
+      "scriptMs": 0,
+      "styleLayoutMs": 0,
+      "renderMs": 0,
+      "blockingMs": 0
+     },
+     "dom": {
+      "nodes": 150,
+      "edges": 1563,
+      "all": 7756
+     },
+     "inputEvents": 145,
+     "inputOk": true
+    }
+   },
+   "collapse": {
+    "ok": true,
+    "ms": 113.00000000009277,
+    "collapsed": true,
+    "rfNodes": 130,
+    "rfEdges": 1530,
+    "dom": {
+     "nodes": 130,
+     "edges": 1530,
+     "all": 7444
+    },
+    "input": "dblclick"
+   },
+   "expand": {
+    "ok": true,
+    "ms": 85.10000000002401,
+    "collapsed": false,
+    "rfNodes": 150,
+    "rfEdges": 1563,
+    "dom": {
+     "nodes": 150,
+     "edges": 1563,
+     "all": 7756
+    },
+    "input": "dblclick"
+   },
+   "memoryAfterInteractions": {
+    "rendererWorkingSetMB": 376.44140625,
+    "rendererPeakWorkingSetMB": 607.4375,
+    "rendererPrivateMB": null,
+    "gpuProcessWorkingSetMB": 73.625,
+    "allProcessesWorkingSetMB": 596.73828125,
+    "js": {
+     "usedJSHeap": 34688420,
+     "totalJSHeap": 54166328
+    }
+   },
+   "elk": {
+    "ok": false,
+    "error": "Error: timeout",
+    "timedOut": true,
+    "timeoutMs": 20000,
+    "nodeCount": 150,
+    "edgeCount": 1563,
+    "elkMs": 20025.900000000023,
+    "framesDuringLayout": {
+     "frames": 515,
+     "durationMs": 20469.899999999998,
+     "fps": 25.158891836305994,
+     "median": 33.79999999999927,
+     "p95": 66.29999999999927,
+     "max": 95.19999999999709,
+     "mean": 39.747378640776695,
+     "over33": 324,
+     "over50": 100,
+     "loaf": {
+      "count": 11,
+      "totalMs": 709.1999999999534,
+      "scriptMs": 0,
+      "styleLayoutMs": 0.7000000000698492,
+      "renderMs": 46.80000000016298,
+      "blockingMs": 0
+     },
+     "dom": {
+      "nodes": 150,
+      "edges": 1563,
+      "all": 7756
+     }
+    },
+    "panEventsDuringLayout": 7
+   },
+   "memoryAfterElk": {
+    "rendererWorkingSetMB": 481.453125,
+    "rendererPeakWorkingSetMB": 607.4375,
+    "rendererPrivateMB": null,
+    "gpuProcessWorkingSetMB": 74.10546875,
+    "allProcessesWorkingSetMB": 702.26953125,
+    "js": {
+     "usedJSHeap": 21667932,
+     "totalJSHeap": 23336220
+    }
+   }
+  },
+  {
+   "stage": "realistic-lifted",
+   "config": "lod",
+   "rep": 0,
+   "elkWarmup": {
+    "coldStartMs": 208.29999999993015
+   },
+   "load": {
+    "stage": "realistic-lifted",
+    "config": "lod",
+    "genMs": 17.899999999906868,
+    "firstRenderMs": 171.89999999997667,
+    "modelElements": 5000,
+    "visibleNodes": 150,
+    "relations": 7500,
+    "rfNodes": 150,
+    "rfEdges": 391,
+    "dom": {
+     "nodes": 150,
+     "edges": 391,
+     "all": 3068
+    },
+    "zoom": 0.3460207612456747,
+    "version": 1
+   },
+   "memoryAfterLoad": {
+    "rendererWorkingSetMB": 487.60546875,
+    "rendererPeakWorkingSetMB": 607.4375,
+    "rendererPrivateMB": null,
+    "gpuProcessWorkingSetMB": 60.57421875,
+    "allProcessesWorkingSetMB": 695.23828125,
+    "js": {
+     "usedJSHeap": 30767697,
+     "totalJSHeap": 39924941
+    }
+   },
+   "points": {
+    "pane": {
+     "x": 6,
+     "y": 474,
+     "ok": true
+    },
+    "leaf": {
+     "x": 186,
+     "y": 234,
+     "ok": true,
+     "what": "e0_6"
+    },
+    "groupHeader": {
+     "x": 53,
+     "y": 187,
+     "ok": true,
+     "what": "l0"
+    },
+    "zoom": 0.3460207612456747,
+    "targetSubsystem": "l0",
+    "targetLeaf": "e0_6",
+    "otherSubsystem": "l1"
+   },
+   "interactions": {
+    "pan": {
+     "frames": 48,
+     "durationMs": 1636.6000000000001,
+     "fps": 29.329096908224365,
+     "median": 33.30000000000018,
+     "p95": 35.40000000000009,
+     "max": 65.40000000000009,
+     "mean": 34.09583333333334,
+     "over33": 23,
+     "over50": 1,
+     "loaf": {
+      "count": 1,
+      "totalMs": 61.199999999953434,
+      "scriptMs": 0,
+      "styleLayoutMs": 0.09999999997671694,
+      "renderMs": 0.19999999995343387,
+      "blockingMs": 0
+     },
+     "dom": {
+      "nodes": 150,
+      "edges": 391,
+      "all": 3068
+     },
+     "inputEvents": 155,
+     "inputOk": true
+    },
+    "zoom": {
+     "frames": 36,
+     "durationMs": 1529.8000000000002,
+     "fps": 23.532487906915932,
+     "median": 33.400000000000546,
+     "p95": 68.10000000000036,
+     "max": 68.70000000000073,
+     "mean": 42.49444444444445,
+     "over33": 20,
+     "over50": 10,
+     "loaf": {
+      "count": 1,
+      "totalMs": 63.39999999990687,
+      "scriptMs": 0,
+      "styleLayoutMs": 0.19999999995343387,
+      "renderMs": 0.19999999995343387,
+      "blockingMs": 0
+     },
+     "dom": {
+      "nodes": 150,
+      "edges": 391,
+      "all": 3068
+     },
+     "inputEvents": 128,
+     "inputOk": true
+    },
+    "dragLeaf": {
+     "frames": 48,
+     "durationMs": 1602.1000000000004,
+     "fps": 29.960676611946813,
+     "median": 33.399999999999636,
+     "p95": 35.80000000000109,
+     "max": 49.100000000000364,
+     "mean": 33.37708333333334,
+     "over33": 23,
+     "over50": 0,
+     "loaf": {
+      "count": 0,
+      "totalMs": 0,
+      "scriptMs": 0,
+      "styleLayoutMs": 0,
+      "renderMs": 0,
+      "blockingMs": 0
+     },
+     "dom": {
+      "nodes": 150,
+      "edges": 391,
+      "all": 3068
+     },
+     "inputEvents": 156,
+     "inputOk": true
+    },
+    "dragGroup": {
+     "frames": 50,
+     "durationMs": 1668,
+     "fps": 29.976019184652277,
+     "median": 33.29999999999927,
+     "p95": 35.600000000000364,
+     "max": 36.5,
+     "mean": 33.36,
+     "over33": 21,
+     "over50": 0,
+     "loaf": {
+      "count": 0,
+      "totalMs": 0,
+      "scriptMs": 0,
+      "styleLayoutMs": 0,
+      "renderMs": 0,
+      "blockingMs": 0
+     },
+     "dom": {
+      "nodes": 150,
+      "edges": 391,
+      "all": 3068
+     },
+     "inputEvents": 154,
+     "inputOk": true
+    }
+   },
+   "collapse": {
+    "ok": true,
+    "ms": 96.59999999997672,
+    "collapsed": true,
+    "rfNodes": 130,
+    "rfEdges": 363,
+    "dom": {
+     "nodes": 130,
+     "edges": 363,
+     "all": 2776
+    },
+    "input": "dblclick"
+   },
+   "expand": {
+    "ok": true,
+    "ms": 78.09999999995307,
+    "collapsed": false,
+    "rfNodes": 150,
+    "rfEdges": 391,
+    "dom": {
+     "nodes": 150,
+     "edges": 391,
+     "all": 3068
+    },
+    "input": "dblclick"
+   },
+   "memoryAfterInteractions": {
+    "rendererWorkingSetMB": 342.29296875,
+    "rendererPeakWorkingSetMB": 607.4375,
+    "rendererPrivateMB": null,
+    "gpuProcessWorkingSetMB": 81,
+    "allProcessesWorkingSetMB": 584.37890625,
+    "js": {
+     "usedJSHeap": 20738308,
+     "totalJSHeap": 41938464
+    }
+   },
+   "elk": {
+    "ok": true,
+    "nodeCount": 150,
+    "edgeCount": 391,
+    "buildMs": 4.100000000093132,
+    "elkMs": 6319.79999999993,
+    "applyRenderMs": 85.30000000002474,
+    "totalMs": 6409.200000000048,
+    "width": 21024,
+    "height": 3964.454834054834,
+    "quality": {
+     "overlaps": 0,
+     "outside": 0,
+     "checked": 125
+    },
+    "framesDuringLayout": {
+     "frames": 171,
+     "durationMs": 6838,
+     "fps": 25.007312079555426,
+     "median": 33.60000000000218,
+     "p95": 66.5,
+     "max": 67.39999999999964,
+     "mean": 39.98830409356725,
+     "over33": 98,
+     "over50": 35,
+     "loaf": {
+      "count": 4,
+      "totalMs": 251.5999999998603,
+      "scriptMs": 52.29999999993015,
+      "styleLayoutMs": 35,
+      "renderMs": 35.40000000002328,
+      "blockingMs": 16.7
+     },
+     "dom": {
+      "nodes": 150,
+      "edges": 391,
+      "all": 3068
+     }
+    },
+    "panEventsDuringLayout": 25
+   },
+   "memoryAfterElk": {
+    "rendererWorkingSetMB": 453.92578125,
+    "rendererPeakWorkingSetMB": 607.4375,
+    "rendererPrivateMB": null,
+    "gpuProcessWorkingSetMB": 80.2265625,
+    "allProcessesWorkingSetMB": 701.7109375,
+    "js": {
+     "usedJSHeap": 12928018,
+     "totalJSHeap": 42985746
+    }
+   }
+  },
+  {
+   "stage": "realistic-lifted",
+   "config": "lod",
+   "rep": 1,
+   "elkWarmup": {
+    "coldStartMs": 233.90000000002328
+   },
+   "load": {
+    "stage": "realistic-lifted",
+    "config": "lod",
+    "genMs": 15.599999999976717,
+    "firstRenderMs": 221.70000000006985,
+    "modelElements": 5000,
+    "visibleNodes": 150,
+    "relations": 7500,
+    "rfNodes": 150,
+    "rfEdges": 391,
+    "dom": {
+     "nodes": 150,
+     "edges": 391,
+     "all": 3068
+    },
+    "zoom": 0.3460207612456747,
+    "version": 1
+   },
+   "memoryAfterLoad": {
+    "rendererWorkingSetMB": 359.93359375,
+    "rendererPeakWorkingSetMB": 607.4375,
+    "rendererPrivateMB": null,
+    "gpuProcessWorkingSetMB": 60.59375,
+    "allProcessesWorkingSetMB": 574.8984375,
+    "js": {
+     "usedJSHeap": 11869188,
+     "totalJSHeap": 39577504
+    }
+   },
+   "points": {
+    "pane": {
+     "x": 6,
+     "y": 474,
+     "ok": true
+    },
+    "leaf": {
+     "x": 186,
+     "y": 234,
+     "ok": true,
+     "what": "e0_6"
+    },
+    "groupHeader": {
+     "x": 53,
+     "y": 187,
+     "ok": true,
+     "what": "l0"
+    },
+    "zoom": 0.3460207612456747,
+    "targetSubsystem": "l0",
+    "targetLeaf": "e0_6",
+    "otherSubsystem": "l1"
+   },
+   "interactions": {
+    "pan": {
+     "frames": 38,
+     "durationMs": 1635.3999999999999,
+     "fps": 23.235905588846766,
+     "median": 33.80000000000018,
+     "p95": 68.20000000000027,
+     "max": 100.09999999999991,
+     "mean": 43.036842105263155,
+     "over33": 25,
+     "over50": 10,
+     "loaf": {
+      "count": 0,
+      "totalMs": 0,
+      "scriptMs": 0,
+      "styleLayoutMs": 0,
+      "renderMs": 0,
+      "blockingMs": 0
+     },
+     "dom": {
+      "nodes": 150,
+      "edges": 391,
+      "all": 3068
+     },
+     "inputEvents": 142,
+     "inputOk": true
+    },
+    "zoom": {
+     "frames": 30,
+     "durationMs": 1500.7999999999997,
+     "fps": 19.98933901918977,
+     "median": 34.40000000000009,
+     "p95": 97.60000000000036,
+     "max": 99.90000000000055,
+     "mean": 50.02666666666666,
+     "over33": 21,
+     "over50": 13,
+     "loaf": {
+      "count": 0,
+      "totalMs": 0,
+      "scriptMs": 0,
+      "styleLayoutMs": 0,
+      "renderMs": 0,
+      "blockingMs": 0
+     },
+     "dom": {
+      "nodes": 150,
+      "edges": 391,
+      "all": 3068
+     },
+     "inputEvents": 125,
+     "inputOk": true
+    },
+    "dragLeaf": {
+     "frames": 49,
+     "durationMs": 1633.5999999999985,
+     "fps": 29.995102840352622,
+     "median": 33.5,
+     "p95": 34.900000000001455,
+     "max": 36.5,
+     "mean": 33.33877551020405,
+     "over33": 25,
+     "over50": 0,
+     "loaf": {
+      "count": 0,
+      "totalMs": 0,
+      "scriptMs": 0,
+      "styleLayoutMs": 0,
+      "renderMs": 0,
+      "blockingMs": 0
+     },
+     "dom": {
+      "nodes": 150,
+      "edges": 391,
+      "all": 3068
+     },
+     "inputEvents": 154,
+     "inputOk": true
+    },
+    "dragGroup": {
+     "frames": 48,
+     "durationMs": 1633.1000000000004,
+     "fps": 29.39195395260547,
+     "median": 33.30000000000109,
+     "p95": 35.20000000000073,
+     "max": 60.5,
+     "mean": 34.022916666666674,
+     "over33": 23,
+     "over50": 1,
+     "loaf": {
+      "count": 1,
+      "totalMs": 80.69999999995343,
+      "scriptMs": 30.099999999976717,
+      "styleLayoutMs": 2,
+      "renderMs": 25.699999999953434,
+      "blockingMs": 10.7
+     },
+     "dom": {
+      "nodes": 150,
+      "edges": 391,
+      "all": 3068
+     },
+     "inputEvents": 150,
+     "inputOk": true
+    }
+   },
+   "collapse": {
+    "ok": true,
+    "ms": 84.29999999999927,
+    "collapsed": true,
+    "rfNodes": 130,
+    "rfEdges": 363,
+    "dom": {
+     "nodes": 130,
+     "edges": 363,
+     "all": 2776
+    },
+    "input": "dblclick"
+   },
+   "expand": {
+    "ok": true,
+    "ms": 85.60000000004584,
+    "collapsed": false,
+    "rfNodes": 150,
+    "rfEdges": 391,
+    "dom": {
+     "nodes": 150,
+     "edges": 391,
+     "all": 3068
+    },
+    "input": "dblclick"
+   },
+   "memoryAfterInteractions": {
+    "rendererWorkingSetMB": 352.93359375,
+    "rendererPeakWorkingSetMB": 607.4375,
+    "rendererPrivateMB": null,
+    "gpuProcessWorkingSetMB": 74.125,
+    "allProcessesWorkingSetMB": 574.6640625,
+    "js": {
+     "usedJSHeap": 15520618,
+     "totalJSHeap": 23849318
+    }
+   },
+   "elk": {
+    "ok": true,
+    "nodeCount": 150,
+    "edgeCount": 391,
+    "buildMs": 3.900000000023283,
+    "elkMs": 4732.29999999993,
+    "applyRenderMs": 78.40000000004511,
+    "totalMs": 4814.5999999999985,
+    "width": 21024,
+    "height": 3964.454834054834,
+    "quality": {
+     "overlaps": 0,
+     "outside": 0,
+     "checked": 125
+    },
+    "framesDuringLayout": {
+     "frames": 148,
+     "durationMs": 5249.1,
+     "fps": 28.195309672134268,
+     "median": 33.599999999998545,
+     "p95": 63,
+     "max": 66.29999999999927,
+     "mean": 35.4668918918919,
+     "over33": 81,
+     "over50": 9,
+     "loaf": {
+      "count": 3,
+      "totalMs": 180.19999999995343,
+      "scriptMs": 44.5,
+      "styleLayoutMs": 25.599999999976717,
+      "renderMs": 26.20000000006985,
+      "blockingMs": 5.1
+     },
+     "dom": {
+      "nodes": 150,
+      "edges": 391,
+      "all": 3068
+     }
+    },
+    "panEventsDuringLayout": 26
+   },
+   "memoryAfterElk": {
+    "rendererWorkingSetMB": 431.31640625,
+    "rendererPeakWorkingSetMB": 607.4375,
+    "rendererPrivateMB": null,
+    "gpuProcessWorkingSetMB": 69.24609375,
+    "allProcessesWorkingSetMB": 648.24609375,
+    "js": {
+     "usedJSHeap": 12950452,
+     "totalJSHeap": 32499916
+    }
+   }
+  },
+  {
+   "stage": "realistic-lifted",
+   "config": "lod",
+   "rep": 2,
+   "elkWarmup": {
+    "coldStartMs": 217.19999999995343
+   },
+   "load": {
+    "stage": "realistic-lifted",
+    "config": "lod",
+    "genMs": 16.199999999953434,
+    "firstRenderMs": 170.5999999999534,
+    "modelElements": 5000,
+    "visibleNodes": 150,
+    "relations": 7500,
+    "rfNodes": 150,
+    "rfEdges": 391,
+    "dom": {
+     "nodes": 150,
+     "edges": 391,
+     "all": 3068
+    },
+    "zoom": 0.3460207612456747,
+    "version": 1
+   },
+   "memoryAfterLoad": {
+    "rendererWorkingSetMB": 349.26171875,
+    "rendererPeakWorkingSetMB": 607.4375,
+    "rendererPrivateMB": null,
+    "gpuProcessWorkingSetMB": 67.50390625,
+    "allProcessesWorkingSetMB": 564.79296875,
+    "js": {
+     "usedJSHeap": 11866588,
+     "totalJSHeap": 30402464
+    }
+   },
+   "points": {
+    "pane": {
+     "x": 6,
+     "y": 474,
+     "ok": true
+    },
+    "leaf": {
+     "x": 186,
+     "y": 234,
+     "ok": true,
+     "what": "e0_6"
+    },
+    "groupHeader": {
+     "x": 53,
+     "y": 187,
+     "ok": true,
+     "what": "l0"
+    },
+    "zoom": 0.3460207612456747,
+    "targetSubsystem": "l0",
+    "targetLeaf": "e0_6",
+    "otherSubsystem": "l1"
+   },
+   "interactions": {
+    "pan": {
+     "frames": 50,
+     "durationMs": 1668.5,
+     "fps": 29.967036260113876,
+     "median": 33.30000000000018,
+     "p95": 35,
+     "max": 51,
+     "mean": 33.37,
+     "over33": 25,
+     "over50": 1,
+     "loaf": {
+      "count": 1,
+      "totalMs": 56.90000000002328,
+      "scriptMs": 0,
+      "styleLayoutMs": 0.09999999997671694,
+      "renderMs": 0.2000000000698492,
+      "blockingMs": 0
+     },
+     "dom": {
+      "nodes": 150,
+      "edges": 391,
+      "all": 3068
+     },
+     "inputEvents": 150,
+     "inputOk": true
+    },
+    "zoom": {
+     "frames": 37,
+     "durationMs": 1536.7999999999997,
+     "fps": 24.076002082248834,
+     "median": 34,
+     "p95": 68.20000000000073,
+     "max": 100.5,
+     "mean": 41.53513513513513,
+     "over33": 24,
+     "over50": 8,
+     "loaf": {
+      "count": 0,
+      "totalMs": 0,
+      "scriptMs": 0,
+      "styleLayoutMs": 0,
+      "renderMs": 0,
+      "blockingMs": 0
+     },
+     "dom": {
+      "nodes": 150,
+      "edges": 391,
+      "all": 3068
+     },
+     "inputEvents": 124,
+     "inputOk": true
+    },
+    "dragLeaf": {
+     "frames": 49,
+     "durationMs": 1636.0999999999985,
+     "fps": 29.949269604547425,
+     "median": 33.600000000000364,
+     "p95": 35,
+     "max": 35.399999999999636,
+     "mean": 33.38979591836732,
+     "over33": 26,
+     "over50": 0,
+     "loaf": {
+      "count": 0,
+      "totalMs": 0,
+      "scriptMs": 0,
+      "styleLayoutMs": 0,
+      "renderMs": 0,
+      "blockingMs": 0
+     },
+     "dom": {
+      "nodes": 150,
+      "edges": 391,
+      "all": 3068
+     },
+     "inputEvents": 151,
+     "inputOk": true
+    },
+    "dragGroup": {
+     "frames": 49,
+     "durationMs": 1633.1000000000004,
+     "fps": 30.004286326618082,
+     "median": 33.20000000000073,
+     "p95": 35.80000000000109,
+     "max": 36.599999999998545,
+     "mean": 33.328571428571436,
+     "over33": 21,
+     "over50": 0,
+     "loaf": {
+      "count": 0,
+      "totalMs": 0,
+      "scriptMs": 0,
+      "styleLayoutMs": 0,
+      "renderMs": 0,
+      "blockingMs": 0
+     },
+     "dom": {
+      "nodes": 150,
+      "edges": 391,
+      "all": 3068
+     },
+     "inputEvents": 155,
+     "inputOk": true
+    }
+   },
+   "collapse": {
+    "ok": true,
+    "ms": 68.59999999992942,
+    "collapsed": true,
+    "rfNodes": 130,
+    "rfEdges": 363,
+    "dom": {
+     "nodes": 130,
+     "edges": 363,
+     "all": 2776
+    },
+    "input": "dblclick"
+   },
+   "expand": {
+    "ok": true,
+    "ms": 86.29999999997744,
+    "collapsed": false,
+    "rfNodes": 150,
+    "rfEdges": 391,
+    "dom": {
+     "nodes": 150,
+     "edges": 391,
+     "all": 3068
+    },
+    "input": "dblclick"
+   },
+   "memoryAfterInteractions": {
+    "rendererWorkingSetMB": 349.5546875,
+    "rendererPeakWorkingSetMB": 607.4375,
+    "rendererPrivateMB": null,
+    "gpuProcessWorkingSetMB": 81.03515625,
+    "allProcessesWorkingSetMB": 578.65234375,
+    "js": {
+     "usedJSHeap": 15459158,
+     "totalJSHeap": 23587174
+    }
+   },
+   "elk": {
+    "ok": true,
+    "nodeCount": 150,
+    "edgeCount": 391,
+    "buildMs": 4.699999999953434,
+    "elkMs": 5118.400000000023,
+    "applyRenderMs": 83.79999999995198,
+    "totalMs": 5206.899999999929,
+    "width": 21024,
+    "height": 3964.454834054834,
+    "quality": {
+     "overlaps": 0,
+     "outside": 0,
+     "checked": 125
+    },
+    "framesDuringLayout": {
+     "frames": 169,
+     "durationMs": 5670.199999999999,
+     "fps": 29.8049451518465,
+     "median": 33.29999999999927,
+     "p95": 35.399999999999636,
+     "max": 50.599999999998545,
+     "mean": 33.55147928994082,
+     "over33": 76,
+     "over50": 1,
+     "loaf": {
+      "count": 1,
+      "totalMs": 58.59999999997672,
+      "scriptMs": 47.90000000002328,
+      "styleLayoutMs": 26.099999999976717,
+      "renderMs": 26.300000000046566,
+      "blockingMs": 8.5
+     },
+     "dom": {
+      "nodes": 150,
+      "edges": 391,
+      "all": 3068
+     }
+    },
+    "panEventsDuringLayout": 27
+   },
+   "memoryAfterElk": {
+    "rendererWorkingSetMB": 436.484375,
+    "rendererPeakWorkingSetMB": 607.4375,
+    "rendererPrivateMB": null,
+    "gpuProcessWorkingSetMB": 69.25390625,
+    "allProcessesWorkingSetMB": 653.9140625,
+    "js": {
+     "usedJSHeap": 18410506,
+     "totalJSHeap": 32238418
+    }
+   }
+  }
+ ],
+ "traces": [],
+ "skipped": [],
+ "elkWarmup": {
+  "coldStartMs": 799.9000000000233
+ },
+ "wheelCalibration": {
+  "ok": true,
+  "z0": 0.5326231691078562,
+  "z1": 0.463675399891411,
+  "perEventLog2": -0.04000000000000004,
+  "wheelSign": 1,
+  "wheelDelta": 13.33333333333332
+ },
+ "feasibility": {
+  "checks": {
+   "reparentIntoOtherSubsystem": {
+    "ok": true,
+    "detail": {
+     "from": "l0",
+     "to": "l1"
+    }
+   },
+   "noJumpAfterReparent": {
+    "ok": true,
+    "detail": {
+     "beforeDrop": {
+      "x": 1365,
+      "y": 498,
+      "zoom": 0.7
+     },
+     "afterDrop": {
+      "x": 1365,
+      "y": 498,
+      "zoom": 0.7
+     },
+     "pointer": {
+      "x": 1382,
+      "y": 500,
+      "zoom": 0.7
+     },
+     "note": "first mousemove after mousedown only starts the drag (node lags pointer by one step)"
+    }
+   },
+   "childInsideNewParent": {
+    "ok": true,
+    "detail": {
+     "rel": {
+      "x": 291.1428571428571,
+      "y": 191.42857142857144
+     },
+     "parentSizeBefore": {
+      "w": 812,
+      "h": 452
+     },
+     "parentSizeAfter": {
+      "w": 812,
+      "h": 452
+     }
+    }
+   },
+   "dragOutToRoot": {
+    "ok": true,
+    "detail": {
+     "parent": null,
+     "hit": {
+      "p": {
+       "x": 90,
+       "y": 498,
+       "zoom": 0.7
+      },
+      "under": "e0_6"
+     }
+    }
+   },
+   "collapseReroutesEdges": {
+    "ok": true,
+    "detail": {
+     "nodesBefore": 100,
+     "nodesAfter": 81,
+     "edgesBefore": 150,
+     "edgesAfter": 129,
+     "aggregatedEdges": 21,
+     "edgesToHiddenNodes": 0
+    }
+   },
+   "expandRestores": {
+    "ok": true,
+    "detail": {
+     "nodes": 100
+    }
+   },
+   "crossSubsystemEdges": {
+    "ok": true,
+    "detail": {
+     "crossEdges": 59
+    }
+   },
+   "controlledEventsEmitted": {
+    "ok": true,
+    "detail": {
+     "eventCount": 33,
+     "lastEvents": [
+      "reparent",
+      "select",
+      "select",
+      "toggle",
+      "toggle"
+     ]
+    }
+   },
+   "panOnSubsystemBody": {
+    "ok": false,
+    "detail": {
+     "viewportDx": 0,
+     "groupMovedPx": 0,
+     "under": "l0",
+     "note": "false = dragging on the body of a subsystem neither pans nor moves (body is \"nopan\", drag handle is the header)"
+    }
+   },
+   "dragSubsystemOut": {
+    "ok": true,
+    "detail": {
+     "before": {
+      "parent": "m0",
+      "children": 17,
+      "firstChildRel": {
+       "x": 16,
+       "y": 36
+      }
+     },
+     "after": {
+      "parent": null,
+      "children": 17,
+      "firstChildRel": {
+       "x": 16,
+       "y": 36
+      }
+     }
+    }
+   }
+  }
+ },
+ "summary": [
+  {
+   "stage": "realistic",
+   "config": "lod",
+   "reps": 3,
+   "visibleNodes": 150,
+   "rfEdges": 1563,
+   "modelElements": 5000,
+   "firstRenderMs": 363.5000000000698,
+   "firstRenderSpread": {
+    "min": 329.9000000000233,
+    "max": 365
+   },
+   "pan": {
+    "median": 34.30000000000018,
+    "p95": 68.29999999999973,
+    "max": 69.30000000000018,
+    "maxOfAll": 141.4000000000001,
+    "fps": 23.554205665406307,
+    "medianSpread": {
+     "min": 34.29999999999973,
+     "max": 34.90000000000009
+    },
+    "p95Spread": {
+     "min": 67.40000000000009,
+     "max": 125.29999999999973
+    },
+    "loafScriptMsPerSec": 0,
+    "n": 3
+   },
+   "zoom": {
+    "median": 64.19999999999982,
+    "p95": 100.69999999999982,
+    "max": 103.40000000000055,
+    "maxOfAll": 134.5,
+    "fps": 17.223781576932886,
+    "medianSpread": {
+     "min": 52.69999999999982,
+     "max": 66.89999999999964
+    },
+    "p95Spread": {
+     "min": 99.80000000000018,
+     "max": 101.60000000000036
+    },
+    "loafScriptMsPerSec": 0,
+    "n": 3
+   },
+   "dragLeaf": {
+    "median": 33.30000000000109,
+    "p95": 36.70000000000073,
+    "max": 67.19999999999891,
+    "maxOfAll": 195.79999999999927,
+    "fps": 28.77609747137698,
+    "medianSpread": {
+     "min": 33.29999999999927,
+     "max": 65.29999999999927
+    },
+    "p95Spread": {
+     "min": 35.20000000000073,
+     "max": 133.60000000000218
+    },
+    "loafScriptMsPerSec": 0,
+    "n": 3
+   },
+   "dragGroup": {
+    "median": 33.70000000000073,
+    "p95": 65.39999999999964,
+    "max": 67.79999999999927,
+    "maxOfAll": 101,
+    "fps": 28.163840078368928,
+    "medianSpread": {
+     "min": 33.5,
+     "max": 33.900000000001455
+    },
+    "p95Spread": {
+     "min": 34.79999999999927,
+     "max": 100.39999999999782
+    },
+    "loafScriptMsPerSec": 0,
+    "n": 3
+   },
+   "collapseMs": 91.3000000000684,
+   "expandMs": 85.49999999993088,
+   "collapseSpread": {
+    "min": 89.90000000002328,
+    "max": 113.00000000009277
+   },
+   "rendererMB": 376.44140625,
+   "rendererPrivateMB": null,
+   "jsHeapMB": 30.515015602111816,
+   "elkTimeouts": 20000,
+   "holds30fps": false,
+   "holds50fps": false
+  },
+  {
+   "stage": "realistic-lifted",
+   "config": "lod",
+   "reps": 3,
+   "visibleNodes": 150,
+   "rfEdges": 391,
+   "modelElements": 5000,
+   "firstRenderMs": 171.89999999997667,
+   "firstRenderSpread": {
+    "min": 170.5999999999534,
+    "max": 221.70000000006985
+   },
+   "pan": {
+    "median": 33.30000000000018,
+    "p95": 35.40000000000009,
+    "max": 65.40000000000009,
+    "maxOfAll": 100.09999999999991,
+    "fps": 29.329096908224365,
+    "medianSpread": {
+     "min": 33.30000000000018,
+     "max": 33.80000000000018
+    },
+    "p95Spread": {
+     "min": 35,
+     "max": 68.20000000000027
+    },
+    "loafScriptMsPerSec": 0,
+    "n": 3
+   },
+   "zoom": {
+    "median": 34,
+    "p95": 68.20000000000073,
+    "max": 99.90000000000055,
+    "maxOfAll": 100.5,
+    "fps": 23.532487906915932,
+    "medianSpread": {
+     "min": 33.400000000000546,
+     "max": 34.40000000000009
+    },
+    "p95Spread": {
+     "min": 68.10000000000036,
+     "max": 97.60000000000036
+    },
+    "loafScriptMsPerSec": 0,
+    "n": 3
+   },
+   "dragLeaf": {
+    "median": 33.5,
+    "p95": 35,
+    "max": 36.5,
+    "maxOfAll": 49.100000000000364,
+    "fps": 29.960676611946813,
+    "medianSpread": {
+     "min": 33.399999999999636,
+     "max": 33.600000000000364
+    },
+    "p95Spread": {
+     "min": 34.900000000001455,
+     "max": 35.80000000000109
+    },
+    "loafScriptMsPerSec": 0,
+    "n": 3
+   },
+   "dragGroup": {
+    "median": 33.29999999999927,
+    "p95": 35.600000000000364,
+    "max": 36.599999999998545,
+    "maxOfAll": 60.5,
+    "fps": 29.976019184652277,
+    "medianSpread": {
+     "min": 33.20000000000073,
+     "max": 33.30000000000109
+    },
+    "p95Spread": {
+     "min": 35.20000000000073,
+     "max": 35.80000000000109
+    },
+    "loafScriptMsPerSec": 0,
+    "n": 3
+   },
+   "collapseMs": 84.29999999999927,
+   "expandMs": 85.60000000004584,
+   "collapseSpread": {
+    "min": 68.59999999992942,
+    "max": 96.59999999997672
+   },
+   "rendererMB": 349.5546875,
+   "rendererPrivateMB": null,
+   "jsHeapMB": 14.801614761352539,
+   "elk": {
+    "elkMs": 5118.400000000023,
+    "elkSpread": {
+     "min": 4732.29999999993,
+     "max": 6319.79999999993
+    },
+    "totalMs": 5206.899999999929,
+    "framesMedianDuring": 33.599999999998545,
+    "framesP95During": 63,
+    "framesMaxDuring": 66.29999999999927,
+    "quality": {
+     "overlaps": 0,
+     "outside": 0,
+     "checked": 125
+    },
+    "nodeCount": 150,
+    "edgeCount": 391
+   },
+   "holds30fps": false,
+   "holds50fps": false
+  }
+ ]
+}
