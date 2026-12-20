@@ -221,19 +221,19 @@ export async function s05(ctx: Ctx): Promise<void> {
   const c = chainB(ctx);
   const { engine, git } = ctx;
   const { A, B } = c;
-  const oid = c.man[P_BAUGRUPPE]!.sha;
-  const blobBefore = await engine.rev(B, `HEAD:${P_BAUGRUPPE}`);
+  const oid = c.man[P_DECKEL]!.sha;
+  const blobBefore = await engine.rev(B, `HEAD:${P_DECKEL}`);
   const before = await repoSizes(B);
 
-  const r = await ctx.recipe('Eine geladene Datei freigeben', () => ctx.timed('freigebenMs', () => engine.release(B, P_BAUGRUPPE)));
+  const r = await ctx.recipe('Eine geladene Datei freigeben', () => ctx.timed('freigebenMs', () => engine.release(B, P_DECKEL)));
   ctx.check('Freigeben wurde ausgeführt', r.released, r);
-  const pointer = await pointerOnDisk(path.join(B.dir, P_BAUGRUPPE));
+  const pointer = await pointerOnDisk(path.join(B.dir, P_DECKEL));
   ctx.check('die Datei ist wieder ein Zeiger auf dieselbe Fassung', pointer?.oid === oid, pointer);
   ctx.check('der Inhalt ist aus .git/lfs/objects entfernt', !(await engine.localOids(B)).includes(oid));
   await checkClean(ctx, B, 'B nach dem Freigeben');
   const after = await repoSizes(B);
   ctx.metric('freigegebenMB', mb(before.total - after.total));
-  const expectHydrated = lfsPaths(c.man).filter((p) => p !== P_BAUGRUPPE);
+  const expectHydrated = lfsPaths(c.man).filter((p) => p !== P_DECKEL);
   await checkWorktree(ctx, B, c.man, expectHydrated, 'B nach dem Freigeben');
 
   // Der nächste Commit darf keinen Schaden anrichten: B ändert nur das Modell und sichert.
@@ -244,7 +244,7 @@ export async function s05(ctx: Ctx): Promise<void> {
   const commit = (await engine.save(B, 'Temperaturbereich erweitert'))!;
   const changed = (await git.out(['diff-tree', '--no-commit-id', '--name-only', '-r', commit], B.dir)).split('\n');
   ctx.equal('der nächste Commit enthält nur die Modelländerung', changed, ['.platform/data/requirements.jsonl']);
-  ctx.equal('die freigegebene Datei steht unverändert als derselbe Zeiger im Commit', await engine.rev(B, `HEAD:${P_BAUGRUPPE}`), blobBefore);
+  ctx.equal('die freigegebene Datei steht unverändert als derselbe Zeiger im Commit', await engine.rev(B, `HEAD:${P_DECKEL}`), blobBefore);
   const pushed = await engine.push(B);
   ctx.check('Push nach dem Freigeben gelingt', pushed.status === 'ok', pushed);
   await checkClean(ctx, B, 'B nach Commit und Push');
@@ -256,16 +256,16 @@ export async function s05(ctx: Ctx): Promise<void> {
   await checkClean(ctx, A, 'A nach dem Holen');
 
   // erneut laden: der Inhalt ist weiterhin abrufbar
-  await engine.hydrate(B, [P_BAUGRUPPE]);
-  ctx.equal('erneut geladen: Inhalt stimmt wieder (SHA-256)', await sha256File(path.join(B.dir, P_BAUGRUPPE)), oid);
+  await engine.hydrate(B, [P_DECKEL]);
+  ctx.equal('erneut geladen: Inhalt stimmt wieder (SHA-256)', await sha256File(path.join(B.dir, P_DECKEL)), oid);
   await checkClean(ctx, B, 'B nach erneutem Laden');
 
   // Schutz: eine lokal geänderte große Datei wird nicht freigegeben
-  const original = await fs.readFile(path.join(B.dir, P_DECKEL));
-  await fs.writeFile(path.join(B.dir, P_DECKEL), Buffer.concat([original, Buffer.from('lokal geändert')]));
-  const refused = await engine.release(B, P_DECKEL);
+  const original = await fs.readFile(path.join(B.dir, P_BAUGRUPPE));
+  await fs.writeFile(path.join(B.dir, P_BAUGRUPPE), Buffer.concat([original, Buffer.from('lokal geändert')]));
+  const refused = await engine.release(B, P_BAUGRUPPE);
   ctx.check('eine lokal geänderte Datei wird nicht freigegeben', !refused.released && refused.reason === 'Datei ist lokal geändert', refused);
-  await fs.writeFile(path.join(B.dir, P_DECKEL), original);
+  await fs.writeFile(path.join(B.dir, P_BAUGRUPPE), original);
   await checkClean(ctx, B, 'B nach zurückgenommener Änderung');
 
   // Naheliegender, aber falscher Weg: nur den Zeigertext in die Datei schreiben.

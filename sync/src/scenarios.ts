@@ -1,6 +1,7 @@
 // Liste aller Szenarien in der Reihenfolge der Aufgabenstellung.
 import type { Ctx, RemoteMode } from './harness.ts';
 import { s01, s02, s03, s04, s05, s06 } from './sc-lfs.ts';
+import { s14, s15, s16 } from './sc-rest.ts';
 import { s07, s08, s09, s10, s11, s12, s13 } from './sc-sync.ts';
 
 export interface Scenario {
@@ -26,4 +27,7 @@ export const SCENARIOS: Scenario[] = [
   { id: '11', title: 'Notausgang (ganzes Projekt)', run: s11 },
   { id: '12', title: 'Zurücksetzen ohne Löschen', run: s12 },
   { id: '13', title: 'Offline', run: s13 },
+  { id: '14', title: 'LFS-Umzug', run: s14 },
+  { id: '15', title: 'Plattformfallen', run: s15 },
+  { id: '16', title: 'Anmeldung (Token an Git und LFS)', run: s16 },
 ];

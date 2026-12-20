@@ -41,3 +41,11 @@ Kurze Notizen in der Reihenfolge, in der sie entstanden sind. Der Bericht steht 
   Arbeitskopie; mit abgeschaltetem LFS-Laden wird eine geladene große Datei dabei zum Zeiger – auch bei „eigene
   Fassung“ und nach `git merge --abort`. Kein Datenverlust (das Objekt liegt im lokalen LFS-Speicher), aber die App
   muss nacharbeiten. Der Plumbing-Weg (`merge-tree` + `commit-tree`) fasst die Arbeitskopie bis zum Schluss nicht an.
+- Szenarien 14–16 geschrieben; lokal (Linux, `file://`) bestehen 1–15, Szenario 16 entfällt dort (keine Anmeldung).
+- GitHub von dieser Linux-Sitzung aus, einmal kurz versucht (Szenarien 1–3, ohne Token, der Proxy meldet an):
+  Klonen, Push samt LFS-Upload und Laden einer Einzeldatei gehen mit dem dugite-Git durch den Proxy.
+  **Aber:** der Proxy lässt das Löschen von Zweigen nicht zu (HTTP 403, auch nicht über die REST-Schnittstelle).
+  Ein Testzweig (`synctest/localmxv7191v-linux-local/s01-projekt`) blieb deshalb stehen; der Aufräum-Job des
+  Workflows löscht alle `synctest/*`-Zweige. Folge: der GitHub-Teil läuft nur in Actions, nicht aus dieser Sitzung.
+- Datenmenge bei GitHub klein halten: Szenario 5 gibt den Deckel (1 MB) frei statt der Baugruppe (5 MB), damit je
+  Lauf weniger erneut geladen wird.

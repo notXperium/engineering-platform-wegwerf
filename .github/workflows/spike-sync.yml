@@ -1,0 +1,78 @@
+name: spike-sync
+
+# Versuch „Synchronisation mit Git + Git LFS über dugite“ auf Linux, macOS und Windows.
+# Jeder Lauf prüft alle Szenarien zweimal: gegen ein lokales file://-Remote und gegen dieses GitHub-Repository
+# (verwaiste Testzweige synctest/<lauf>-<os>/…, die am Ende wieder gelöscht werden).
+
+on:
+  push:
+    branches: [spike-sync]
+    paths:
+      - 'sync/**'
+      - '!sync/results/**'
+      - '!sync/**/*.md'
+      - '.github/workflows/spike-sync.yml'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: spike-sync-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    name: sync (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: ubuntu-latest
+            tag: ubuntu
+          - os: macos-latest
+            tag: macos
+          - os: windows-latest
+            tag: windows
+    defaults:
+      run:
+        shell: bash
+        working-directory: sync
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Abhängigkeiten (dugite lädt Git + Git LFS für dieses Betriebssystem)
+        run: npm ci
+      - name: Szenarien gegen file:// und gegen GitHub
+        env:
+          SPIKE_GH_TOKEN: ${{ github.token }}
+          SPIKE_GH_REPO: ${{ github.repository }}
+          SPIKE_RUN_ID: ${{ github.run_id }}-${{ github.run_attempt }}
+          SPIKE_OS_TAG: ${{ matrix.tag }}
+        run: node src/run.ts --remote file,github --out results-out/${{ matrix.tag }}.json
+      - name: Ergebnis hochladen
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: sync-${{ matrix.tag }}
+          path: sync/results-out/${{ matrix.tag }}.json
+          if-no-files-found: warn
+
+  aufraeumen:
+    name: Testzweige löschen
+    needs: sync
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Übrig gebliebene Zweige synctest/* löschen
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/${{ github.repository }}/git/matching-refs/heads/synctest/" --paginate --jq '.[].ref' | while read -r ref; do
+            echo "lösche $ref"
+            gh api -X DELETE "repos/${{ github.repository }}/git/${ref}" || true
+          done

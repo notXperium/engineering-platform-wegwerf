@@ -178,7 +178,7 @@ async function runMode(mode: RemoteMode): Promise<Record<string, unknown>> {
 
 function propertyTests(): Record<string, unknown> {
   const t0 = Date.now();
-  const r = spawnSync(process.execPath, ['--test', 'test/merge3.test.ts', 'test/merge3.prop.test.ts'], { cwd: projectDir, encoding: 'utf8', env: { ...process.env, SPIKE_FC_RUNS: process.env.SPIKE_FC_RUNS ?? '300' } });
+  const r = spawnSync(process.execPath, ['--test', 'test/merge3.test.ts', 'test/merge3.prop.test.ts', 'test/portable.test.ts'], { cwd: projectDir, encoding: 'utf8', env: { ...process.env, SPIKE_FC_RUNS: process.env.SPIKE_FC_RUNS ?? '300' } });
   const num = (label: string): number => Number(new RegExp(`^# ${label} (\\d+)`, 'm').exec(r.stdout)?.[1] ?? new RegExp(`^ℹ ${label} (\\d+)`, 'm').exec(r.stdout)?.[1] ?? -1);
   return { exitCode: r.status, tests: num('tests'), pass: num('pass'), fail: num('fail'), runsPerProperty: Number(process.env.SPIKE_FC_RUNS ?? '300'), durationMs: Date.now() - t0 };
 }

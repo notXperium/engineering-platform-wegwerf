@@ -6,7 +6,7 @@
   "description": "Spike: Synchronisation über Git + Git LFS mit dugite (Linux, macOS, Windows)",
   "engines": { "node": ">=22.18" },
   "scripts": {
-    "test:merge": "node --test test/merge3.test.ts test/merge3.prop.test.ts",
+    "test": "node --test test/merge3.test.ts test/merge3.prop.test.ts test/portable.test.ts",
     "bench:merge": "node src/bench-merge3.ts",
     "scenarios": "node src/run.ts",
     "typecheck": "tsc --noEmit"
